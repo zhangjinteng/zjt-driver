@@ -6071,7 +6071,7 @@ const helmetIcons=[
 const profileKey=Hl+".profile";
 const nameLimit=12;
 function driverNameValue(text){
-  return typeof text==="string"?text.replace(/[\u0000-\u001f\u007f\u200b\u202a-\u202e\u2066-\u2069]/g,"").trim().normalize("NFC"):"";
+  return typeof text==="string"?text.replace(/[\x00-\x1f\x7f\u200b\u202a-\u202e\u2066-\u2069]/g,"").trim().normalize("NFC"):"";
 }
 function readProfile(){
   const stored=raceData(profileKey);
