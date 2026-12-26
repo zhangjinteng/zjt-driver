@@ -1,0 +1,19 @@
+[Unit]
+Description=Publish zhangjinteng/zjt-driver main to driver.irun.top
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=www
+Group=www
+ExecStart=/usr/bin/python3 -I /opt/driver-irun-top/sync.py
+TimeoutStartSec=100
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/www/wwwroot/driver.irun.top
+StateDirectory=driver-irun-top
+StateDirectoryMode=0700
+UMask=0022
