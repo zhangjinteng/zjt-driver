@@ -347,6 +347,103 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #card[data-mode=history] .localNote{display:none}
  .logRow{padding:.25em .8em}
 }
+/* Driver badge, photo editor and personal results */
+#profileBtn{
+ height:clamp(40px,3.35vw,65px);background:#091223ed;clip-path:var(--slant);
+ font-size:clamp(13px,1.07vw,21px);padding:0 1em 0 .8em;text-align:left;gap:.62em;
+}
+.driverPhoto,#portrait img,#photoCrop,#helmets img{aspect-ratio:1;object-fit:cover;border-radius:50%;display:block}
+#profileBtn .driverPhoto{height:77%;box-shadow:0 0 0 1px #ebf0ff69}
+#profileBtn span{min-width:0;line-height:1.19}
+#profileBtn small{font-size:.75em;color:#bcc9df;display:block;margin-top:.2em}
+#profileBtn svg{color:var(--acid);width:1em;flex-shrink:0}
+#profileBtn.navFocus svg,#profileBtn.navFocus small{color:#091628}
+#driverName,.entry .driverLabel{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#driverName{max-width:9em;font-weight:900}
+.entry.player strong{display:flex;align-items:center;gap:.5em;min-width:0;padding-right:.45em}
+.entry .driverLabel{font-size:1em;color:inherit}
+.entry .driverPhoto{width:1.87em}
+#card[data-mode=profile]{width:min(510px,92vw)}
+.identity,.nameField label,.avatarBar,#cropTools,#helmets{display:flex;align-items:center;justify-content:space-between}
+.identity{gap:1.4em}
+#portrait{width:clamp(76px,7.5vw,100px);flex:none;padding:3px;border-radius:50%;border:2px solid var(--acid)}
+#portrait img,#photoCrop{width:100%}
+#card #photoCrop{cursor:grab;touch-action:none}
+#card #photoCrop:active{cursor:grabbing}
+#card #photoZoom{accent-color:var(--acid);width:56%;touch-action:pan-y}
+#cropTools{margin-top:.7em;color:#c0cde1;font-size:.9em}
+.nameField{flex:1;min-width:0}
+#nameCount{font-variant-numeric:tabular-nums;color:#b3c2d9;font-weight:600}
+#nameCount.invalid,#profileHint.invalid{color:#ffb27a}
+#card #profileName{
+ display:block;width:100%;padding:.68em .85em;margin-top:.48em;border:1px solid #4b5971;border-radius:4px;
+ color:white;background:#0a1120;font:inherit;font-weight:800;font-size:max(16px,1.05em);caret-color:var(--acid);
+ user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;touch-action:manipulation;
+}
+#profileName:focus{outline:2px solid var(--acid);outline-offset:0}
+#card #profileName[aria-invalid=true]{border-color:#ffb27a}
+.avatarBar{margin:1em 0 .38em}
+#pickAvatar{color:var(--acid);font-size:.96em;padding:.6em .42em;gap:.32em}
+#helmets button{width:14.2%;padding:2px;border:2px solid transparent;border-radius:50%}
+#helmets img{width:100%}
+#helmets button[aria-pressed=true]{border-color:var(--acid);background:#283122}
+#helmets button:hover{filter:brightness(1.18)}
+#helmets button.navFocus{outline:2px solid white;outline-offset:2px}
+#profileStats{margin:1.55em 0 1em;padding:1em 0;display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(105deg,#26334a,#1a2539);border-left:3px solid var(--acid)}
+#profileStats div{text-align:center;font-size:.86em;color:#c4cee0}
+#profileStats div+div{border-left:1px solid #455069}
+#profileStats b{display:block;font-style:italic;font-weight:950;font-size:1.7em;line-height:1.15;margin-top:.22em;color:white}
+#profileStats #wins{color:var(--acid)}
+#profileHint{color:#afbfda;font-size:.88em;line-height:1.5}
+@media(max-width:1040px){
+ #driverName{max-width:5.8em}
+ #profileBtn{font-size:12px}
+}
+@media(max-height:530px) and (min-aspect-ratio:1/1){
+ #profileBtn{height:34px;font-size:11px}
+}
+@media(max-height:600px) and (min-aspect-ratio:1/1){
+ #card[data-mode=profile] .cap{float:right}
+ #portrait{width:58px;padding:2px}
+ #card #profileName{margin-top:.22em;padding:.32em .6em}
+ #card[data-mode=profile] .identity{gap:.96em}
+ #card[data-mode=profile]{padding:10px 23px;width:min(462px,93vw)}
+ .avatarBar{margin:.16em 0 .12em}
+ #helmets button{width:12%}
+ #profileStats{margin:.6em 0;padding:.62em 0}
+ #profileStats b{display:inline;font-size:1.3em;margin-left:.5em}
+ #cropTools{margin-top:.35em}
+}
+@media(max-width:820px) and (min-aspect-ratio:1/1){
+ #profileBtn{width:48px;padding:0}
+ #profileBtn span,#profileBtn svg{display:none}
+}
+@media(max-aspect-ratio:1/1){
+ #profileBtn{position:fixed;right:max(4.4vw,env(safe-area-inset-right));top:calc(max(4.6vh,env(safe-area-inset-top)) + clamp(32px,8.4vw,4.9vh) + 6px);
+  height:clamp(36px,10.5vw,54px);width:min(37vw,235px);font-size:clamp(11px,3vw,16px);gap:.55em;padding:0 1em}
+ #profileBtn span{flex:1}
+ #profileBtn small{font-size:.8em}
+ #profileBtn .driverPhoto{height:73%}
+ #stamina{margin-top:calc(clamp(36px,10.5vw,54px) + 5px)}
+}
+@media(max-width:420px){
+ #profileBtn{gap:.46em}
+ #portrait{width:72px}
+ .identity{gap:1em}
+ #helmets button{padding:1px}
+}
+@media(max-width:505px){
+ .entry{grid-template-columns:15% 37% 14% 34%}
+ .entry.player strong{gap:.32em;padding-right:.22em}
+ .entry .driverPhoto{width:1.6em;flex-shrink:0}
+}
+@media(max-width:370px){#profileBtn svg{display:none}}
+@media(max-width:360px) and (max-aspect-ratio:1/1){#profileBtn{width:38vw}}
+@media(max-height:355px) and (min-aspect-ratio:1/1){
+ #cropTools:not([hidden])~#profileStats{display:none}
+ #cropTools:not([hidden])~#profileHint{margin-top:.55em}
+ #card[data-mode=profile] .actions{margin-bottom:0}
+}
 </style>
 </head><body>
 <canvas id="playfield" aria-label="红线漂移三维赛道"></canvas>
@@ -434,6 +531,11 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  </div>
 </div>
 <nav id="tools">
+<button id="profileBtn" title="个人详情">
+ <img class="driverPhoto" alt="">
+ <span><strong id="driverName" dir="auto"></strong><small>个人详情</small></span>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+</button>
 <button id="stamina" title="体力恢复规则" aria-label="体力">
  <svg viewBox="0 0 18 24" aria-hidden="true"><path class="fill" d="M8 1h9l-6 8h6L4 23l3-10H1Z"/></svg>
  <span class="powerFace">
@@ -451,6 +553,28 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 <button title="暂停 Esc" aria-label="暂停" id="pause" class="square" data-icon="pause" hidden></button>
 <button title="全屏" aria-label="全屏" id="full" class="square" data-icon="full"></button>
 </nav>
+<template id="profilePanel">
+ <div class="identity">
+  <div id="portrait">
+   <img id="previewPhoto" alt="头像预览">
+   <canvas id="photoCrop" width="256" height="256" aria-label="拖动照片调整头像位置" hidden></canvas>
+  </div>
+  <div class="nameField">
+   <label for="profileName">用户名 <small id="nameCount"></small></label>
+   <input id="profileName" type="text" placeholder="输入车手名称" dir="auto" autocomplete="off" maxlength="48" enterkeyhint="done" spellcheck="false">
+  </div>
+ </div>
+ <label id="cropTools" hidden>拖动照片调整位置<input type="range" min="1" max="3" step=".05" value="1" id="photoZoom" aria-label="缩放照片"></label>
+ <div class="avatarBar">车手头像
+  <button id="pickAvatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>上传图片</button>
+  <input id="profilePicture" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" hidden>
+ </div>
+ <div id="helmets" role="group" aria-label="选择头盔头像"></div>
+ <div id="profileStats">
+  <div>完赛<b id="totalRaces"></b></div><div>冠军<b id="wins"></b></div><div>胜率<b id="winRate"></b></div>
+ </div>
+ <div id="profileHint" role="status">头像和用户名仅保存在当前浏览器中</div>
+</template>
 <div id="overlay" hidden><div id="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle"></div></div>
 <div id="failure" hidden><h2>当前浏览器无法启动 3D 场景</h2><p>请用支持 WebGL 2 的新版 Chrome 或 Safari 打开，<br>并启用硬件加速。</p></div>
 <div id="loading">REDLINE &nbsp;//&nbsp; DRIFT</div>
@@ -5632,6 +5756,12 @@ function pollGamepad(){
   }else if(edge!=="view")navigate(({hand:"ok",boost:"back"})[edge]||edge);
 }
 function onKey(event){
+  if(event.isComposing||event.keyCode===229)return;
+  if(ue==="profile"&&event.target.tagName==="INPUT"){
+    if(event.key==="Escape"){event.preventDefault();ir()}
+    else if(event.key==="Enter"&&!event.repeat){event.preventDefault();Zt("saveProfile").click()}
+    return;
+  }
   if(event.ctrlKey||event.metaKey||event.altKey)return;
   const code=event.code;
   if((Vn()||ue==="match"&&code.startsWith("Arrow"))&&driveKeys[code]){
@@ -5711,6 +5841,7 @@ function Xl(racing){
   Se("garage",!racing);
   Se("race",racing);
   Se("pad",racing&&touchAvailable);
+  Se("profileBtn",!racing);
   Se("stamina",!racing);
   Se("historyBtn",!racing);
   Se("help",!racing);
@@ -5722,6 +5853,7 @@ function Xl(racing){
   resetNav();
 }
 function ir(){
+  if(ue==="profile")Zt("card").replaceChildren();
   ue="menu";
   clearInput();
   Xl(false);
@@ -5900,6 +6032,190 @@ function setupRacingData(){
   });
 }
 
+// Six helmet liveries share one shell, visor and chin guard.
+const helmetIcons=[
+  ["dbff21","191f45","354982","5ce6ff","M6 30L40 23 26 35 54 24 35 51 9 65 29 42 5 47ZM45 9L57 9 72 30 61 31Z"],
+  ["ff493c","fff7ea","a02346","ffcd57","M16 24L62 8 66 14 12 35ZM10 40L67 17 70 21 10 47ZM8 60L44 45 47 53 10 71Z"],
+  ["41e1ff","0c2151","1575bc","91ffee","M4 42L37 33 25 52 46 49 13 69 23 53 4 59ZM28 11L45 9 70 28 55 32Z"],
+  ["fff9eb","e83a39","495272","74d7ff","M4 31L22 26 17 53 35 48 31 68 10 73ZM23 26L27 9 41 9 37 22ZM36 23L55 18 52 35 33 39ZM17 38L34 34 31 49 15 53Z"],
+  ["ffaf22","381d3c","be4425","ff6929","M4 23L40 28 18 35 45 38 8 51 21 42 4 38ZM19 4L53 7 67 29 53 32ZM11 60L41 47 30 59 13 70Z"],
+  ["a975ff","ffdcf5","641687","ff62cf","M7 47L22 36 23 20 32 33 47 28 38 44 44 57 28 51 16 62 18 49ZM41 9L55 8 71 29 65 33Z"]
+].map(([shell,ink,back,mirror,pattern])=>{
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <defs>
+      <path id="s" d="M17 72C1 39 20 10 49 10Q75 10 85 34L81 50 92 69Q94 75 84 79L59 88Q54 90 47 87Z"/>
+      <clipPath id="c"><use href="#s"/></clipPath>
+      <linearGradient id="v" x2=".16" y2="1"><stop stop-color="#${mirror}"/><stop offset=".48" stop-color="#133467"/><stop offset=".7" stop-color="#090e23"/><stop offset="1" stop-color="#${mirror}"/></linearGradient>
+    </defs>
+    <rect width="100" height="100" fill="#${back}"/>
+    <path fill="#fff" opacity=".14" d="M0 35L100 0V9L0 52ZM0 59L100 18V22L0 66ZM54 100L100 78V100Z"/>
+    <path fill="#091426" opacity=".45" d="M0 90L100 40V100H0Z"/>
+    <g stroke="#080e20" stroke-linejoin="round" stroke-width="4">
+      <use href="#s" fill="#${shell}"/>
+      <g stroke="none" clip-path="url(#c)">
+        <path d="${pattern}" fill="#${ink}"/>
+        <path d="M11 68L4 22Q16 56 41 60L51 75 84 68 95 54V100H10Z" fill="#0c0c2d" opacity=".27"/>
+        <path d="M8 63L45 79 51 85 97 69V94H8Z" fill="#0d1326"/>
+        <path d="M22 30Q37 3 69 20Q42 14 22 30" fill="#fff" opacity=".7"/>
+      </g>
+      <use href="#s" fill="none"/>
+      <path d="M35 46L48 61Q65 65 84 55L86 37Q85 30 81 29Q53 29 35 39Z" fill="url(#v)"/>
+      <path stroke="none" fill="#fff" opacity=".76" d="M43 40Q58 34 76 33L60 37 55 50 53 39ZM60 51L64 38 68 37Z"/>
+      <path stroke="none" fill="#080e20" d="M49 67L61 68 67 76 58 77ZM80 62L86 60 89 67 76 71ZM51 25L56 20 68 21 72 25Z"/>
+      <circle cx="35" cy="43" r="7" fill="#aebbd1"/><circle cx="35" cy="43" r="3" fill="#151b32" stroke="none"/>
+    </g>
+  </svg>`;
+  return "data:image/svg+xml,"+encodeURIComponent(svg);
+});
+
+const profileKey=Hl+".profile";
+const nameLimit=12;
+function driverNameValue(text){
+  return typeof text==="string"?text.replace(/[\u0000-\u001f\u007f\u200b\u202a-\u202e\u2066-\u2069]/g,"").trim().normalize("NFC"):"";
+}
+function readProfile(){
+  const stored=raceData(profileKey);
+  const name=driverNameValue(stored?.name),avatar=stored?.avatar;
+  const preset=Number.isInteger(avatar)&&helmetIcons[avatar];
+  const photo=typeof avatar==="string"&&avatar.length<200000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(avatar);
+  return {name:name&&Array.from(name).length<=nameLimit?name:"新秀车手",avatar:(preset||photo)?avatar:0};
+}
+function avatarUrl(avatar){
+  return typeof avatar==="string"?avatar:helmetIcons[avatar];
+}
+function renderDriver(){
+  const {name,avatar}=readProfile();
+  Ne("driverName",name);
+  Zt("profileBtn").title="个人详情 · "+name;
+  Zt("profileBtn").setAttribute("aria-label","个人详情，"+name);
+  Zt("profileBtn").querySelector("img").src=avatarUrl(avatar);
+  const player=Zt("card").querySelector(".entry.player strong");
+  if(player){
+    player.querySelector(".driverLabel").textContent=name;
+    player.title=name;
+    player.querySelector("img").src=avatarUrl(avatar);
+  }
+}
+function setupProfile(){
+  Zt("profileBtn").onclick=showProfile;
+  renderDriver();
+  window.addEventListener("storage",event=>{
+    if(!event.key||event.key===profileKey)renderDriver();
+  });
+}
+
+// Work on a local draft until Save. Store only the cropped, re-encoded thumbnail.
+function showProfile(){
+  ue="profile";clearInput();Zt("garage").inert=true;
+  Yl("DRIVER PROFILE","个人详情",Zt("profilePanel").innerHTML,
+    sr("saveProfile","保存修改")+sr("cancelProfile","取消",true));
+  const draft=readProfile(),races=readRaces(),wins=races.filter(r=>r.rank===1).length;
+  Ne("totalRaces",races.length);Ne("wins",wins);
+  Ne("winRate",races.length?Math.round(100*wins/races.length)+"%":"—");
+  const input=Zt("profileName"),fileInput=Zt("profilePicture"),picker=Zt("pickAvatar");
+  const preview=Zt("previewPhoto"),canvas=Zt("photoCrop"),zoom=Zt("photoZoom");
+  const save=Zt("saveProfile"),hint=Zt("profileHint"),localText=hint.textContent;
+  const message=(text="",invalid=false)=>{
+    hint.textContent=text||localText;
+    hint.classList.toggle("invalid",invalid);
+  };
+  input.value=draft.name;
+  function checkName(){
+    const length=Array.from(driverNameValue(input.value)).length;
+    const valid=length>0&&length<=nameLimit;
+    Ne("nameCount",length+" / "+nameLimit);
+    Zt("nameCount").classList.toggle("invalid",!valid);
+    input.setAttribute("aria-invalid",String(!valid));
+    if(!valid)message("请输入 1 到 "+nameLimit+" 个字符的用户名",true);
+    return valid;
+  }
+  input.oninput=()=>{message();checkName()};
+  checkName();
+  let image=null,offsetX=0,offsetY=0,cropSide=0;
+  const presets=helmetIcons.map((url,i)=>{
+    const button=document.createElement("button"),img=new Image();
+    img.src=url;img.alt=["闪电黄","竞速红","冰川蓝","方格白","烈焰橙","星芒紫"][i];
+    button.append(img);
+    button.onclick=()=>{draft.avatar=i;image=null;updateAvatar();message()};
+    Zt("helmets").append(button);
+    return button;
+  });
+  function updateAvatar(){
+    preview.hidden=!!image;
+    canvas.hidden=Zt("cropTools").hidden=!image;
+    if(!image)preview.src=avatarUrl(draft.avatar);
+    presets.forEach((el,i)=>el.setAttribute("aria-pressed",String(!image&&draft.avatar===i)));
+  }
+  updateAvatar();
+  function drawCrop(){
+    if(!image)return;
+    const w=image.naturalWidth,h=image.naturalHeight;
+    cropSide=Math.min(w,h)/Number(zoom.value);
+    const x=(w-cropSide)/2,y=(h-cropSide)/2;
+    offsetX=Me(offsetX,-x,x);offsetY=Me(offsetY,-y,y);
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#101725";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.imageSmoothingQuality="high";
+    ctx.drawImage(image,x-offsetX,y-offsetY,cropSide,cropSide,0,0,canvas.width,canvas.height);
+  }
+  zoom.oninput=drawCrop;
+  let lastX,lastY;
+  canvas.onpointerdown=e=>{
+    canvas.setPointerCapture(e.pointerId);
+    lastX=e.clientX;lastY=e.clientY;
+  };
+  canvas.onpointermove=e=>{
+    if(!canvas.hasPointerCapture(e.pointerId))return;
+    const scale=cropSide/canvas.clientWidth;
+    offsetX+=(e.clientX-lastX)*scale;offsetY+=(e.clientY-lastY)*scale;
+    lastX=e.clientX;lastY=e.clientY;
+    drawCrop();
+  };
+  picker.onclick=()=>fileInput.click();
+  fileInput.onchange=async()=>{
+    const file=fileInput.files[0];
+    if(!file)return;
+    fileInput.value="";
+    if(!/^image\/(jpeg|png|webp|avif|gif)$/.test(file.type))
+      return message("请选择 JPG、PNG、WebP、AVIF 或 GIF 图片",true);
+    if(file.size>15*1024*1024)return message("请选择 15 MB 以内的图片",true);
+    const url=URL.createObjectURL(file);
+    save.disabled=picker.disabled=true;
+    presets.forEach(el=>el.disabled=true);
+    message("正在读取图片…");
+    try{
+      const photo=new Image();
+      photo.src=url;
+      await photo.decode();
+      if(!canvas.isConnected)return;
+      image=photo;offsetX=offsetY=0;zoom.value=1;
+      drawCrop();updateAvatar();message();
+    }catch{
+      message("无法读取这张图片，请换一张再试",true);
+    }finally{
+      URL.revokeObjectURL(url);
+      save.disabled=picker.disabled=false;
+      presets.forEach(el=>el.disabled=false);
+    }
+  };
+  Zt("cancelProfile").onclick=ir;
+  save.onclick=()=>{
+    if(!checkName()){input.focus();return}
+    const name=driverNameValue(input.value);
+    const avatar=image?canvas.toDataURL("image/jpeg",.9):draft.avatar;
+    saveRaceData(profileKey,{name,avatar});
+    renderDriver();
+    if(localFallback.has(profileKey)){
+      message("浏览器无法保存，修改只在本次打开期间有效。",true);
+      Ne("cancelProfile","返回首页");
+      return;
+    }
+    ir();
+  };
+  // Include all newly populated avatar buttons in controller navigation.
+  selectCardAction();
+}
+
 // Each grid slot corresponds to the racing number and car rendered by Qa.
 // Pair the three drivers to the player's best pace on the selected course.
 const slots=[
@@ -5923,7 +6239,7 @@ function matchDriver(index){
 function entrant(driver,rank,metric){
   const you=!driver;
   const color=you?"var(--acid)":driver.color;
-  const title=you?"你":driver.name;
+  const title=you?'<img class="driverPhoto" alt=""><span class="driverLabel" dir="auto"></span>':driver.name;
   const car=you?carSpecs[oe.car].name:driver.model;
   const first=rank?"0"+rank:"#"+(you?carSpecs[oe.car].code.slice(-2):driver.number);
   return '<div class="entry'+(you?' player':'')+'" style="--stripe:'+color+'"><em>'+first+'</em><strong>'+
@@ -6006,6 +6322,7 @@ function Yl(cap,title,body,actions,home=false){
   card.innerHTML='<div class="cap">'+cap+'</div><h2 id="cardTitle" aria-live="polite">'+title+"</h2>"+body+
     '<p id="storageNote" hidden>浏览器存储不可用，新增数据仅在当前页面有效。</p>'+
     '<div class="actions">'+actions+'</div>'+(home?'<button id="returnHome">返回首页</button>':"");
+  if(ue==="match"||ue==="result")renderDriver();
   renderStamina();
   card.scrollTop=0;
   resetNav();
@@ -6069,6 +6386,7 @@ function tu(){oe.sound=!oe.sound;nr(".sound",oe.sound);hs()}
 function eu(){Re.view=1-Re.view;Re.chase(fe,ni,0,true)}
 function D0(){
   setupRacingData();
+  setupProfile();
   for(let i=0;i<er.length;i++){
     const el=document.createElement("button");
     el.style.setProperty("--sw","#"+er[i].toString(16).padStart(6,"0"));
@@ -6102,13 +6420,13 @@ function D0(){
     clearNav();
     selectDevice(event.pointerType==="touch"?"touch":"keyboard");
   },true);
-  document.addEventListener("contextmenu",event=>event.preventDefault());
+  document.addEventListener("contextmenu",event=>{if(event.target.id!=="profileName")event.preventDefault()});
   const loseFocus=()=>{clearInput();Fl()};
   window.addEventListener("blur",loseFocus);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)loseFocus();else ql()});
   window.addEventListener("resize",()=>{
     Re.resize();
-    if(["menu","guide","match","energy","history"].includes(ue))Re.menu();
+    if(["menu","guide","match","energy","history","profile"].includes(ue))Re.menu();
     else Re.chase(fe,ni,0,true);
     Se("full",!!document.fullscreenEnabled&&(ue==="menu"||innerWidth>740));
   });
