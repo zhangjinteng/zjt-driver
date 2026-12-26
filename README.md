@@ -15,3 +15,25 @@
 入弯时转向并按住漂移蓄能，出弯时松开漂移，再按喷气加速。触屏方向盘支持斜向滑动。
 
 游戏资源已内嵌在 `index.html`，可用支持 WebGL 2 的浏览器打开。部署时将此文件放到静态站点根目录，使用 HTTPS 访问以支持浏览器手柄接口。
+
+## 自动发布
+
+推送或合并到 `main` 后，服务器每 2 分钟检查一次公开仓库，按最新提交下载并发布到 [driver.irun.top](https://driver.irun.top/)。连续推送时只发布检查时的最新版本。其他分支不发布。
+
+- [GitHub Actions](https://github.com/zhangjinteng/zjt-driver/actions/workflows/verify-production.yml) 会核对[线上版本](https://driver.irun.top/driver-version.json)和 HTTPS 首页内容。发布由服务器独立完成，无需在 GitHub 保存服务器密钥。
+- 发布范围为 `index.html` 和 `assets/`、`js/`、`css/`、`images/`、`audio/`、`fonts/` 下的允许类型，见 [sync.py](deploy/sync.py)。先校验下载，再更新资源并原子替换首页。不会删除旧资源或覆盖宝塔配置，新增资源建议使用带版本号的文件名。
+- 回滚时将出错的变更用 `git revert` 撤销并推送到 `main`。若仓库改为私有，需先调整服务器的读取授权。
+
+### 服务器维护
+
+发布服务以 `www` 运行。用 `systemctl list-timers driver-irun-top.timer` 检查调度，用 `journalctl -u driver-irun-top.service -n 30 --no-pager` 查看日志。临时暂停和恢复分别使用 `systemctl stop driver-irun-top.timer` 和 `systemctl start driver-irun-top.timer`。
+
+提交到 `deploy/` 的脚本不会自动安装。重装或升级时，在服务器上核对并使用已审阅版本的文件，从仓库根目录运行以下命令。
+
+```sh
+install -d -m 755 /opt/driver-irun-top
+install -m 644 deploy/sync.py /opt/driver-irun-top/sync.py
+install -m 644 deploy/driver-irun-top.service deploy/driver-irun-top.timer /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now driver-irun-top.timer
+```

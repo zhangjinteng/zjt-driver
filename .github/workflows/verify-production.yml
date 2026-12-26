@@ -1,0 +1,46 @@
+name: 核验正式站发布
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: driver-production-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 获取本次推送的首页
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/index.html?ref=$GITHUB_SHA" > "$RUNNER_TEMP/expected.html"
+          test -s "$RUNNER_TEMP/expected.html"
+      - name: 等待服务器同步并逐字节核对 HTTPS 首页
+        shell: bash
+        run: |
+          site=https://driver.irun.top
+          for attempt in {1..32}; do
+            query="check=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt"
+            live=$(curl -fsS --max-time 10 "$site/driver-version.json?$query" | jq -er .sha) || live=unknown
+            echo "Check $attempt — $live"
+            if [[ "$live" == "$GITHUB_SHA" ]]; then
+              if curl -fsS --compressed --max-time 25 "$site/?$query" -o "$RUNNER_TEMP/live.html" &&
+                  cmp "$RUNNER_TEMP/expected.html" "$RUNNER_TEMP/live.html"; then
+                echo "✅ [driver.irun.top]($site/) 已发布并核验 \`$GITHUB_SHA\`" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+            fi
+            sleep 12
+          done
+          echo "::error::未能核实 $site/ 的提交号与首页内容，请检查 driver-irun-top.service 日志。"
+          exit 1
