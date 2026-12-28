@@ -20,7 +20,7 @@ button svg,span svg{width:1.22em;height:1.22em;fill:none;stroke:currentColor;str
 .mainBtn{flex:1}
 .mainBtn svg{width:1.33em;height:1.33em}
 .altBtn{background:#20293bd9;color:#fff;font-size:clamp(13px,1.14vw,23px);position:relative;min-width:34%}
-#practice:hover,.altBtn:hover{background:#394861}
+.altBtn:hover{background:#394861}
 #tools{position:fixed;z-index:3;top:max(4.6vh,env(safe-area-inset-top));right:max(4.4vw,env(safe-area-inset-right));display:flex;gap:max(6px,.67vw)}
 .square{width:clamp(40px,3.35vw,65px);aspect-ratio:1;clip-path:polygon(18% 0,100% 0,100% 82%,82% 100%,0 100%,0 18%);background:#0a1223c7;font-size:clamp(16px,1.38vw,28px);border-bottom:1px solid #ffffff36}
 .square svg{width:1.25em;height:1.25em}
@@ -1421,7 +1421,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #side{
  position:absolute;top:calc(var(--roof) + var(--bar) + 3vh);bottom:calc(var(--dock) + var(--base) + 3.6vh);
  left:var(--edge);width:var(--panel);display:grid;container:deck / inline-size;
- grid-template-rows:minmax(0,1fr) 11.2vh 11.2vh 19vh;gap:1vh;
+ grid-template-rows:minmax(0,1fr) 13vh 13vh 13vh;gap:1vh;
 }
 .homeTitle{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.35vh;padding-bottom:1.2vh}
 .kicker{display:flex;align-items:center;gap:.75em;font-size:clamp(12px,3.25cqw,27px);letter-spacing:.32em;font-weight:900;font-style:italic}
@@ -1459,16 +1459,14 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #best{color:#bfd1e4;font-size:.88em;white-space:nowrap;line-height:1.5}
 #best b{display:block;color:white;font-size:1.2em;font-style:italic}
 /* Race entry */
-#startButtons{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.14fr 1fr;gap:1.05vh 1.6%;padding-top:1.2vh}
-#startButtons button{width:100%;min-width:0;height:100%;min-height:0;gap:.48em;font-size:clamp(12px,3.54cqw,32px);letter-spacing:.04em;padding:0 .5em}
+#startButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.6%;padding-top:1.2vh}
+#startButtons button{flex-direction:column;gap:.3em;min-width:0;height:100%;min-height:0;font-size:clamp(12px,4.2cqw,36px);line-height:1.15;letter-spacing:.04em;padding:0 .45em}
 #startButtons .altBtn{background:#263851eb;border-block:1px solid #b1d4ff40}
 #startButtons .altBtn:hover{background:#364e70}
-#startButtons #careerBtn{
- grid-column:1/-1;justify-content:flex-start;font-size:clamp(16px,4.76cqw,43px);padding-inline:5.2% 4%;
- background:linear-gradient(110deg,transparent 74%,#faff9c88),var(--acid);color:#0a1526;
-}
-#homeNextStage{margin-left:auto;font-size:.6em;font-weight:800;letter-spacing:.025em}
-#careerBtn .goMarks{width:1.28em;transition:transform .2s}
+#startButtons #careerBtn{background:linear-gradient(110deg,transparent 65%,#faff9c88),var(--acid);color:#0a1526}
+.raceLabel,.raceDetail{display:flex;align-items:center;gap:.4em}
+.raceLabel svg{width:1.12em;height:1.12em}
+.raceDetail{font-size:max(10px,.67em);font-weight:750;letter-spacing:.01em}
 #startButtons #start.low:not(.navFocus){color:#ffd5b1;background:#493136}
 #startButtons button.navFocus{color:#0a1526;background:#fff}
 /* Paint choices sit under the car, independent of keyboard or touch hints. */
@@ -1517,10 +1515,10 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 @media(hover:hover){
  #tools.home .square:not(.navFocus):hover,#tools.home :is(#stamina,#shopBtn):not(.navFocus):hover{background:#283d5b}
  .dailyTools button:hover svg{transform:translateY(-2px)}
- #careerBtn:hover .goMarks{transform:translateX(10%)}
+ #startButtons #careerBtn:hover{background:#f2ff89}
 }
 @media(prefers-reduced-motion:reduce){
- #garage button,#tools.home button,#careerBtn .goMarks{transition:none}
+ #garage button,#tools.home button{transition:none}
 }
 @container deck (width < 400px){
  #stats{font-size:9px}
@@ -1542,8 +1540,8 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  .meta{gap:.44em;font-size:min(10px,9.3cqw)}
  #best+#courseIcon{width:17%}
  #best:not([hidden])+#courseIcon{display:none}
- #startButtons button{gap:.28em}
- #homeNextStage{font-size:.65em}
+ #startButtons button{gap:.18em}
+ .raceDetail{font-size:clamp(9px,3.5cqw,10px)}
 }
 @container deck (width < 272px){
  #stats{display:none}
@@ -1571,13 +1569,12 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  }
  #garage{--mid:calc((100vw + var(--panel))/2);--finish:calc(var(--dock) + var(--base) + 6.8vh)}
  #garageView{top:20%;bottom:calc(var(--finish) + 7vh)}
- #side{top:calc(var(--bar) + var(--roof) + 1.2vh);bottom:calc(3.4vh + var(--base));grid-template-rows:1fr 14.2vh 14.2vh 24.4vh;gap:1.2vh}
+ #side{top:calc(var(--bar) + var(--roof) + 1.2vh);bottom:calc(3.4vh + var(--base));grid-template-rows:1fr 16vh 16vh 17vh;gap:1.2vh}
  .homeTitle{min-height:0;gap:0;padding-bottom:0}
  .kicker,#bindings,#footer{display:none}
  .brand{width:auto;max-width:93%;height:87%;max-height:26vh}
  #startButtons{padding-top:1vh}
- #startButtons button{font-size:clamp(11px,4cqw,16px)}
- #startButtons #careerBtn{font-size:clamp(14px,5.5cqw,20px)}
+ #startButtons button{font-size:clamp(12px,4.8cqw,18px)}
  #stats div{line-height:1.45}
  .finishes{font-size:clamp(10px,min(1.46vw,2.94vh),15px);gap:.86em}
  #orbitBtn{padding-right:.8em}
@@ -1612,13 +1609,14 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #paint .swatch{width:2.54em}
 }
 @media(orientation:landscape) and (max-width:530px){
- #homeLevel .levelXP,#stamina>svg,#orbitBtn svg,.dailyTools svg,#startButtons .altBtn>svg{display:none}
+ #homeLevel .levelXP,#stamina>svg,#orbitBtn svg,.dailyTools svg{display:none}
  #tools.home .square{width:29px}
  #driverName{max-width:5em}
  #homeLevel{grid-template-columns:1fr}
  #paint{gap:.2em}
  #paint .swatch{width:2.42em}
- #startButtons button{font-size:10px}
+ #startButtons button{font-size:12px}
+ #startButtons .raceLabel svg{display:none}
 }
 @media(orientation:portrait){
  #garage,#tools.home{
@@ -1626,7 +1624,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
   --bar:min(11vw,5.75vh);--dock:min(16vw,7.9vh);--panel:min(92vw,70vh);
  }
  #garage{
-  --mid:50%;--stack:35.5vh;--finish:calc(var(--base) + var(--dock) + var(--stack) + 5.8vh);
+  --mid:50%;--stack:33vh;--finish:calc(var(--base) + var(--dock) + var(--stack) + 5.8vh);
   background:linear-gradient(0deg,#060d19 16%,#0a1426f7 39%,#0a14269c 49%,transparent 63%),
    linear-gradient(180deg,#040c1afd,#071329ae 11%,transparent 28%);
  }
@@ -1656,11 +1654,10 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #paintLabel{margin-right:.16em}
  .loadout{
   position:absolute;left:calc(50% - var(--panel)/2);bottom:calc(var(--dock) + var(--base) + 1.8vh);
-  display:grid;container:deck / inline-size;width:var(--panel);height:var(--stack);grid-template-rows:9vh 9vh 16vh;gap:.75vh;
+  display:grid;container:deck / inline-size;width:var(--panel);height:var(--stack);grid-template-rows:10.5vh 10.5vh 10.5vh;gap:.75vh;
  }
  #startButtons{padding-top:.92vh}
- #startButtons button{font-size:clamp(12px,3.95cqw,23px)}
- #startButtons #careerBtn{font-size:clamp(16px,5.3cqw,32px)}
+ #startButtons button{font-size:clamp(13px,4.7cqw,27px)}
 }
 @media(orientation:portrait) and (max-width:375px){
  #profileBtn{gap:.35em}
@@ -1671,8 +1668,8 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 }
 @media(orientation:portrait) and (min-aspect-ratio:2/3){
  #garage,#tools.home{--panel:min(92vw,69vh);--bar:6vh;--dock:8.6vh}
- #garage{--stack:37vh}
- .loadout{grid-template-rows:9.6vh 9.6vh 16.3vh}
+ #garage{--stack:35vh}
+ .loadout{grid-template-rows:11vh 11vh 11.5vh}
  .homeTitle{top:calc(var(--roof) + var(--bar) + 1.65vh)}
  .brand{width:22vh}
 }
@@ -1746,12 +1743,14 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
   <button id="next" aria-label="下一条赛道" data-icon="right"></button>
  </div>
  <div id="startButtons">
-  <button class="mainBtn" id="careerBtn"><span data-icon="flag"></span>生涯模式
-   <span id="homeNextStage"></span>
-   <svg viewBox="0 0 36 32" aria-hidden="true" class="goMarks"><path class="fill" d="M0 1h10l9 15-9 15H0l9-15zm16 0h10l9 15-9 15H16l9-15z"/></svg>
+  <button class="altBtn" id="start">
+   <span class="raceLabel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18a10 10 0 1 1 20 0M5 13h2m5-7v2m-4.6.2 1.4 1.5M17 13h2m-7 2 5-6"/><circle cx="12" cy="15" r="1.8"/></svg>快速比赛</span>
+   <span class="raceDetail">1 圈<span class="raceFee" aria-label="消耗 5 点体力"><svg aria-hidden="true" viewBox="0 0 18 24"><path class="fill" d="M8 1h9l-6 8h6L4 23l3-10H1Z"/></svg>5</span></span>
   </button>
-  <button class="altBtn" id="start"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18a10 10 0 1 1 20 0M5 13h2m5-7v2m-4.6.2 1.4 1.5M17 13h2m-7 2 5-6"/><circle cx="12" cy="15" r="1.8"/></svg>快速比赛<span class="raceFee" aria-label="消耗 5 点体力"><svg aria-hidden="true" viewBox="0 0 18 24"><path class="fill" d="M8 1h9l-6 8h6L4 23l3-10H1Z"/></svg>5</span></button>
-  <button class="altBtn" id="practice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h8l5 16H3zM12 4v3m0 5v2m0 4v2"/></svg>自由练习</button>
+  <button class="mainBtn" id="careerBtn">
+   <span class="raceLabel"><span data-icon="flag"></span>生涯模式</span>
+   <span class="raceDetail" id="homeNextStage"></span>
+  </button>
  </div>
  </div>
 </div>
@@ -1765,7 +1764,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 </section>
 <section id="race" hidden>
  <div id="progress"></div>
- <div id="hudTop"><div id="rank"><span id="pos">4</span><span id="rankSmall"> / 4</span></div><div id="mode" hidden>练习</div>
+ <div id="hudTop"><div id="rank"><span id="pos">4</span><span id="rankSmall"> / 4</span></div><div id="mode" hidden>试驾</div>
   <div id="topInfo"><span id="trackTitle"></span><span id="stopwatch"></span><span id="stageHud" hidden></span></div>
  </div>
  <div id="routeInfo"></div><canvas id="hudMap" width="420" height="380"></canvas>
@@ -9297,7 +9296,7 @@ chase(t,e,n,s=!1){let r=this.c,a=this.cam,o=r.sample(t.s),l=this.cars[0];Dl(l,r,
 ];
 function jh(i){let t=eo[i],e=new Fs(t.points.map(v=>new nt(...v)),!0,"centripetal");e.arcLengthDivisions=12e3;let n=e.getLength(),s=Math.ceil(n/.8),r=n/s,a=Array.from({length:s},(v,M)=>e.getPointAt(M/s)),o=(v,M)=>Math.atan2(v.x-M.x,v.z-M.z),l=v=>(v+s)%s,c=v=>Math.atan2(Math.sin(v),Math.cos(v)),h=a.map((v,M)=>o(a[l(M-1)],a[l(M+1)])),u=a.map((v,M)=>(a[l(M+2)].y-a[l(M-2)].y)/(4*r)),d=a.map((v,M)=>c(h[l(M+5)]-h[l(M-5)])/(10*r));function m(v){let M=(v%n+n)%n/r,p=Math.min(s-1,Math.floor(M)),f=(p+1)%s,L=M-p,R=a[p],w=a[f],U=h[p]+c(h[f]-h[p])*L,k=-Math.sin(U),F=-Math.cos(U);return{x:R.x+(w.x-R.x)*L,y:R.y+(w.y-R.y)*L,z:R.z+(w.z-R.z)*L,dx:k,dz:F,rx:-F,rz:k,yaw:U,grade:u[p]+(u[f]-u[p])*L,k:d[p]+(d[f]-d[p])*L}}return{...t,...courseStyles[i],id:i,length:n,step:r,sample:m}}var Zt=i=>document.getElementById(i),Se=(i,t)=>Zt(i).hidden=!t,Ne=(i,t)=>{Zt(i).textContent!==String(t)&&(Zt(i).textContent=t)},E0={right:'<path d="m9 5 7 7-7 7"/>',left:'<path d="m15 5-7 7 7 7"/>',flag:'<path class="fill" fill-rule="evenodd" d="M3 3h18v13H5v6H3z M5 5v4.5h4V5zM13 5v4.5h4V5zM9 9.5V14h4V9.5zM17 9.5V14h2V9.5z"/>',camera:'<path d="M3 6h12v13H3zM15 10l6-4v13l-6-4z"/>',pause:'<path class="fill" d="M5 4h5v16H5zm9 0h5v16h-5z"/>',sound:'<path d="M12 3 6 8H3v8h3l6 5zM16 8q3 4 0 8M19 5q6 7 0 14"/>',muted:'<path d="M12 3 6 8H3v8h3l6 5zM16 9l6 6m0-6-6 6"/>',help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4.8 7-4.2 6.1-.2C14.8 11 12 11.2 12 14M12 17v.2"/>',full:'<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',exit:'<path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/>',straight:'<path d="M12 21V3M5 10l7-7 7 7"/>',turnL:'<path d="M18 21V12q0-4-5-4H4m5-5L4 8l5 5"/>',turnR:'<path d="M6 21V12q0-4 5-4h9m-5-5 5 5-5 5"/>'},oo=i=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+E0[i]+"</svg>";document.querySelectorAll("[data-icon]").forEach(i=>i.innerHTML=oo(i.dataset.icon));var er=[16728092,1360127,16449524,12776233,10047999,0x9caec8],Qh=["\u70C8\u7130\u6A59","\u51B0\u5DDD\u84DD","\u73CD\u73E0\u767D","\u9752\u67E0\u9EC4","\u7535\u5149\u7D2B","专属漆"],Nl=i=>String(i).padStart(2,"0"),io=i=>Nl(Math.floor(i/60))+":"+Nl(Math.floor(i%60))+"."+Nl(Math.floor(i*100)%100),Ol=new to,Bl=Zt("song");Bl.volume=.32;var Hl="redline-drift.v1",oe={paint:0,assist:!0,sound:!0,music:!0,bests:eo.map(()=>null)};function nu(i){try{return JSON.parse(localStorage.getItem(Hl+i))}catch{return null}}function nr(i,t){try{localStorage.setItem(Hl+i,JSON.stringify(t))}catch{}}function Gl(i){let t=nu(".result."+i),e=oe.bests[i];!t||!Number.isFinite(t.time)||!Number.isFinite(t.pts)||(oe.bests[i]={time:Math.min(e?.time??1/0,t.time),pts:Math.max(e?.pts||0,t.pts)})}for(let i=0;i<eo.length;i++)Gl(i);for(let i of["paint","assist","sound","music"]){let t=nu("."+i);(i==="paint"?Number.isInteger(t)&&er[t]:typeof t=="boolean")&&(oe[i]=t)}window.addEventListener("storage",i=>{if(i.key?.startsWith(Hl+".result.")){for(let t=0;t<eo.length;t++)Gl(t);ue==="menu"&&Wl()}});
 // Garage and race modes share one input router. Read hardware once per rendered frame.
-var Ie,je=0,Re,fe,ni=[],rr=false,zl=0,ue="menu",iu="race",Ii=0,so=false,
+var Ie,je=0,Re,fe,ni=[],ue="menu",iu="race",Ii=0,so=false,
     kl=performance.now(),no=0,ls=0,su,Qs=0;
 const Vn = () => ue==="race" || ue==="count";
 const driveKeys = {
@@ -9391,7 +9390,7 @@ function highlight(el){
   if(ue!=="menu")el.scrollIntoView({block:"nearest"});
 }
 function menuRows(){
-  return [[Zt("model")],[Zt("track")],[Zt("careerBtn"),Zt("start"),Zt("practice")],
+  return [[Zt("model")],[Zt("track")],[Zt("start"),Zt("careerBtn")],
     [Zt("paint")],[...Zt("tools").querySelectorAll("button:not([hidden])")]];
 }
 function resetNav(){
@@ -9526,7 +9525,7 @@ function onKey(event){
     if(Vn())Fl(); else navigate("back");
     return;
   }
-  if(code==="KeyR"&&(Vn()||ue==="pause"||ue==="result"||ue==="out")){Ri(rr);return}
+  if(code==="KeyR"&&(Vn()||ue==="pause"||ue==="result"||ue==="out")){Ri();return}
   if(Vn()){
     if(code==="KeyC")eu();
     return;
@@ -9793,10 +9792,10 @@ function showEnergy(){
     cs("下次恢复 1 点",'<b id="nextPoint"></b>')+
     cs("恢复至满体力",'<b id="fullPower"></b>')+
     cs("奖励暂存 · 发车后自动补入",'<b id="reservePower"></b>')+
-    '<p>每 5 分钟恢复 1 点，上限 30 点。正式发车和重开各消耗 5 点，取消匹配和自由练习不消耗体力。</p>',
-    sr("energyStart","开始游戏")+sr("energyPractice","自由练习",true),returnButton);
+    '<p>每 5 分钟恢复 1 点，上限 30 点。正式发车和重开各消耗 5 点，取消匹配不消耗体力。</p>',
+    sr("energyStart","快速比赛")+sr("energyCareer","生涯模式",true),returnButton);
   Zt("energyStart").onclick=startMatch;
-  Zt("energyPractice").onclick=()=>Ri(true);
+  Zt("energyCareer").onclick=()=>showCareer();
   renderStamina();
 }
 function insufficientPower(){
@@ -10256,7 +10255,7 @@ function renderWallet(){
   Se("shopStorage",localFallback.has(walletKey));
 }
 function recordFinish(rank){
-  if(rr||!fe.done||fe.settled)return;
+  if(fe.trial||!fe.done||fe.settled)return;
   fe.settled=true;
   const race={at:Date.now(),track:Ie.id,car:fe.car??oe.car,rank,elapsed:fe.elapsed,points:fe.points,drifts:fe.drifts||0,
     boosts:fe.boosts||0,hits:fe.hits,topSpeed:fe.topSpeed,reward:prizeCoins[rank-1]};
@@ -11044,7 +11043,7 @@ function startTrial(){
   const trial={course:Ie,car,paint:kind==="cars"?paints[id]:oe.paint,s:kind==="cars"?6:s%Re.c.length};
   Ie=Re.c;R0();
   Se("shop",false);
-  launchRace(true,readWallet(),null,trial);
+  launchRace(readWallet(),null,trial);
 }
 function endTrial(){
   if(!fe.trial)return;
@@ -11280,7 +11279,7 @@ async function claimDailyReward(){
 const driftTarget=3; // metres of scoring drift
 const tasks=[
   {id:"races",goal:3,label:"累计完赛",unit:"场",coins:15,power:5,gain:r=>1,
-    hint:"完成快速比赛或生涯关卡。练习和试驾不计入。",
+    hint:"完成快速比赛或生涯关卡。商城试驾不计入。",
     icon:'<path d="M5 27V5m0 1c9-6 12 5 22-1v13c-10 6-13-5-22 1"/><path class="fill" d="M6 6h7v6H6zm7 6 7 2v6l-7-2zm7-4 6-2v6l-6 2z"/>'},
   {id:"drifts",goal:10,label:"累计漂移",unit:"次",coins:20,power:5,gain:r=>r.drifts,
     hint:"计分漂移满 "+driftTarget+" 米算 1 次。连续漂移只算一次，完赛后结算。",
@@ -11461,7 +11460,7 @@ function careerProgress(wallet,races=readRaces()){
 }
 // Each row is a milestone path. Inspecting a tier never writes to the wallet.
 const milestoneHints={
-  races:"完成快速比赛或生涯关卡。自由练习和试驾不计入。",
+  races:"完成快速比赛或生涯关卡。商城试驾不计入。",
   drifts:"计分漂移满 "+driftTarget+" 米算 1 次。连续漂移只算一次，完赛后结算。",
   wins:"快速比赛或生涯关卡中，以第一名冲过终点。",
   cars:"在商城购买车型。初始赠车和试驾不计入。",
@@ -11915,7 +11914,7 @@ function showCareer(id){
   Zt("forwardStage").onclick=()=>stepStage(1);
   for(const [i] of chapterPrizes.entries())Zt("chest"+i).onclick=()=>claimChest(i);
   Zt("playStage").onclick=()=>{
-    if(ue==="career"&&stageOpen(selectedStage,readWallet().career))Ri(false,selectedStage);
+    if(ue==="career"&&stageOpen(selectedStage,readWallet().career))Ri(selectedStage);
   };
   renderCareer(wallet);
   renderAchievements(wallet);
@@ -12063,7 +12062,7 @@ function checkKnockout(){
 function startMatch(){
   if(ue==="match"||launchPending)return;
   if(getStamina().points<raceCost){insufficientPower();return}
-  ue="match";rr=false;grid=[];matchTimer=0;
+  ue="match";grid=[];matchTimer=0;
   clearInput();hs();
   if(oe.sound)Ol.unlock();
   Xl(false);
@@ -12087,23 +12086,17 @@ function tickMatch(dt){
     Ne("cardTitle",grid.length===3?"匹配完成  4 / 4":"正在匹配  "+(grid.length+1)+" / 4");
   }
   Zt("matchBar").firstElementChild.style.width=Math.min(100,matchTimer/2.25*100)+"%";
-  if(matchTimer>=2.25&&grid.length===3)Ri(false);
+  if(matchTimer>=2.25&&grid.length===3)Ri();
 }
 let launchPending=false;
-async function Ri(practice=false,stage=null){
+async function Ri(stage=null){
   if(launchPending||ue==="shop")return;
-  if(fe?.trial){launchRace(true,readWallet(),null,fe.trial);return}
-  if(!practice&&(Vn()||["pause","result","out"].includes(ue)))stage=fe.stage;
-  if(practice)stage=null;
+  if(fe?.trial){launchRace(readWallet(),null,fe.trial);return}
+  if(Vn()||["pause","result","out"].includes(ue))stage=fe.stage;
   const selected=ue==="career"?selectedStage:null,button=selected&&Zt("playStage");
   const available=wallet=>
     stage?stageOpen(stage,wallet.career)&&(stage.car!=null||ownedIds("cars",wallet).includes(oe.car)):
       ownedIds("cars",wallet).includes(oe.car)&&ownedIds("tracks",wallet).includes(je);
-  if(practice){
-    const wallet=readWallet();
-    if(!available(wallet)){ir();return}
-    launchRace(true,wallet);return;
-  }
   const from=ue, field=grid;
   launchPending=true;
   try{
@@ -12119,13 +12112,12 @@ async function Ri(practice=false,stage=null){
         saveRaceData(walletKey,wallet);
       }
       saveRaceData(fullKey,now+balance.fullMs+(raceCost-refill)*rechargeMs);
-      launchRace(false,wallet,stage);
+      launchRace(wallet,stage);
     });
   }finally{launchPending=false}
 }
-function launchRace(practice,wallet,stage=null,trial=null){
+function launchRace(wallet,stage=null,trial=null){
   if(ue!=="match")clearInput();
-  rr=practice;
   fe=Yh();
   fe.stage=stage;
   fe.trial=trial;
@@ -12134,18 +12126,18 @@ function launchRace(practice,wallet,stage=null,trial=null){
   // Freeze the player's setup for the lap, even if a second tab buys an upgrade.
   fe.spec=tunedCar(fe.car,wallet);
   fe.drifts=fe.driftMeters=fe.driftGap=0;
-  if(!practice)Re.selectRivals(grid);
-  ni=practice?[]:Jh(Ie,grid.length).map((r,i)=>Object.assign(r,grid[i]));
-  if(practice)fe.s=trial?.s??6;
+  if(!trial)Re.selectRivals(grid);
+  ni=trial?[]:Jh(Ie,grid.length).map((r,i)=>Object.assign(r,grid[i]));
+  if(trial)fe.s=trial.s;
   if(trial)Re.selectCar(fe.car,paintFor(fe.car,trial.paint));
-  zl=1;so=false;Ii=practice?0:3;
-  ue=practice?"race":"count";
+  so=false;Ii=trial?0:3;
+  ue=trial?"race":"count";
   Xl(true);
-  Se("rank",!practice);
-  Se("mode",practice);Ne("mode",trial?"试驾":"练习");
+  Se("rank",!trial);
+  Se("mode",!!trial);
   Ne("rankSmall"," / "+(ni.length+1));
   Se("stageHud",!!stage);
-  Ne("trackTitle",trial?Ie.name:stage?Nl(stage.id)+" · "+(stage.boss?"对决 "+stage.boss.name:Ie.name):Ie.name+" · "+(practice?"第 1 圈":"1 圈"));
+  Ne("trackTitle",trial?Ie.name:stage?Nl(stage.id)+" · "+(stage.boss?"对决 "+stage.boss.name:Ie.name):Ie.name+" · 1 圈");
   Re.trails.clear();
   Re.chase(fe,ni,0,true);
   hs();ql();Zl();
@@ -12173,7 +12165,7 @@ function Yl(cap,title,body,actions,footer=""){
   resetNav();
   selectCardAction();
   if(Zt("returnHome"))Zt("returnHome").onclick=ir;
-  if(Zt("restart"))Zt("restart").onclick=()=>Ri(rr);
+  if(Zt("restart"))Zt("restart").onclick=()=>Ri();
   for(const [id,key] of [["assist","assist"],["bgm","music"]]){
     if(Zt(id))Zt(id).onclick=()=>{
       oe[key]=!oe[key];Ne(id,oe[key]?"开启":"关闭");nr("."+key,oe[key]);
@@ -12189,10 +12181,10 @@ function P0(){
     cs("触屏","左侧方向盘　右侧漂移 / 喷气")+
     cs("视角 / 暂停","键盘 C / Esc　手柄 Y / Start")+
     "<p>触屏斜推可同时加速和转向。车速超过 <b>33 km/h</b> 后，转向并按住漂移蓄能。出弯时松开漂移，再按喷气加速。喷气需要车速超过 15 km/h。</p>"+
-    "<p>正式发车和重开各消耗 5 点体力，体力上限 30 点，每 5 分钟恢复 1 点。自由练习免费，历史对局只记录正式完赛成绩。</p>"+
-    "<p>正式完赛第 1 至 4 名依次奖励 "+prizeCoins.join("、")+" 金币，可在商城购买赛车和赛道。自由练习不发放金币。</p>"+
+    "<p>正式发车和重开各消耗 5 点体力，体力上限 30 点，每 5 分钟恢复 1 点。历史对局只记录正式完赛成绩。</p>"+
+    "<p>正式完赛第 1 至 4 名依次奖励 "+prizeCoins.join("、")+" 金币，可在商城购买赛车和赛道。</p>"+
     "<p>生涯模式每关获得 1 星即可继续，想拿 3 星需在同一场完成全部目标。每章累计 30、60、90 星可各领一个宝箱。指定车辆和赛道无需购买。</p>"+
-    "<p>比赛按冲线顺序排名，自由练习不限圈数。菜单用上下选择、左右切换，按 Enter 或手柄 A 确认。</p>"+lu(),sr("got","知道了"));
+    "<p>比赛按冲线顺序排名。菜单用上下选择、左右切换，按 Enter 或手柄 A 确认。</p>"+lu(),sr("got","知道了"));
   Zt("got").onclick=ir;
 }
 function Fl(){
@@ -12200,12 +12192,11 @@ function Fl(){
   iu=ue;ue="pause";clearInput();hs();
   const hint=driveHints[device];
   const stage=fe.stage;
-  Yl("PAUSE　/　"+Ie.en,stage?Nl(stage.id)+" · "+stage.name:rr?"练习暂停":"比赛暂停",lu()+
+  Yl("PAUSE　/　"+Ie.en,stage?Nl(stage.id)+" · "+stage.name:fe.trial?"试驾暂停":"比赛暂停",lu()+
     (stage?goalList(stage,0,fe,cu()):"")+
-    '<p>'+hint[0]+'<br>'+hint[1]+'　'+hint[2]+'</p>'+(rr?"":staminaLine()),sr("resume","继续驾驶")+sr("restart","重新开始",true),
+    '<p>'+hint[0]+'<br>'+hint[1]+'　'+hint[2]+'</p>'+(fe.trial?"":staminaLine()),sr("resume","继续驾驶")+sr("restart","重新开始",true),
     stage?'<div class="resultLinks"><button id="stageMap">返回关卡</button>'+returnButton+'</div>':returnButton);
   if(fe.trial){
-    Ne("cardTitle","试驾暂停");
     Ne("returnHome","返回商城");
     Zt("returnHome").onclick=endTrial;
   }
@@ -12290,7 +12281,6 @@ function D0(){
   Zt("upgradeBtn").onclick=showUpgrade;
   Zt("next").onclick=()=>stepTrack(1);
   Zt("prev").onclick=()=>stepTrack(-1);
-  Zt("practice").onclick=()=>Ri(true);
   Zt("careerBtn").onclick=()=>showCareer();
   Zt("start").onclick=startMatch;
   Zt("help").onclick=P0;
@@ -12339,7 +12329,7 @@ function updateBoostGauge(fuel){
   Zt("boostGauge").classList.toggle("empty",percent===0);
   button.classList.toggle("empty",percent===0);
 }
-function U0(){let i=-1,t=0;for(let n=0;n<=100;n+=6){let s=Ie.sample(fe.s+n).k;if(Math.abs(s)>.008){i=n,t=s;break}}let e=i===-1?"straight":t>0?"turnL":"turnR";return Zt("routeInfo").dataset.sign!==e&&(Zt("routeInfo").dataset.sign=e,Zt("routeInfo").innerHTML=oo(e)+'<span id="routeText"></span>'),Ne("routeText",i===-1?Ie.length-fe.s<140?"\u7EC8\u70B9":"\u76F4\u9053":i<12?t>0?"\u5DE6\u5F2F":"\u53F3\u5F2F":i+" m"),i}function Zl(){let i=fe,t=Math.round(i.v*3.6);Ne("pos",cu()),Ne("stopwatch",i.trial?"剩余 "+Math.ceil(Math.max(0,trialSeconds-i.elapsed))+" 秒":io(i.elapsed)),Ne("gear",i.gear),Ne("velocity",String(t).padStart(3,"0")),updateBoostGauge(i.fuel),Zt("progress").style.width=100*Me(i.s/Ie.length,0,1)+"%",Ne("notify",Ii>0?Math.ceil(Ii):fe.elapsed<.77&&!rr?"GO!":""),Ne("banked","\u6F02\u79FB\u79EF\u5206  "+i.points);let e=i.chain>1;Ne("slideLabel",e?"DRIFT  \xD7"+i.combo:i.scoreLife>0?"\u8FDE\u51FB\u7ED3\u7B97":""),Ne("points",e?Math.floor(i.chain):i.scoreLife>0?"+"+i.banked:"");  const distance=U0();
+function U0(){let i=-1,t=0;for(let n=0;n<=100;n+=6){let s=Ie.sample(fe.s+n).k;if(Math.abs(s)>.008){i=n,t=s;break}}let e=i===-1?"straight":t>0?"turnL":"turnR";return Zt("routeInfo").dataset.sign!==e&&(Zt("routeInfo").dataset.sign=e,Zt("routeInfo").innerHTML=oo(e)+'<span id="routeText"></span>'),Ne("routeText",i===-1?Ie.length-fe.s<140?"\u7EC8\u70B9":"\u76F4\u9053":i<12?t>0?"\u5DE6\u5F2F":"\u53F3\u5F2F":i+" m"),i}function Zl(){let i=fe,t=Math.round(i.v*3.6);Ne("pos",cu()),Ne("stopwatch",i.trial?"剩余 "+Math.ceil(Math.max(0,trialSeconds-i.elapsed))+" 秒":io(i.elapsed)),Ne("gear",i.gear),Ne("velocity",String(t).padStart(3,"0")),updateBoostGauge(i.fuel),Zt("progress").style.width=100*Me(i.s/Ie.length,0,1)+"%",Ne("notify",Ii>0?Math.ceil(Ii):fe.elapsed<.77&&!fe.trial?"GO!":""),Ne("banked","\u6F02\u79FB\u79EF\u5206  "+i.points);let e=i.chain>1;Ne("slideLabel",e?"DRIFT  \xD7"+i.combo:i.scoreLife>0?"\u8FDE\u51FB\u7ED3\u7B97":""),Ne("points",e?Math.floor(i.chain):i.scoreLife>0?"+"+i.banked:"");  const distance=U0();
   ou();
   if(fe.stage)updateStageHud();
   const hints=driveHints[device];
@@ -12357,7 +12347,7 @@ function N0(dt){
     return;
   }
   const input=w0();
-  if(rr&&!so&&!input.gas)return;
+  if(fe.trial&&!so&&!input.gas)return;
   so=true;
   const before=fe.slideDist;
   Zh(fe,Ie,input,dt);
@@ -12383,10 +12373,7 @@ function N0(dt){
     checkKnockout();
     if(fe.out)return;
   }
-  if(!fe.done)return;
-  if(!rr){L0();return}
-  zl++;fe.s-=Ie.length;fe.done=false;fe.elapsed=0;
-  Ne("trackTitle",Ie.name+" · 第 "+zl+" 圈");
+  if(fe.done)L0();
 }
 function hu(now){
   const dt=Me((now-kl)/1000,0,.12);
