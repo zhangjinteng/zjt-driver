@@ -1050,6 +1050,21 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #card[data-mode=achievements] .cap{color:var(--gold)}
 .careerCount{position:absolute;right:var(--inset);top:calc(var(--inset) + 1.6em);font-weight:800;color:#bdcbe0}
 #achievementCount{font-size:1.72em;font-weight:950;color:var(--gold);font-style:italic}
+#achievementTabs{display:flex;gap:.4em}
+#achievementTabs button{
+ flex:1;background:#202e43;color:#cad6e9;border-bottom:2px solid #3f516e;gap:.75em;
+ min-height:2.9em;font-weight:850;clip-path:var(--slant)
+}
+#achievementTabs button[aria-pressed=true]{background:linear-gradient(100deg,#624525,#342d26);color:var(--gold);border-color:var(--gold)}
+#achievementTabs small{font-size:.82em;font-weight:700;font-variant-numeric:tabular-nums}
+#achievementTabs .ready small{padding:.22em .56em;background:var(--gold);color:#231c16}
+#chapterStars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.36em;margin-top:.8em}
+#chapterStars+#achievementList{margin-top:.45em}
+#chapterStars div,#chapterStars strong{display:flex;align-items:center;justify-content:center;gap:.45em}
+#chapterStars div{background:#1c293e;padding:.67em .2em;color:#bed1ed;font-size:.86em}
+#chapterStars strong{font-style:italic;color:#fff;gap:.24em}
+#chapterStars .full{background:linear-gradient(110deg,#144449,#183333);color:#8cf5dc}
+#chapterStars .full strong{color:inherit}
 #achievementList{list-style:none;display:grid;gap:.35em;margin:1em 0 .6em;padding:0}
 #achievementList li,.tierPrizes{
  display:grid;grid-template-columns:var(--stat) repeat(5,minmax(0,1fr));gap:.35em;
@@ -1082,11 +1097,17 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #achievementMessage{min-height:1.5em;line-height:1.5;font-weight:800;color:#ffdc90}
 #card #claimAchievements:enabled:not(.navFocus){background:var(--gold)}
 #card #claimAchievements:disabled{transition:none}
-@media(min-height:571px) and (max-height:740px){
- #card[data-mode=achievements]{max-height:96vh;padding-block:1.28em;font-size:clamp(13px,2vh,15px)}
+@media(min-height:571px) and (max-height:840px){
+ #card[data-mode=achievements]{max-height:96vh;padding-block:1.28em;font-size:clamp(12px,min(1.96vh,1.6vw),16px)}
+ #card[data-mode=achievements] .careerCount{top:2.5em}
+ #card[data-mode=achievements] .actions{margin-top:.9em}
+ #card[data-mode=achievements] .careerStat{padding-block:.45em}
 }
 @media(max-width:620px){
- #card[data-mode=achievements]{--inset:clamp(10px,3.5vw,18px);--stat:7.5em;font-size:clamp(12px,3.2vw,14px)}
+ #card[data-mode=achievements]{--inset:clamp(10px,3.5vw,18px);--stat:8em;font-size:clamp(12px,3.2vw,14px)}
+ #achievementTabs button{gap:.5em}
+ #chapterStars div{flex-direction:column;gap:.23em;font-size:.9em;padding-block:.44em}
+ .careerStat strong{white-space:nowrap}
  #card[data-mode=achievements] h2{font-size:1.8em}
  .careerStat{grid-template-columns:1.65em 1fr;column-gap:.34em;padding:.55em .42em}
  #achievementList li,.tierPrizes{gap:3px}
@@ -1095,13 +1116,18 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  .tierPrizes :is(.dayCoins,.dayPower){font-size:.94em;gap:.16em}
 }
 @media(max-width:374px){
- #card[data-mode=achievements]{--stat:5em}
+ #card[data-mode=achievements]{--stat:5.45em}
+ .careerStat strong{font-size:.94em}
  .careerStat{grid-template-columns:1fr;text-align:center}
  .careerStat svg{display:none}
  .tierPrizes :is(.dayCoins,.dayPower){font-size:.85em}
 }
 @media(max-height:570px) and (orientation:landscape){
  #card[data-mode=achievements]{--inset:16px;--stat:10.5em;font-size:12px;padding-block:.72em}
+ #achievementTabs{position:absolute;top:.41em;left:23%;width:54%;font-size:.96em}
+ #achievementTabs button{min-height:2.3em}
+ #chapterStars{margin:.55em 0 0}
+ #chapterStars div{flex-direction:row;padding:.38em .1em;font-size:.86em}
  #card[data-mode=achievements] .cap{display:none}
  #card[data-mode=achievements] h2{font-size:1.5em;margin-bottom:0}
  #card[data-mode=achievements] .actions{margin:.56em 0 0}
@@ -1110,7 +1136,8 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #achievementList{gap:3px;margin:.55em 0}
  .careerStat{display:flex;gap:.42em;padding:.3em .5em}
  .careerStat svg{width:1.65em}
- .careerStat span{margin-left:auto}
+ .careerStat span{margin-left:auto;white-space:nowrap}
+ #achievement-bosses strong{font-size:.93em}
  .tier{font-size:1em}
  .tier::before,.tier i{height:2px;bottom:.15em}
  .tierPrizes{margin-bottom:.45em;padding-bottom:.55em}
@@ -1119,7 +1146,9 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #card[data-mode=achievements] .dailyRule{margin:0;font-size:11px}
 }
 @media(max-height:570px) and (max-width:655px) and (orientation:landscape){
- #card[data-mode=achievements]{--inset:12px;--stat:9.6em;padding-block:.43em}
+ #card[data-mode=achievements]{--inset:12px;--stat:10.55em;padding-block:.65em}
+ #achievementTabs{top:.34em}
+ #card[data-mode=achievements] h2{margin-bottom:.44em}
  #achievementList{margin:.32em 0}
  .careerStat{gap:.25em;padding:.19em .42em}
  .tierPrizes{margin-bottom:.23em;padding-bottom:.32em}
@@ -1127,8 +1156,19 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #card[data-mode=achievements] .actions{margin-top:.38em}
 }
 @media(max-height:570px) and (max-width:490px) and (orientation:landscape){
- #card[data-mode=achievements]{--stat:7.6em}
+ #card[data-mode=achievements]{--stat:8.75em}
+ #achievementTabs{font-size:.89em;left:22%}
  .careerStat svg{display:none}
+}
+@media(max-height:355px) and (orientation:landscape){
+ #card[data-mode=achievements]{font-size:11px;max-height:97vh}
+ #card[data-mode=achievements] .actions button{height:2.68em}
+ #chapterStars div{padding-block:.21em}
+}
+@media(max-height:660px) and (orientation:portrait){
+ #card[data-mode=achievements]{max-height:97vh;font-size:12px}
+ #card[data-mode=achievements] .actions{margin-top:.7em}
+ #achievementList{margin-top:.65em}
 }
 /* The three race modes share a single row in the garage. */
 #startButtons{container-type:inline-size;gap:0}
@@ -1157,8 +1197,12 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #card[data-mode=career] h2{grid-area:title;line-height:1.15;margin:0 0 .55em}
 #card[data-mode=career] #storageNote{grid-area:note;margin:0}
 #tourTotal,#chapterGrade{display:flex;align-items:center;font-variant-numeric:tabular-nums;white-space:nowrap}
-#tourTotal{grid-area:total;justify-self:end;gap:.45em;color:var(--gold);font-weight:900;font-size:1.18em;font-style:italic}
+#tourHeader{grid-area:total;justify-self:end;display:flex;align-items:center;gap:1.1em}
+#tourTotal{gap:.45em;color:var(--gold);font-weight:900;font-size:1.18em;font-style:italic}
 #tourTotal span{color:#e2ecfa;border-right:1px solid #ffffff40;padding-right:.94em;margin-right:.46em;font-size:.9em}
+#tourAchievements{background:#27344b;color:var(--gold);padding:.72em 1.2em;clip-path:var(--slant);border-bottom:2px solid var(--gold);font-weight:850}
+#tourAchievements.ready{background:var(--gold);color:#141d2d}
+#tourAchievements svg{width:1.5em;height:1.5em}
 .tourMap{grid-area:map;display:flex;flex-direction:column;align-self:stretch}
 .chapterHeading{display:flex;align-items:center;gap:.8em;background:#22304a;padding:.2em .25em;border-left:3px solid var(--acid)}
 .chapterHeading button{width:2.6em;height:2.6em}
@@ -1243,7 +1287,9 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #card[data-mode=career]{--pad:1em;font-size:clamp(10px,min(1.63vw,3.14vh),14px);padding-block:.8em;grid-template-areas:"title total" "map detail" "map power" "map buttons" "note note"}
  #card[data-mode=career] .cap{display:none}
  #card[data-mode=career] h2{font-size:1.54em;margin-bottom:.34em}
- #tourTotal{font-size:1em;margin-bottom:.56em}
+ #tourHeader{margin-bottom:.56em}
+ #tourTotal{font-size:1em}
+ #tourAchievements{padding:.45em 1.1em}
  .chapterHeading button{height:2.15em}
  #stageGrid{min-height:10em}
  .stageBanner{padding:.47em .85em}
@@ -1258,11 +1304,14 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  .tourResult{margin:0 0 .34em}
  .tourResult .stageGoals>div{padding:.18em .48em}
 }
-@media(max-aspect-ratio:1/1),(max-width:459px){
+@media(max-aspect-ratio:1/1),(max-width:429px){
  #card[data-mode=career]{--pad:1.1em;width:min(94vw,32em);grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "map" "detail" "power" "buttons" "note";font-size:clamp(11px,min(3.45vw,1.72vh),16px)}
  #card[data-mode=career] h2{font-size:1.65em;margin:0 0 .6em}
  #card[data-mode=career] .cap{display:none}
- #tourTotal{grid-area:title;font-size:1em;margin-bottom:.96em}
+ #tourHeader{grid-area:title;margin-bottom:.9em;gap:.64em}
+ #tourTotal{font-size:.97em;gap:.28em}
+ #tourTotal span{padding-right:.5em;margin-right:.2em}
+ #tourAchievements{font-size:.95em;padding:.54em .88em;gap:.22em}
  .chapterHeading{gap:.4em}
  #stageGrid{min-height:10.8em}
  #chestRow button{gap:.35em;padding:.54em .14em}
@@ -1308,6 +1357,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 @media(max-height:620px) and (orientation:portrait){
  #card[data-mode=career]{padding-block:.68em;max-height:98vh}
  #card[data-mode=career] h2{margin-bottom:.32em}
+ #tourHeader{margin-bottom:.51em}
  #stageGrid em{font-size:1.29em}
  #stageGrid .starGrade{font-size:.69em}
  #stageGrid .duel small{font-size:.59em}
@@ -1488,7 +1538,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 2 2 4-5m-6 9 2 2 4-5m-6 9 2 2 4-5M13 6h8m-8 6h8m-8 6h8"/></svg>
  <span>任务</span>
 </button>
-<button id="achievementBtn" title="车手成就">
+<button id="achievementBtn" title="成就中心">
  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 9-5-7h5l3 4 3-4h5l-5 7"/><circle cx="12" cy="15" r="7"/><path class="fill" d="m12 10.5 1.4 2.9 3.1.5-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.5z"/></svg>
  <span>成就</span><small id="achievementBadge"></small>
 </button>
@@ -8194,7 +8244,8 @@ function readWallet(){
   }
   wallet.achievements={};
   wallet.career=readCareer(saved?.career);
-  for(const {id,goals} of achievements){
+  if(Number.isSafeInteger(saved?.bossWins)&&saved.bossWins>0)wallet.bossWins=saved.bossWins;
+  for(const {id,goals} of allAchievements){
     const count=saved?.achievements?.[id];
     wallet.achievements[id]=Number.isSafeInteger(count)?Me(count,0,goals.length):0;
   }
@@ -8244,10 +8295,10 @@ function renderWallet(){
     renderStageBonus();
   }
   if(ue==="profile")renderProfileStats();
-  if(ue==="menu"||ue==="achievements"||ue==="result"){
+  if(ue==="menu"||ue==="achievements"||ue==="result"||ue==="career"){
     const races=readRaces();
     if(ue==="menu")renderLevel("homeLevel",races);
-    renderAchievements(wallet,races);
+    renderAchievements(wallet,careerProgress(wallet,races));
   }
   Se("shopStorage",localFallback.has(walletKey));
 }
@@ -8272,6 +8323,8 @@ function recordFinish(rank){
       for(const {id,goal} of tasks)progress[id]=Math.min(goal,progress[id]+earned[id]);
       wallet.missions=progress;
     }
+    // Count before updating either ledger, including any legacy wins missing from history.
+    if(driver.stage?.boss&&rank===1)wallet.bossWins=countBossWins(wallet,races)+1;
     if(driver.stage)settleStage(driver,race,wallet.career);
     saveRaceData(racesKey,[race,...races]);
     grantReward(wallet,{coins:race.reward+(race.bonus||0)+gained*levelReward.coins,power:gained*levelReward.power},Date.now());
@@ -8767,9 +8820,8 @@ function claimTasks(){
   });
 }
 
-// Career progress comes from completed races and purchased items. Only the
-// number of claimed tiers in each category needs to be saved in the wallet.
-const achievements=[
+// Both groups share the tier payouts. Each metric keeps its own claimed tier.
+const driverAchievements=[
   {id:"races",label:"累计完赛",unit:"场",goals:[1,5,20,50,100]},
   {id:"drifts",label:"累计漂移",unit:"次",goals:[10,50,100,300,1000]},
   {id:"wins",label:"累计夺冠",unit:"次",goals:[1,3,10,25,50]},
@@ -8778,28 +8830,60 @@ const achievements=[
   {id:"tracks",label:"解锁赛道",unit:"条",goals:[1,3,5,10,20],
     icon:'<path d="M19 25H7c-4 0-6-4-4-7L12 5c2-3 7-2 7 2v5c0 2 1 3 3 3h3c5 0 6 8 1 10h-2M22 21v8M19 21v8"/>'}
 ];
+const tourMilestones=[
+  {id:"clears",label:"累计通关",unit:"关",goals:[1,10,20,40,60],
+    icon:'<path d="M6 28V5c8-6 12 6 21 0v14c-9 6-13-6-21 0M6 12c8-6 12 6 21 0M13 4v14m7-11v14"/>'},
+  {id:"stars",label:"累计星星",unit:"星",goals:[3,30,60,120,180],
+    icon:'<path d="m16 2 4.3 9.1L30 12.5l-7 7 1.6 9.5-8.6-4.5L7.4 29 9 19.5l-7-7 9.7-1.4Z"/>'},
+  {id:"bosses",label:"击败 BOSS",unit:"次",goals:[1,3,6,10,20],
+    icon:'<path d="m4 21-2-13 8 6 6-10 6 10 8-6-2 13ZM5 25h22M16 14v3"/>'},
+  {id:"perfect",label:"满星章节",unit:"章",goals:[1,2,3,4,6],
+    icon:'<path d="M8 4h16v6c0 6-3 11-8 11s-8-5-8-11ZM8 7H3c0 7 2 9 6 9m15-9h5c0 7-2 9-6 9M16 21v6m-6 1h12M13 12l2 2 4-5"/>'}
+];
+const allAchievements=[...driverAchievements,...tourMilestones];
 const tierRewards=[
   {coins:20,power:5},{coins:40,power:5},{coins:80,power:10},{coins:120,power:10},{coins:200,power:15}
 ];
+function countBossWins(wallet,races){
+  // One clear per starred boss is guaranteed, even if its finish is missing.
+  // Account for that minimum per stage and keep every recorded rematch win.
+  const wins=chapters.map(()=>0);
+  for(const r of races){
+    if(r.rank!==1||!Number.isInteger(r.stage))continue;
+    const stage=stages[r.stage-1];
+    if(stage?.boss&&r.track===stage.track&&Number.isInteger(r.stars)&&r.stars>0&&r.stars<=3)wins[stage.chapter]++;
+  }
+  const recorded=wins.reduce((sum,n,i)=>sum+Math.max(n,wallet.career.stars[i*10+9]?1:0),0);
+  return Math.max(recorded,wallet.bossWins||0);
+}
 function careerProgress(wallet,races=readRaces()){
-  const totals={races:races.length,drifts:0,wins:0,cars:wallet.cars.length,tracks:wallet.tracks.length};
+  const {stars}=wallet.career;
+  const totals={races:races.length,drifts:0,wins:0,cars:wallet.cars.length,tracks:wallet.tracks.length,
+    clears:stars.filter(Boolean).length,stars:sumStars(stars),bosses:countBossWins(wallet,races),
+    perfect:chapters.filter((_,i)=>chapterStars(wallet.career,i)===30).length};
   for(const race of races){
     if(race.rank===1)totals.wins++;
     // Older records may have a drift score but no count of distinct slides.
     if(Number.isSafeInteger(race.drifts)&&race.drifts>0)totals.drifts+=race.drifts;
   }
-  const rewards=[],earned={};
-  let completed=0;
-  for(const {id,goals} of achievements){
-    earned[id]=goals.filter(goal=>totals[id]>=goal).length;
-    completed+=earned[id];
-    rewards.push(...tierRewards.slice(wallet.achievements[id],earned[id]));
+  function group(metrics){
+    const rewards=[],earned={};
+    let completed=0;
+    for(const {id,goals} of metrics){
+      earned[id]=goals.filter(goal=>totals[id]>=goal).length;
+      completed+=earned[id];
+      rewards.push(...tierRewards.slice(wallet.achievements[id],earned[id]));
+    }
+    return {metrics,totals,completed,earned,rewards,total:metrics.length*tierRewards.length};
   }
-  return {totals,completed,earned,rewards};
+  return {driver:group(driverAchievements),career:group(tourMilestones)};
 }
-function showAchievements(back=ir){
+function showAchievements(back=ir,section=null,backLabel=back===ir?"返回首页":"返回结算"){
+  const wallet=readWallet(),progress=careerProgress(wallet);
+  section??=progress.career.rewards.length&&!progress.driver.rewards.length?"career":"driver";
   ue="achievements";clearInput();Zt("garage").inert=true;
-  const rows=achievements.map(({id,label,goals,icon})=>{
+  const tour=section==="career";
+  const rows=progress[section].metrics.map(({id,label,goals,icon})=>{
     const symbol=icon||tasks.find(task=>task.id===id).icon;
     const cells=goals.map(goal=>'<span class="tier">'+goal+'<i></i></span>').join("");
     return '<li id="achievement-'+id+'"><div class="careerStat"><svg aria-hidden="true" viewBox="0 0 32 32">'+symbol+
@@ -8808,32 +8892,60 @@ function showAchievements(back=ir){
   const payouts=tierRewards.map(({coins,power})=>
     '<div><span class="dayCoins" aria-label="'+coins+' 金币"><i class="coin"></i>+'+coins+'</span>'+
     '<span class="dayPower" aria-label="'+power+' 点体力"><i></i>+'+power+'</span></div>').join("");
-  const body='<div class="careerCount">已达成 <strong id="achievementCount"></strong> / '+(achievements.length*tierRewards.length)+'</div>'+
+  const tabs='<div id="achievementTabs" role="group" aria-label="成就分类" data-section="'+section+'">'+
+    '<button id="driverTab" aria-pressed="'+!tour+'">车手成就<small></small></button>'+
+    '<button id="careerTab" aria-pressed="'+tour+'">生涯成就<small></small></button></div>';
+  const body='<div class="careerCount">已达成 <strong id="achievementCount"></strong> / '+progress[section].total+'</div>'+tabs+
+    (tour?'<div id="chapterStars"></div>':'')+
     '<ul id="achievementList">'+rows+'</ul>'+
     '<div class="tierPrizes"><strong>每项奖励</strong>'+payouts+'</div>'+
     '<div id="achievementMessage" role="status"></div>'+
-    '<div class="dailyRule">只统计正式完赛和商城解锁。进度不重置，每档限领一次。</div>';
-  Yl("CAREER ACHIEVEMENTS","车手成就",body,sr("claimAchievements","领取奖励")+sr("returnHome",back===ir?"返回首页":"返回结算",true));
+    '<div class="dailyRule">'+(tour?"每关取最高星级，每章 30 星为满星。重复击败 BOSS 也计次。":"只统计正式完赛和商城解锁。进度不重置，每档限领一次。")+'</div>';
+  Yl("ACHIEVEMENTS","成就中心",body,sr("claimAchievements","领取奖励")+sr("returnHome",backLabel,true));
+  for(const name of ["driver","career"])Zt(name+"Tab").onclick=()=>{
+    if(name!==section)showAchievements(back,name,backLabel);
+    else selectCardAction();
+  };
   Zt("returnHome").onclick=back;
   Zt("claimAchievements").onclick=claimAchievements;
-  renderAchievements(readWallet());
+  renderAchievements(wallet,progress);
 }
-function renderAchievements(wallet,races){
-  const {totals,completed,earned,rewards}=careerProgress(wallet,races);
-  const available=rewards.length,total=achievements.length*tierRewards.length;
-  const status=available?available+" 项可领":completed+" / "+total;
+function renderAchievements(wallet,progress=careerProgress(wallet)){
+  const {driver,career}=progress;
+  const pending=driver.rewards.length+career.rewards.length;
+  const status=pending?pending+" 项可领":(driver.completed+career.completed)+" / "+(driver.total+career.total);
   const button=Zt("achievementBtn");
-  button.classList.toggle("ready",available>0);
-  button.title="车手成就 · "+status;
+  button.classList.toggle("ready",pending>0);
+  button.title="成就中心 · "+status;
   button.setAttribute("aria-label",button.title);
   Ne("achievementBadge",status);
+  if(ue==="career"){
+    const link=Zt("tourAchievements"),count=career.rewards.length;
+    link.classList.toggle("ready",count>0);
+    link.title="生涯成就 · "+(count?count+" 项可领":career.completed+" / "+career.total);
+    link.setAttribute("aria-label",link.title);
+  }
   if(ue==="result"&&Zt("finishAchievements")){
     Ne("finishAchievements","成就 · "+status+"  ›");
-    Zt("finishAchievements").classList.toggle("ready",available>0);
+    Zt("finishAchievements").classList.toggle("ready",pending>0);
   }
   if(ue!=="achievements")return;
+  const {metrics,totals,completed,total,earned,rewards}=progress[Zt("achievementTabs").dataset.section];
+  const available=rewards.length;
+  for(const name of ["driver","career"]){
+    const tab=Zt(name+"Tab"),count=progress[name].rewards.length;
+    tab.classList.toggle("ready",count>0);
+    tab.querySelector("small").textContent=count?count+" 项可领":progress[name].completed+" / "+progress[name].total;
+  }
+  if(Zt("chapterStars")){
+    Zt("chapterStars").innerHTML=chapters.map(({name},i)=>{
+      const n=chapterStars(wallet.career,i),label="第 "+(i+1)+" 章 "+name+" · "+n+" / 30 星";
+      return '<div class="'+(n===30?"full":"")+'" title="'+label+'" aria-label="'+label+'">'+
+        '<span>第 '+(i+1)+' 章</span><strong><i class="star'+(n?" lit":"")+'"></i>'+n+'</strong></div>';
+    }).join("");
+  }
   Ne("achievementCount",completed);
-  for(const {id,goals,label,unit} of achievements){
+  for(const {id,goals,label,unit} of metrics){
     const row=Zt("achievement-"+id),value=totals[id];
     row.querySelector(".careerStat span").textContent=value+" "+unit;
     row.querySelectorAll(".tier").forEach((cell,i)=>{
@@ -8854,15 +8966,17 @@ function renderAchievements(wallet,races){
   claim.disabled=disabled;
   Ne("claimAchievements",available?"一键领取 · "+available+" 项":completed===total?"全部已领取":"暂无奖励可领");
   Ne("achievementMessage",available?"可领取 "+coins+" 金币和 "+power+" 点体力":
-    completed===total?"已集齐全部车手成就！":"达到任一目标，即可领取该列对应的金币和体力。");
+    completed===total?"本类成就已全部领取！":"达到任一目标，即可领取该列对应的金币和体力。");
   if(changed)selectCardAction();
 }
 function claimAchievements(){
+  const button=Zt("claimAchievements");
   return withRaceLock(()=>{
-    if(ue!=="achievements"||Zt("claimAchievements").disabled)return;
-    const wallet=readWallet(),{earned,rewards}=careerProgress(wallet);
+    if(ue!=="achievements"||button!==Zt("claimAchievements")||button.disabled)return;
+    const wallet=readWallet(),section=Zt("achievementTabs").dataset.section;
+    const {metrics,earned,rewards}=careerProgress(wallet)[section];
     if(!rewards.length){renderAchievements(wallet);return}
-    for(const {id} of achievements)wallet.achievements[id]=Math.max(wallet.achievements[id],earned[id]);
+    for(const {id} of metrics)wallet.achievements[id]=Math.max(wallet.achievements[id],earned[id]);
     const reward=taskReward(rewards);
     grantReward(wallet,reward,Date.now());
     Ne("achievementMessage","已领取 "+reward.coins+" 金币和 "+reward.power+" 点体力"+
@@ -9108,7 +9222,7 @@ function chestIcon(){
     '<path fill="#131c30" d="M17 14h8v9h-8Z"/><path d="M21 17v3M6 10h30" stroke-width="1.5"/></svg>';
 }
 function showCareer(id){
-  const progress=readWallet().career;
+  const wallet=readWallet(),progress=wallet.career;
   const cleared=progress.stars.filter(Boolean).length;
   selectedStage=stages[id-1]||stages[Math.min(cleared,stages.length-1)];
   ue="career";clearInput();hs();
@@ -9125,15 +9239,21 @@ function showCareer(id){
       '<button id="chest'+i+'" aria-label="'+need+' 星宝箱，'+coins+' 金币和 '+power+' 体力">'+chestIcon()+
       '<span><strong>'+need+' 星</strong><span class="loot"><span class="dayCoins"><i class="coin"></i>'+coins+
       '</span><span class="dayPower"><i></i>'+power+'</span></span></span></button>').join("")+'</div></div>';
-  const body='<div id="tourTotal"></div>'+route+'<div id="stageDetail"></div>'+staminaLine();
+  const body='<div id="tourHeader"><div id="tourTotal"></div><button id="tourAchievements">'+
+    Zt("achievementBtn").querySelector("svg").outerHTML+'成就</button></div>'+route+'<div id="stageDetail"></div>'+staminaLine();
   Yl("CAREER　//　60", "生涯模式",body,sr("playStage","开始挑战")+sr("returnHome","返回首页",true));
+  Zt("tourAchievements").onclick=()=>{
+    const id=selectedStage.id;
+    showAchievements(()=>showCareer(id),"career","返回关卡");
+  };
   Zt("prevChapter").onclick=()=>switchChapter(-1);
   Zt("nextChapter").onclick=()=>switchChapter(1);
   for(const [i] of chapterPrizes.entries())Zt("chest"+i).onclick=()=>claimChest(i);
   Zt("playStage").onclick=()=>{
     if(ue==="career"&&stageOpen(selectedStage,readWallet().career))Ri(false,selectedStage);
   };
-  renderCareer(readWallet());
+  renderCareer(wallet);
+  renderAchievements(wallet);
   selectCardAction();
   const map=Zt("stageGrid");
   let swipe;
@@ -9169,7 +9289,7 @@ function navigateCareer(dx,dy,confirm){
   }
   // Move in screen space along the two rows of the winding route.
   const levels=[...Zt("stageGrid").querySelectorAll("button")];
-  const rows=[[Zt("prevChapter"),Zt("nextChapter")],levels.slice(0,5),levels.slice(5).reverse(),
+  const rows=[[Zt("tourAchievements")],[Zt("prevChapter"),Zt("nextChapter")],levels.slice(0,5),levels.slice(5).reverse(),
     buttons.filter(b=>b.closest("#chestRow")),buttons.filter(b=>b.closest(".actions"))].filter(row=>row.length);
   const r=rows.findIndex(row=>row.includes(current)),row=rows[(r+dy+rows.length)%rows.length];
   const x=rows[r]?.indexOf(current)??0;
