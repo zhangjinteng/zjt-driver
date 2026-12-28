@@ -695,6 +695,87 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 @media(max-height:420px),(max-height:670px) and (max-aspect-ratio:1/1),(min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){
  #showroomTurn span{display:none}
 }
+/* Daily check-in */
+#dailyBtn{
+ height:clamp(40px,3.35vw,65px);padding-inline:1em;gap:.45em;
+ background:var(--acid);color:#0a1525;font-size:clamp(13px,1.08vw,21px);font-weight:900;
+ clip-path:var(--slant);white-space:nowrap;
+}
+#dailyBtn svg{width:1.36em;height:1.36em}
+#dailyBtn.claimed{color:#f1f6ff;background:#091223ed}
+#dailyBtn.claimed svg{color:var(--acid)}
+#dailyBtn.claimed.navFocus svg{color:inherit}
+#card[data-mode=daily]{width:min(790px,94vw);padding:clamp(20px,3.3vw,42px);font-size:clamp(13px,1.16vw,17px)}
+#card[data-mode=daily] .cap{letter-spacing:.17em}
+#dailyProgress{position:absolute;right:clamp(20px,3.3vw,42px);top:calc(clamp(20px,3.3vw,42px) + 1.6em);color:#c1cde1;font-weight:700}
+#dailyCount{font-size:1.7em;font-weight:950;color:var(--acid);font-style:italic}
+#dailyGrid{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:.42em;padding:0;margin:1.35em 0}
+#dailyGrid li{
+ position:relative;display:flex;flex-direction:column;align-items:center;gap:.7em;
+ padding:1em .22em .82em;background:#1c2a40;color:#d4deeb;
+ border:1px solid #334056;overflow:hidden;font-variant-numeric:tabular-nums;
+}
+#dailyGrid li:last-child{
+ background:linear-gradient(145deg,#51391c,#292533);border-color:#a67936;color:#ffdc8c;
+}
+#dailyGrid li:last-child::before{
+ content:"";position:absolute;inset:0 0 45%;pointer-events:none;
+ background:repeating-conic-gradient(#ffce5620 0 25%,transparent 0 50%) top right/1.4em 1.4em;
+ mask:linear-gradient(220deg,black,transparent 64%);
+}
+#dailyGrid li.active{background:linear-gradient(150deg,#374425,#192332);border-color:var(--acid);box-shadow:inset 0 0 0 1px var(--acid);color:var(--acid)}
+#dailyGrid li.done{background:#102733;color:#8ae3d0;border-color:#28525a}
+.dayLabel{font-size:.95em;font-weight:850}
+.dayCoins,.dayPower{display:flex;align-items:center;gap:.29em;font-size:1.34em;font-weight:950;font-style:italic;color:#ffd262;line-height:1.12}
+.dayPower{font-size:1.21em;color:var(--acid)}
+.dayCoins .coin{font-size:.83em}
+.dayPower i{height:1.04em;width:.78em;background:currentColor;clip-path:polygon(46% 0,100% 0,67% 39%,100% 39%,18% 100%,33% 54%,0 54%)}
+#dailyGrid small{margin-top:.32em;font-size:.83em;color:#a8b8cd;font-weight:750}
+#dailyGrid :is(.done,.active,:last-child)>small{color:inherit}
+.done .dayCoins,.done .dayPower{opacity:.7}
+#dailyMessage{color:#f0f5ff;font-weight:800;line-height:1.6}
+.dailyRule{color:#b1c0d7;line-height:1.55;font-size:.93em;margin-top:.2em}
+#card[data-mode=daily] #returnHome{width:auto;padding:0 1em;min-width:32%}
+#card[data-mode=daily] #returnHome.navFocus{color:#091628}
+@media(max-height:530px) and (min-aspect-ratio:1/1){
+ #dailyBtn{height:34px;font-size:11px;padding-inline:.9em}
+ #card[data-mode=daily]{padding:12px 20px;font-size:12px}
+ #card[data-mode=daily] .cap{margin-bottom:.2em}
+ #dailyGrid{margin:.75em 0}
+ #dailyGrid li{padding-block:.58em;gap:.4em}
+ #dailyProgress{right:20px;top:1.45em}
+}
+@media(max-width:950px) and (min-aspect-ratio:1/1){
+ #dailyBtn{font-size:11px;padding-inline:10px}
+ #profileBtn{width:48px;padding:0}
+ #profileBtn span,#profileBtn svg{display:none}
+}
+@media(max-width:760px) and (min-aspect-ratio:1/1){
+ #dailyBtn{height:32px}
+}
+@media(max-width:650px) and (min-aspect-ratio:1/1){
+ #dailyBtn{position:fixed;right:4.4vw;top:calc(4.6vh + 37px)}
+}
+@media(max-width:550px) and (min-aspect-ratio:1/1){
+ #dailyBtn{right:calc(4.4vw + 104px)}
+}
+@media(max-aspect-ratio:1/1){
+ #dailyBtn{height:clamp(32px,8.4vw,4.9vh);font-size:clamp(11px,3vw,16px)}
+ #side .kicker{height:clamp(32px,8.4vw,4.9vh)}
+ #side .brand{margin-top:6px}
+}
+@media(max-width:620px) and (max-aspect-ratio:1/1){
+ #card[data-mode=daily]{padding:18px 15px;width:min(94vw,440px);font-size:clamp(12px,3.5vw,15px)}
+ #card[data-mode=daily] h2{font-size:1.85em}
+ #dailyProgress{right:16px;top:calc(18px + 1.5em)}
+ #dailyGrid{grid-template-columns:repeat(3,1fr);margin:.92em 0}
+ #dailyGrid li{gap:.45em;padding:.74em .12em}
+ #dailyGrid li:last-child{grid-column:1/-1;flex-direction:row;justify-content:space-around;padding:.95em .5em}
+ #dailyGrid li:last-child::before{inset:0}
+ #dailyGrid small{margin-top:0}
+ #dailyGrid li:last-child small{font-size:.9em}
+ .dailyRule{margin-top:.42em}
+}
 </style>
 </head><body>
 <div id="loading">
@@ -848,6 +929,10 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  </span>
 </button>
 <button id="shopBtn" title="金币商城"><i class="coin" aria-hidden="true"></i><b id="homeCoins">0</b><span>商城</span></button>
+<button id="dailyBtn" title="每日签到">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
+ <span id="dailyLabel">签到</span>
+</button>
 <button id="historyBtn" title="历史对局" aria-label="历史对局">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1.3 7M3 5v5h5M12 7v5l3 2"/></svg>
  历史对局
@@ -7152,6 +7237,7 @@ function Xl(racing){
   Se("profileBtn",!racing);
   Se("stamina",!racing);
   Se("historyBtn",!racing);
+  Se("dailyBtn",!racing);
   Se("shopBtn",!racing);
   Se("help",!racing);
   Se("camera",racing);
@@ -7228,13 +7314,15 @@ function staminaLine(){
 }
 function renderStamina(){
   const {points,nextMs,readyMs,fullMs}=getStamina(),low=points<raceCost;
+  const wallet=readWallet(),reserve=wallet.daily?.reserve||0;
+  if(ue==="menu"||ue==="daily")renderDaily(wallet);
   const balance=points+" / "+staminaCap;
   Ne("powerValue",balance);
-  Ne("powerTimer",fullMs?"+1 · "+countdown(nextMs):"已满");
+  Ne("powerTimer",fullMs?"+1 · "+countdown(nextMs):reserve?"待补 "+reserve:"已满");
   Zt("powerFill").style.width=100*points/staminaCap+"%";
   Zt("stamina").classList.toggle("low",low);
   Zt("start").classList.toggle("low",low);
-  Zt("stamina").setAttribute("aria-label","体力 "+balance+(nextMs?"，下次恢复 "+countdown(nextMs):"，已满"));
+  Zt("stamina").setAttribute("aria-label","体力 "+balance+(nextMs?"，下次恢复 "+countdown(nextMs):"，已满")+(reserve?"，待补 "+reserve+" 点":""));
   if(!Zt("overlay").hidden&&Zt("balance")){
     Ne("balance","体力 "+balance);
     Ne("costNote",low?countdown(readyMs)+" 后可开赛":
@@ -7249,6 +7337,7 @@ function renderStamina(){
     }
   }
   if(ue==="energy"){
+    Ne("reservePower",reserve+" 点");
     Ne("cardTitle",low?"体力不足":"比赛体力");
     Ne("nextPoint",nextMs?countdown(nextMs):"已满");
     Ne("fullPower",fullMs?countdown(fullMs):"已满");
@@ -7260,6 +7349,7 @@ function showEnergy(){
   Yl("RACE ENERGY","比赛体力",staminaLine()+
     cs("下次恢复 1 点",'<b id="nextPoint"></b>')+
     cs("恢复至满体力",'<b id="fullPower"></b>')+
+    cs("签到暂存 · 发车后自动补入",'<b id="reservePower"></b>')+
     '<p>每 5 分钟恢复 1 点，上限 30 点。正式发车和重开各消耗 5 点，取消匹配和自由练习不消耗体力。</p>',
     sr("energyStart","开始游戏")+sr("energyPractice","自由练习",true),true);
   Zt("energyStart").onclick=startMatch;
@@ -7294,6 +7384,10 @@ function readWallet(){
   for(const kind of ["cars","tracks"]){
     const bought=new Set(Array.isArray(saved?.[kind])?saved[kind]:[]);
     wallet[kind]=prices[kind].flatMap((price,id)=>price && bought.has(id)?[id]:[]);
+  }
+  const daily=saved?.daily;
+  if(Number.isSafeInteger(daily?.day)&&Number.isInteger(daily.streak)&&daily.streak>=1&&daily.streak<=dailyRewards.length){
+    wallet.daily={day:daily.day,streak:daily.streak,reserve:Number.isSafeInteger(daily.reserve)&&daily.reserve>0?daily.reserve:0};
   }
   return wallet;
 }
@@ -7564,11 +7658,94 @@ function setupShop(){
   Zt("confirmBuy").onclick=confirmBuy;
 }
 
+// Calendar dates in the device's time zone, including 23- and 25-hour days.
+const dailyRewards=[
+  {coins:10,power:5},{coins:15,power:5},{coins:20,power:5},{coins:25,power:5},
+  {coins:30,power:5},{coins:50,power:10},{coins:150,power:15}
+];
+function localDay(now){
+  const date=new Date(now);
+  return Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000;
+}
+function dailyState(saved,now){
+  const day=localDay(now),gap=saved?day-saved.day:Infinity;
+  const claimed=gap<=0;
+  const streak=claimed?saved.streak:gap===1?saved.streak%dailyRewards.length:0;
+  return {day,streak,claimed,rollback:gap<0,index:claimed?streak-1:streak};
+}
+function showDaily(){
+  ue="daily";clearInput();Zt("garage").inert=true;
+  const days=dailyRewards.map(({coins,power},i)=>
+    '<li><span class="dayLabel">第 '+(i+1)+' 天</span>'+
+    '<span class="dayCoins" aria-label="'+coins+' 金币"><i class="coin" aria-hidden="true"></i>+'+coins+'</span>'+
+    '<span class="dayPower" aria-label="'+power+' 点体力"><i aria-hidden="true"></i>+'+power+'</span>'+
+    '<small></small></li>').join("");
+  const body='<div id="dailyProgress">本轮已签 <strong id="dailyCount"></strong> / 7 天</div>'+
+    '<ol id="dailyGrid">'+days+'</ol>'+
+    '<div id="dailyMessage" role="status"></div>'+
+    '<div class="dailyRule">每天零点刷新，漏签或签满 7 天后从第 1 天重新开始。</div>';
+  Yl("DAILY CHECK-IN","每日签到",body,sr("claimDaily","签到领取")+sr("returnHome","返回首页",true));
+  Zt("claimDaily").onclick=claimDailyReward;
+}
+function renderDaily(wallet){
+  const {claimed,streak,index,rollback}=dailyState(wallet.daily,Date.now());
+  const button=Zt("dailyBtn");
+  button.classList.toggle("claimed",claimed);
+  Ne("dailyLabel",claimed?"已签到":"签到");
+  button.title=claimed?"每日签到 · 已领取":"每日签到 · 可领取";
+  button.setAttribute("aria-label",button.title);
+  if(ue!=="daily")return;
+  const claim=Zt("claimDaily");
+  const changed=claim.disabled!==claimed;
+  const viewKey=[wallet.daily?.reserve,index,claimed,rollback].join("/");
+  if(claim.dataset.view===viewKey)return;
+  claim.dataset.view=viewKey;
+  claim.disabled=claimed;
+  Ne("claimDaily",claimed?"已签到":"签到领取");
+  Ne("dailyCount",streak);
+  [...Zt("dailyGrid").children].forEach((tile,i)=>{
+    const done=i<streak,today=i===index;
+    tile.classList.toggle("done",done);
+    tile.classList.toggle("active",today&&!done);
+    const label=done?"✓ 已领取":today?"今日可领":i===6?"大奖":"待解锁";
+    const state=tile.lastElementChild;
+    if(state.textContent!==label)state.textContent=label;
+  });
+  const {coins,power}=dailyRewards[index],reserve=wallet.daily?.reserve||0;
+  const reward=(claimed?"已领取 ":"今日可领 ")+coins+" 金币和 "+power+" 点体力";
+  const note=reserve?"暂存体力 "+reserve+" 点，发车后自动补入。":"体力满 30 点后，超出部分会暂存。";
+  Ne("dailyMessage",rollback?"设备日期早于上次签到，请检查日期。":reward+"。"+note);
+  if(changed)selectCardAction();
+}
+let dailyPending=false;
+async function claimDailyReward(){
+  if(ue!=="daily"||dailyPending)return;
+  dailyPending=true;
+  try{
+    await withRaceLock(()=>{
+      if(ue!=="daily")return;
+      const now=Date.now(),wallet=readWallet();
+      const {day,claimed,index}=dailyState(wallet.daily,now);
+      if(claimed){renderDaily(wallet);return}
+      const {coins,power}=dailyRewards[index];
+      const {points,fullMs}=getStamina(now);
+      const credit=Math.min(power,staminaCap-points);
+      wallet.coins+=coins;
+      wallet.daily={day,streak:index+1,reserve:(wallet.daily?.reserve||0)+power-credit};
+      saveRaceData(walletKey,wallet);
+      // Move the full-gauge deadline back by whole points, retaining partial progress.
+      if(credit)saveRaceData(fullKey,now+Math.max(0,fullMs-credit*rechargeMs));
+      renderStamina();renderWallet();
+    });
+  }finally{dailyPending=false}
+}
+
 function setupRacingData(){
+  Zt("dailyBtn").onclick=showDaily;
   Zt("historyBtn").onclick=()=>showHistory();
   Zt("stamina").onclick=showEnergy;
   renderStamina();
-  setInterval(()=>{if(!document.hidden&&["menu","pause","result","energy"].includes(ue))renderStamina()},1000);
+  setInterval(()=>{if(!document.hidden&&["menu","pause","result","energy","daily"].includes(ue))renderStamina()},1000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderStamina()});
   window.addEventListener("pageshow",()=>{renderStamina();renderWallet()});
   window.addEventListener("storage",event=>{
@@ -7576,7 +7753,7 @@ function setupRacingData(){
       if(ue==="shop"&&!Zt("purchase").hidden&&!shopState.pending)dismissBuy();
       renderWallet();
     }
-    if(!event.key||event.key===fullKey)renderStamina();
+    if(!event.key||event.key===fullKey||event.key===walletKey)renderStamina();
     if(ue==="history"&&(!event.key||event.key===racesKey))showHistory(racePage);
   });
 }
@@ -7768,10 +7945,8 @@ function tickMatch(dt){
 let launchPending=false;
 async function Ri(practice=false){
   if(launchPending||ue==="shop")return;
-  const available=()=>{
-    const wallet=readWallet();
-    return ownedIds("cars",wallet).includes(oe.car)&&ownedIds("tracks",wallet).includes(je);
-  };
+  const available=(wallet=readWallet())=>
+    ownedIds("cars",wallet).includes(oe.car)&&ownedIds("tracks",wallet).includes(je);
   if(!available()){ir();return}
   if(practice){launchRace(true);return}
   const from=ue, field=grid;
@@ -7779,10 +7954,16 @@ async function Ri(practice=false){
   try{
     await withRaceLock(()=>{
       if(ue!==from||field!==grid)return;
-      if(!available()){ir();return}
+      const wallet=readWallet();
+      if(!available(wallet)){ir();return}
       const now=Date.now(),balance=getStamina(now);
       if(balance.points<raceCost){insufficientPower();return}
-      saveRaceData(fullKey,now+balance.fullMs+raceCost*rechargeMs);
+      const refill=Math.min(wallet.daily?.reserve||0,raceCost);
+      if(refill){
+        wallet.daily.reserve-=refill;
+        saveRaceData(walletKey,wallet);
+      }
+      saveRaceData(fullKey,now+balance.fullMs+(raceCost-refill)*rechargeMs);
       launchRace(false);
     });
   }finally{launchPending=false}
@@ -7928,7 +8109,7 @@ function D0(){
   window.addEventListener("resize",()=>{
     Re.resize();
     if(ue==="shop")previewShop(0);
-    else if(["menu","guide","match","energy","history","profile"].includes(ue))Re.menu();
+    else if(["menu","guide","match","energy","history","profile","daily"].includes(ue))Re.menu();
     else Re.chase(fe,ni,0,true);
     Se("full",!!document.fullscreenEnabled&&(ue==="menu"||innerWidth>740));
   });
