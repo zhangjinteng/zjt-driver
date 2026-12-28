@@ -536,7 +536,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #shopBtn{position:absolute;right:0;top:calc(100% + 5px)}
 }
 @media(max-aspect-ratio:1/1){
- #shopBtn{position:fixed;right:max(4.4vw,env(safe-area-inset-right));width:min(37vw,235px);
+ #shopBtn,#achievementBtn{position:fixed;right:max(4.4vw,env(safe-area-inset-right));width:min(37vw,235px);
   top:calc(max(4.6vh,env(safe-area-inset-top)) + clamp(32px,8.4vw,4.9vh) + clamp(36px,10.5vw,54px) + clamp(34px,9.6vw,52px) + 16px);
   height:clamp(33px,9.6vw,50px);font-size:clamp(11px,3vw,17px);padding:0 10px}
  #shopBtn span{margin-left:auto;padding:.15em .4em .15em .8em}
@@ -695,14 +695,19 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 @media(max-height:420px),(max-height:670px) and (max-aspect-ratio:1/1),(min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){
  #showroomTurn span{display:none}
 }
-/* Daily check-in and missions */
+/* Check-in, missions and career */
 .dailyTools{display:contents}
-#dailyBtn,#taskBtn{
+#dailyBtn,#taskBtn,#achievementBtn{
  height:clamp(40px,3.35vw,65px);padding-inline:1em;gap:.45em;
  background:var(--acid);color:#0a1525;font-size:clamp(13px,1.08vw,21px);font-weight:900;
  clip-path:var(--slant);white-space:nowrap;
 }
-#dailyBtn svg,#taskBtn svg{width:1.36em;height:1.36em}
+#dailyBtn svg,#taskBtn svg,#achievementBtn svg{width:1.36em;height:1.36em}
+#achievementBtn{background:#091223ed;color:white}
+#achievementBtn svg{color:#ffd266}
+#achievementBtn.ready{background:#ffd266;color:#151924}
+#achievementBtn:is(.ready,.navFocus) svg{color:inherit}
+#achievementBadge{display:none}
 #dailyBtn.claimed,#taskBtn:not(.ready){color:#f1f6ff;background:#091223ed}
 #dailyBtn.claimed svg,#taskBtn:not(.ready) svg{color:var(--acid)}
 #dailyBtn.claimed.navFocus svg,#taskBtn.navFocus svg{color:inherit}
@@ -736,29 +741,30 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 .done .dayCoins,.done .dayPower{opacity:.7}
 #dailyMessage{color:#f0f5ff;font-weight:800;line-height:1.6}
 .dailyRule{color:#b1c0d7;line-height:1.55;font-size:.93em;margin-top:.2em}
-#card:is([data-mode=daily],[data-mode=tasks]) #returnHome{width:auto;padding:0 1em;min-width:32%}
-#card:is([data-mode=daily],[data-mode=tasks]) #returnHome.navFocus{color:#091628}
+#card:is([data-mode=daily],[data-mode=tasks],[data-mode=achievements]) #returnHome{width:auto;padding:0 1em;min-width:32%}
+#card:is([data-mode=daily],[data-mode=tasks],[data-mode=achievements]) #returnHome.navFocus{color:#091628}
 @media(max-height:530px) and (min-aspect-ratio:1/1){
- #dailyBtn,#taskBtn{height:34px;font-size:11px;padding-inline:.9em}
+ #dailyBtn,#taskBtn,#achievementBtn{height:34px;font-size:11px;padding-inline:.9em}
  #card[data-mode=daily]{padding:12px 20px;font-size:12px}
  #card[data-mode=daily] .cap{margin-bottom:.2em}
  #dailyGrid{margin:.75em 0}
  #dailyGrid li{padding-block:.58em;gap:.4em}
  #dailyProgress{right:20px;top:1.45em}
 }
-@media(max-width:1050px) and (min-aspect-ratio:1/1){
- #dailyBtn,#taskBtn{font-size:11px;padding-inline:10px}
+@media(max-width:1140px) and (min-aspect-ratio:1/1){
+ #dailyBtn,#taskBtn,#achievementBtn{font-size:11px;padding-inline:10px}
  #profileBtn{width:48px;padding:0}
  #profileBtn span,#profileBtn svg{display:none}
 }
 @media(max-width:760px) and (min-aspect-ratio:1/1){
- #dailyBtn,#taskBtn{height:32px}
+ #dailyBtn,#taskBtn,#achievementBtn{height:32px}
 }
-@media(max-width:835px) and (min-aspect-ratio:1/1){
+@media(max-width:960px) and (min-aspect-ratio:1/1){
  .dailyTools{display:flex;gap:inherit;position:absolute;right:0;top:calc(100% + 5px)}
 }
 @media(max-width:590px) and (min-aspect-ratio:1/1){
  .dailyTools{right:104px}
+ .dailyTools button svg{display:none}
 }
 @media(max-width:480px) and (orientation:landscape){
  .dailyTools{right:0}
@@ -778,6 +784,11 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 @media(max-aspect-ratio:1/1){
  .dailyTools{display:contents}
  #dailyBtn,#taskBtn{height:clamp(32px,8.4vw,4.9vh);font-size:clamp(11px,3vw,16px)}
+ #achievementBtn{
+  height:clamp(33px,9.6vw,50px);margin-top:calc(clamp(33px,9.6vw,50px) + 5px);
+  font-size:clamp(11px,3vw,17px);padding-inline:12px;gap:.35em;
+ }
+ #achievementBadge{display:block;margin-left:auto;font-variant-numeric:tabular-nums;font-size:.95em}
  #side .kicker{height:clamp(32px,8.4vw,4.9vh)}
  #side .brand{margin-top:6px}
 }
@@ -806,6 +817,10 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 }
 #finishTasks strong{color:var(--acid)}
 #finishTasks.navFocus strong{color:inherit}
+.resultLinks{display:grid;grid-area:back;grid-template-columns:1fr 1fr;gap:.45em;align-items:stretch}
+#finishAchievements{color:#ffda82;font-weight:850;font-variant-numeric:tabular-nums;min-height:2.45em}
+#finishAchievements.ready{background:linear-gradient(100deg,#82601e6e,#543c1860);border-left:3px solid #ffd266}
+#card[data-mode=result] .resultLinks #returnHome{grid-area:auto;padding:.45em 0}
 @media(min-height:681px){
  #card[data-mode=result]{max-height:95vh;padding-block:clamp(16px,2.8vh,36px);font-size:clamp(13px,min(1.85vh,3.5vw),18px)}
  #card[data-mode=result] .entry{min-height:3.1em}
@@ -833,7 +848,6 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #card[data-mode=result] :is(.finishPrize,#finishTasks,.staminaLine){padding:.52em .7em;margin:0 0 .38em}
  #card[data-mode=result] .actions{grid-area:buttons;margin:.36em 0 .15em}
  #card[data-mode=result] .actions button{padding:0 .68em;height:2.75em;min-height:33px}
- #card[data-mode=result] #returnHome{grid-area:back;padding:.45em 0}
  #card[data-mode=result] #storageNote{grid-area:note}
 }
 #card[data-mode=tasks]{
@@ -885,6 +899,94 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  .taskGoal{gap:.36em}
  #card[data-mode=tasks] .actions{margin-bottom:0}
  #finishTasks{padding-block:.4em}
+}
+/* Career milestones: each column shares a reward across all disciplines. */
+#card[data-mode=achievements]{
+ --inset:clamp(18px,3vw,34px);--gold:#ffd266;--stat:10em;
+ width:min(740px,94vw);font-size:clamp(13px,1.14vw,16px);padding:var(--inset);border-color:var(--gold);
+}
+#card[data-mode=achievements] .cap{color:var(--gold)}
+.careerCount{position:absolute;right:var(--inset);top:calc(var(--inset) + 1.6em);font-weight:800;color:#bdcbe0}
+#achievementCount{font-size:1.72em;font-weight:950;color:var(--gold);font-style:italic}
+#achievementList{list-style:none;display:grid;gap:.35em;margin:1em 0 .6em;padding:0}
+#achievementList li,.tierPrizes{
+ display:grid;grid-template-columns:var(--stat) repeat(5,minmax(0,1fr));gap:.35em;
+ font-variant-numeric:tabular-nums;
+}
+.careerStat{
+ display:grid;grid-template-columns:2.2em 1fr;align-items:center;column-gap:.6em;
+ background:linear-gradient(105deg,#293851,#19273d);padding:.55em .75em;
+}
+.careerStat svg{width:100%;grid-row:span 2;stroke:var(--gold);stroke-linejoin:round;stroke-linecap:round;stroke-width:2;fill:none;color:var(--gold)}
+.careerStat span{color:#bccde3;font-size:.88em}
+.tier{
+ position:relative;display:grid;place-items:center;color:#c8d5e6;font-size:1.1em;font-weight:850;
+ background:#1e2b40;font-style:italic;overflow:hidden;
+}
+.tier::before,.tier i{content:"";position:absolute;inset:auto .65em .46em;height:3px;background:#40516c}
+.tier i{background:var(--acid);transform-origin:left}
+.tier.ready{background:linear-gradient(115deg,#594323,#302d2a);color:var(--gold);box-shadow:inset 0 0 0 1px #d2a144}
+.tier.ready i{background:var(--gold)}
+.tier.done{background:#123338;color:#83e3cf}
+.tier.done i{background:#509c93}
+.tier.done::after{
+ content:"";position:absolute;top:.35em;right:.4em;width:.52em;height:.26em;
+ border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg);
+}
+.tierPrizes{padding-bottom:.85em;margin-bottom:.75em;border-bottom:1px solid #ffffff26}
+.tierPrizes strong{align-self:center;text-align:center;color:#bac9db;font-size:.95em}
+.tierPrizes>div{display:grid;justify-content:center;align-content:center;gap:.32em}
+.tierPrizes :is(.dayCoins,.dayPower){font-size:1em}
+#achievementMessage{min-height:1.5em;line-height:1.5;font-weight:800;color:#ffdc90}
+#card #claimAchievements:enabled:not(.navFocus){background:var(--gold)}
+#card #claimAchievements:disabled{transition:none}
+@media(min-height:571px) and (max-height:740px){
+ #card[data-mode=achievements]{max-height:96vh;padding-block:1.28em;font-size:clamp(13px,2vh,15px)}
+}
+@media(max-width:620px){
+ #card[data-mode=achievements]{--inset:clamp(10px,3.5vw,18px);--stat:7.5em;font-size:clamp(12px,3.2vw,14px)}
+ #card[data-mode=achievements] h2{font-size:1.8em}
+ .careerStat{grid-template-columns:1.65em 1fr;column-gap:.34em;padding:.55em .42em}
+ #achievementList li,.tierPrizes{gap:3px}
+ .tier{font-size:1em}
+ .tier::before,.tier i{left:.4em;right:.4em}
+ .tierPrizes :is(.dayCoins,.dayPower){font-size:.94em;gap:.16em}
+}
+@media(max-width:374px){
+ #card[data-mode=achievements]{--stat:5em}
+ .careerStat{grid-template-columns:1fr;text-align:center}
+ .careerStat svg{display:none}
+ .tierPrizes :is(.dayCoins,.dayPower){font-size:.85em}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #card[data-mode=achievements]{--inset:16px;--stat:10.5em;font-size:12px;padding-block:.72em}
+ #card[data-mode=achievements] .cap{display:none}
+ #card[data-mode=achievements] h2{font-size:1.5em;margin-bottom:0}
+ #card[data-mode=achievements] .actions{margin:.56em 0 0}
+ .careerCount{top:.52em}
+ #achievementCount{font-size:1.45em}
+ #achievementList{gap:3px;margin:.55em 0}
+ .careerStat{display:flex;gap:.42em;padding:.3em .5em}
+ .careerStat svg{width:1.65em}
+ .careerStat span{margin-left:auto}
+ .tier{font-size:1em}
+ .tier::before,.tier i{height:2px;bottom:.15em}
+ .tierPrizes{margin-bottom:.45em;padding-bottom:.55em}
+ .tierPrizes>div{display:flex;gap:.5em}
+ .tierPrizes :is(.dayCoins,.dayPower){font-size:.94em;gap:.18em}
+ #card[data-mode=achievements] .dailyRule{margin:0;font-size:11px}
+}
+@media(max-height:570px) and (max-width:655px) and (orientation:landscape){
+ #card[data-mode=achievements]{--inset:12px;--stat:9.6em;padding-block:.43em}
+ #achievementList{margin:.32em 0}
+ .careerStat{gap:.25em;padding:.19em .42em}
+ .tierPrizes{margin-bottom:.23em;padding-bottom:.32em}
+ .tierPrizes>div{display:grid;gap:.15em}
+ #card[data-mode=achievements] .actions{margin-top:.38em}
+}
+@media(max-height:570px) and (max-width:490px) and (orientation:landscape){
+ #card[data-mode=achievements]{--stat:7.6em}
+ .careerStat svg{display:none}
 }
 </style>
 </head><body>
@@ -1047,6 +1149,10 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 <button id="taskBtn" title="每日任务">
  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 2 2 4-5m-6 9 2 2 4-5m-6 9 2 2 4-5M13 6h8m-8 6h8m-8 6h8"/></svg>
  <span>任务</span>
+</button>
+<button id="achievementBtn" title="车手成就">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 9-5-7h5l3 4 3-4h5l-5 7"/><circle cx="12" cy="15" r="7"/><path class="fill" d="m12 10.5 1.4 2.9 3.1.5-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.5z"/></svg>
+ <span>成就</span><small id="achievementBadge"></small>
 </button>
 </div>
 <button id="historyBtn" title="历史对局" aria-label="历史对局">
@@ -7180,7 +7286,7 @@ function navigate(action){
   if(ue==="shop"){shopNavigate(action);return}
   if(action==="back"){
     if(ue==="pause")Vl();
-    else if(ue==="tasks")Zt("returnHome").click();
+    else if(ue==="tasks"||ue==="achievements")Zt("returnHome").click();
     else if(ue!=="menu")ir();
     else resetNav();
     return;
@@ -7356,6 +7462,7 @@ function Xl(racing){
   Se("historyBtn",!racing);
   Se("dailyBtn",!racing);
   Se("taskBtn",!racing);
+  Se("achievementBtn",!racing);
   Se("shopBtn",!racing);
   Se("help",!racing);
   Se("camera",racing);
@@ -7470,7 +7577,7 @@ function showEnergy(){
     cs("恢复至满体力",'<b id="fullPower"></b>')+
     cs("奖励暂存 · 发车后自动补入",'<b id="reservePower"></b>')+
     '<p>每 5 分钟恢复 1 点，上限 30 点。正式发车和重开各消耗 5 点，取消匹配和自由练习不消耗体力。</p>',
-    sr("energyStart","开始游戏")+sr("energyPractice","自由练习",true),true);
+    sr("energyStart","开始游戏")+sr("energyPractice","自由练习",true),returnButton);
   Zt("energyStart").onclick=startMatch;
   Zt("energyPractice").onclick=()=>Ri(true);
   renderStamina();
@@ -7520,6 +7627,11 @@ function readWallet(){
       if(Array.isArray(savedTasks.claimed)&&savedTasks.claimed.includes(id))wallet.missions.claimed.push(id);
     }
   }
+  wallet.achievements={};
+  for(const {id,goals} of achievements){
+    const count=saved?.achievements?.[id];
+    wallet.achievements[id]=Number.isSafeInteger(count)?Me(count,0,goals.length):0;
+  }
   return wallet;
 }
 function ownedIds(kind,wallet=readWallet()){
@@ -7557,6 +7669,7 @@ function renderWallet(){
   }
   if(ue==="shop")renderShop(wallet);
   if(ue==="result"&&Zt("finishCoins"))Ne("finishCoins",wallet.coins);
+  if(ue==="menu"||ue==="achievements"||ue==="result")renderAchievements(wallet);
   Se("shopStorage",localFallback.has(walletKey));
 }
 function recordFinish(rank){
@@ -7966,9 +8079,114 @@ function claimTasks(){
   });
 }
 
+// Career progress comes from completed races and purchased items. Only the
+// number of claimed tiers in each category needs to be saved in the wallet.
+const achievements=[
+  {id:"races",label:"累计完赛",unit:"场",goals:[1,5,20,50,100]},
+  {id:"drifts",label:"累计漂移",unit:"次",goals:[10,50,100,300,1000]},
+  {id:"wins",label:"累计夺冠",unit:"次",goals:[1,3,10,25,50]},
+  {id:"cars",label:"解锁车型",unit:"款",goals:[1,3,5,10,20],
+    icon:'<path d="M5 13 8 6h16l3 7m-22 0h22l2 4v7H3v-7zM5 24v3h4v-3m14 0v3h4v-3M3 11l3 1m23-1-3 1M7 17l4 1m14-1-4 1m-8 3h6"/>'},
+  {id:"tracks",label:"解锁赛道",unit:"条",goals:[1,3,5,10,20],
+    icon:'<path d="M19 25H7c-4 0-6-4-4-7L12 5c2-3 7-2 7 2v5c0 2 1 3 3 3h3c5 0 6 8 1 10h-2M22 21v8M19 21v8"/>'}
+];
+const tierRewards=[
+  {coins:20,power:5},{coins:40,power:5},{coins:80,power:10},{coins:120,power:10},{coins:200,power:15}
+];
+function careerProgress(wallet){
+  const races=readRaces();
+  const totals={races:races.length,drifts:0,wins:0,cars:wallet.cars.length,tracks:wallet.tracks.length};
+  for(const race of races){
+    if(race.rank===1)totals.wins++;
+    // Older records may have a drift score but no count of distinct slides.
+    if(Number.isSafeInteger(race.drifts)&&race.drifts>0)totals.drifts+=race.drifts;
+  }
+  const rewards=[],earned={};
+  let completed=0;
+  for(const {id,goals} of achievements){
+    earned[id]=goals.filter(goal=>totals[id]>=goal).length;
+    completed+=earned[id];
+    rewards.push(...tierRewards.slice(wallet.achievements[id],earned[id]));
+  }
+  return {totals,completed,earned,rewards};
+}
+function showAchievements(back=ir){
+  ue="achievements";clearInput();Zt("garage").inert=true;
+  const rows=achievements.map(({id,label,goals,icon})=>{
+    const symbol=icon||tasks.find(task=>task.id===id).icon;
+    const cells=goals.map(goal=>'<span class="tier">'+goal+'<i></i></span>').join("");
+    return '<li id="achievement-'+id+'"><div class="careerStat"><svg aria-hidden="true" viewBox="0 0 32 32">'+symbol+
+      '</svg><strong>'+label+'</strong><span></span></div>'+cells+'</li>';
+  }).join("");
+  const payouts=tierRewards.map(({coins,power})=>
+    '<div><span class="dayCoins" aria-label="'+coins+' 金币"><i class="coin"></i>+'+coins+'</span>'+
+    '<span class="dayPower" aria-label="'+power+' 点体力"><i></i>+'+power+'</span></div>').join("");
+  const body='<div class="careerCount">已达成 <strong id="achievementCount"></strong> / '+(achievements.length*tierRewards.length)+'</div>'+
+    '<ul id="achievementList">'+rows+'</ul>'+
+    '<div class="tierPrizes"><strong>每项奖励</strong>'+payouts+'</div>'+
+    '<div id="achievementMessage" role="status"></div>'+
+    '<div class="dailyRule">只统计正式完赛和商城解锁。进度不重置，每档限领一次。</div>';
+  Yl("CAREER ACHIEVEMENTS","车手成就",body,sr("claimAchievements","领取奖励")+sr("returnHome",back===ir?"返回首页":"返回结算",true));
+  Zt("returnHome").onclick=back;
+  Zt("claimAchievements").onclick=claimAchievements;
+  renderAchievements(readWallet());
+}
+function renderAchievements(wallet){
+  const {totals,completed,earned,rewards}=careerProgress(wallet);
+  const available=rewards.length,total=achievements.length*tierRewards.length;
+  const status=available?available+" 项可领":completed+" / "+total;
+  const button=Zt("achievementBtn");
+  button.classList.toggle("ready",available>0);
+  button.title="车手成就 · "+status;
+  button.setAttribute("aria-label",button.title);
+  Ne("achievementBadge",status);
+  if(ue==="result"&&Zt("finishAchievements")){
+    Ne("finishAchievements","成就 · "+status+"  ›");
+    Zt("finishAchievements").classList.toggle("ready",available>0);
+  }
+  if(ue!=="achievements")return;
+  Ne("achievementCount",completed);
+  for(const {id,goals,label,unit} of achievements){
+    const row=Zt("achievement-"+id),value=totals[id];
+    row.querySelector(".careerStat span").textContent=value+" "+unit;
+    row.querySelectorAll(".tier").forEach((cell,i)=>{
+      const done=i<wallet.achievements[id],ready=!done&&i<earned[id];
+      const floor=goals[i-1]||0;
+      const fraction=Me((value-floor)/(goals[i]-floor),0,1);
+      cell.classList.toggle("done",done);
+      cell.classList.toggle("ready",ready);
+      cell.lastElementChild.style.transform="scaleX("+fraction+")";
+      const {coins,power}=tierRewards[i];
+      const state=done?"已领取":ready?"可领取":"还差 "+(goals[i]-value)+" "+unit;
+      cell.title=label+" "+goals[i]+" "+unit+" · "+state+" · "+coins+" 金币和 "+power+" 点体力";
+      cell.setAttribute("aria-label",cell.title);
+    });
+  }
+  const {coins,power}=taskReward(rewards),claim=Zt("claimAchievements");
+  const disabled=available===0,changed=claim.disabled!==disabled;
+  claim.disabled=disabled;
+  Ne("claimAchievements",available?"一键领取 · "+available+" 项":completed===total?"全部已领取":"暂无奖励可领");
+  Ne("achievementMessage",available?"可领取 "+coins+" 金币和 "+power+" 点体力":
+    completed===total?"已集齐全部车手成就！":"达到任一目标，即可领取该列对应的金币和体力。");
+  if(changed)selectCardAction();
+}
+function claimAchievements(){
+  return withRaceLock(()=>{
+    if(ue!=="achievements"||Zt("claimAchievements").disabled)return;
+    const wallet=readWallet(),{earned,rewards}=careerProgress(wallet);
+    if(!rewards.length){renderAchievements(wallet);return}
+    for(const {id} of achievements)wallet.achievements[id]=Math.max(wallet.achievements[id],earned[id]);
+    const reward=taskReward(rewards);
+    grantReward(wallet,reward,Date.now());
+    Ne("achievementMessage","已领取 "+reward.coins+" 金币和 "+reward.power+" 点体力"+
+      (wallet.reserve?"，暂存体力 "+wallet.reserve+" 点":""));
+  });
+}
+
 function setupRacingData(){
   Zt("dailyBtn").onclick=showDaily;
   Zt("taskBtn").onclick=()=>showTasks();
+  Zt("achievementBtn").onclick=()=>showAchievements();
   Zt("historyBtn").onclick=()=>showHistory();
   Zt("stamina").onclick=showEnergy;
   renderStamina();
@@ -7976,10 +8194,8 @@ function setupRacingData(){
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderStamina()});
   window.addEventListener("pageshow",()=>{renderStamina();renderWallet()});
   window.addEventListener("storage",event=>{
-    if(!event.key||event.key===walletKey){
-      if(ue==="shop"&&!Zt("purchase").hidden&&!shopState.pending)dismissBuy();
-      renderWallet();
-    }
+    if((!event.key||event.key===walletKey)&&ue==="shop"&&!Zt("purchase").hidden&&!shopState.pending)dismissBuy();
+    if(!event.key||event.key===walletKey||event.key===racesKey)renderWallet();
     if(!event.key||event.key===fullKey||event.key===walletKey)renderStamina();
     if(ue==="history"&&(!event.key||event.key===racesKey))showHistory(racePage);
   });
@@ -8221,13 +8437,14 @@ function lu(){
 function sr(id,text,secondary=false){
   return '<button id="'+id+'" class="'+(secondary?"altBtn":"mainBtn")+'">'+text+'</button>';
 }
-function Yl(cap,title,body,actions,home=false){
+const returnButton='<button id="returnHome">返回首页</button>';
+function Yl(cap,title,body,actions,footer=""){
   Se("tools",false);Se("pad",false);Se("overlay",true);Se("guide",false);
   const card=Zt("card");
   card.dataset.mode=ue;
   card.innerHTML='<div class="cap">'+cap+'</div><h2 id="cardTitle" aria-live="polite">'+title+"</h2>"+body+
     '<p id="storageNote" hidden>浏览器存储不可用，新增数据仅在当前页面有效。</p>'+
-    '<div class="actions">'+actions+'</div>'+(home?'<button id="returnHome">返回首页</button>':"");
+    '<div class="actions">'+actions+'</div>'+footer;
   if(ue==="match"||ue==="result")renderDriver();
   renderStamina();
   card.scrollTop=0;
@@ -8260,7 +8477,7 @@ function Fl(){
   iu=ue;ue="pause";clearInput();hs();
   const hint=driveHints[device];
   Yl("PAUSE　/　"+Ie.en,rr?"练习暂停":"比赛暂停",lu()+
-    '<p>'+hint[0]+'<br>'+hint[1]+'　'+hint[2]+'</p>'+(rr?"":staminaLine()),sr("resume","继续驾驶")+sr("restart","重新开始",true),true);
+    '<p>'+hint[0]+'<br>'+hint[1]+'　'+hint[2]+'</p>'+(rr?"":staminaLine()),sr("resume","继续驾驶")+sr("restart","重新开始",true),returnButton);
   Zt("resume").onclick=Vl;
 }
 function Vl(){
@@ -8291,8 +8508,12 @@ function showResult(order,rank,record){
     maxChain+'</b></div><div>漂移距离<b>'+Math.round(slideDist)+' m</b></div></div>';
   const taskLink='<button id="finishTasks"><span>本场漂移 '+drifts+' 次</span><span>每日任务 · <strong id="finishTaskStatus"></strong>  ›</span></button>';
   Yl("FINISH　/　"+Ie.en,"比赛结算 · "+(rank===1?"冠军！":"第 "+rank+" 名"),details+reward+taskLink+staminaLine(),
-    sr("restart","再跑一次")+sr("nextRace","下一赛道",true),true);
-  Zt("finishTasks").onclick=()=>showTasks(()=>showResult(order,rank,record));
+    sr("restart","再跑一次")+sr("nextRace","下一赛道",true),
+    '<div class="resultLinks">'+returnButton+'<button id="finishAchievements"></button></div>');
+  const back=()=>showResult(order,rank,record);
+  Zt("finishTasks").onclick=()=>showTasks(back);
+  Zt("finishAchievements").onclick=()=>showAchievements(back);
+  renderAchievements(readWallet());
   Zt("nextRace").onclick=()=>{
     if(getStamina().points<raceCost){insufficientPower();return}
     stepTrack(1);startMatch();
@@ -8344,7 +8565,7 @@ function D0(){
   window.addEventListener("resize",()=>{
     Re.resize();
     if(ue==="shop")previewShop(0);
-    else if(["menu","guide","match","energy","history","profile","daily","tasks"].includes(ue))Re.menu();
+    else if(["menu","guide","match","energy","history","profile","daily","tasks","achievements"].includes(ue))Re.menu();
     else Re.chase(fe,ni,0,true);
     Se("full",!!document.fullscreenEnabled&&(ue==="menu"||innerWidth>740));
   });
