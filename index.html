@@ -244,57 +244,12 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #card .low #balance{color:#ffc090}
 #card button:disabled{background:#293244;color:#a0aabd;cursor:default;filter:none;transform:none}
 #card #storageNote{color:#ffb27a;font-size:.9em}
-#card[data-mode=history]{width:min(580px,92vw)}
-.logMeta,.logRow{display:flex;align-items:center;font-variant-numeric:tabular-nums}
-.logMeta{justify-content:space-between;color:#bec9db;font-size:.95em}
-.logMeta b{font-size:1.2em;font-style:italic}
-.raceLog{padding:0;margin:.72em 0;list-style:none}
-.logRow{background:#202c40;border-left:3px solid #7788a5;padding:.9em 1em;gap:1em;margin-top:4px}
-.logRow.victory{border-color:var(--acid);background:linear-gradient(100deg,#dfff2421,#222f4033)}
-.finishPlace,.logScore strong{font-weight:950;font-style:italic;letter-spacing:-.025em}
-.finishPlace{color:#bdcadd;font-size:1.62em}
-.victory .finishPlace{color:var(--acid)}
-.logRow svg{width:3.6em;fill:none;stroke:#92aacc;stroke-width:3;stroke-linejoin:round}
-.victory svg{stroke:var(--acid)}
-.logCourse span{margin-left:.7em;font-size:.89em;color:#bfd0e9}
-.logScore{margin-left:auto;text-align:right}
-.logScore strong{font-size:1.12em}
-.logCourse time,.logScore small{display:block;margin-top:.37em;font-size:.83em;color:#b9c5d8}
-.localNote{color:#acb9d1;font-size:.86em}
-.noRaces{display:grid;justify-items:center;gap:.6em;text-align:center;padding:2em 0 2.5em;color:#b9c5dd}
-.noRaces strong{font-size:1.25em;color:white}
-.noRaces svg{color:var(--acid);width:3.2em;margin-bottom:.6em}
 @media(max-height:530px) and (min-aspect-ratio:1/1){
  #card .staminaLine{padding:.46em .7em}
- .logRow{padding:.53em .8em}
- .logRow svg{width:3em}
  .raceFee{font-size:.9em}
 }
 @media(max-width:760px) and (min-aspect-ratio:1/1){
  #tools{gap:3px}
-}
-@media(max-width:505px){
- .logRow{padding:.86em .7em;gap:.68em;white-space:nowrap}
- .logRow svg{display:none}
- .logCourse time,.logScore small{font-size:.78em}
- .logCourse span{margin-left:.44em}
- #card[data-mode=history] button{padding-inline:.8em;font-size:1em}
-}
-@media(max-width:360px){
- .logRow{font-size:.91em;gap:.54em}
-}
-@media(max-height:420px) and (min-aspect-ratio:1/1){
- #card[data-mode=history]{padding:10px 20px}
- #card[data-mode=history] .cap{float:right;margin:.4em 0}
- #card[data-mode=history] .actions{margin-bottom:0}
- .raceLog{margin:.45em 0}
- .logRow{padding:.32em .8em}
- .logCourse time,.logScore small{margin-top:.15em}
- .noRaces{padding:1em 0 1.6em}
-}
-@media(max-height:355px) and (min-aspect-ratio:1/1){
- #card[data-mode=history] .localNote{display:none}
- .logRow{padding:.25em .8em}
 }
 /* Driver badge, helmet selection and personal results */
 .driverPhoto,#portrait img,#helmets img{aspect-ratio:1;object-fit:cover;border-radius:50%;display:block}
@@ -417,19 +372,12 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #finishXP{color:#68edff;font-style:italic}
 #levelBonus{width:100%;color:var(--acid);border-top:1px solid #ffffff26;padding-top:.45em}
 #levelBonus::before{content:"❯❯";display:inline-block;margin-right:.65em;transform:rotate(-90deg);letter-spacing:-.18em}
-.logPrize{margin-left:.74em;font-weight:850}
-.logScore,.logCourse{min-width:0}
-.logCourse{overflow:hidden;text-overflow:ellipsis}
-.logScore{flex-shrink:0}
 .entry>span{overflow-wrap:anywhere}
 #carName:not(.short)+small{display:none}
 @media(max-height:530px) and (min-aspect-ratio:1/1){
  .finishPrize{padding:.4em .7em}
 }
 @media(max-width:505px){
- .logCourse span{display:block;margin:.18em 0 0;overflow:hidden;text-overflow:ellipsis}
- .logScore small{line-height:1.35}
- .logPrize{display:block}
  .entry:not(.vacant){grid-template-columns:12% 31% 25% 32%}
  .entry:not(.vacant)>span{font-size:.85em;text-wrap:balance}
 }
@@ -788,57 +736,11 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 
 /* Check-in, missions and career */
 #achievementBadge{display:none}
-#card[data-mode=daily]{width:min(790px,94vw);padding:clamp(20px,3.3vw,42px);font-size:clamp(13px,1.16vw,17px)}
-#card[data-mode=daily] .cap{letter-spacing:.17em}
-#dailyProgress{position:absolute;right:clamp(20px,3.3vw,42px);top:calc(clamp(20px,3.3vw,42px) + 1.6em);color:#c1cde1;font-weight:700}
-#dailyCount{font-size:1.7em;font-weight:950;color:var(--acid);font-style:italic}
-#dailyGrid{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:.42em;padding:0;margin:1.35em 0}
-#dailyGrid li{
- position:relative;display:flex;flex-direction:column;align-items:center;gap:.7em;
- padding:1em .22em .82em;background:#1c2a40;color:#d4deeb;
- border:1px solid #334056;overflow:hidden;font-variant-numeric:tabular-nums;
-}
-#dailyGrid li:last-child{
- background:linear-gradient(145deg,#51391c,#292533);border-color:#a67936;color:#ffdc8c;
-}
-#dailyGrid li:last-child::before{
- content:"";position:absolute;inset:0 0 45%;pointer-events:none;
- background:repeating-conic-gradient(#ffce5620 0 25%,transparent 0 50%) top right/1.4em 1.4em;
- mask:linear-gradient(220deg,black,transparent 64%);
-}
-#dailyGrid li.active{background:linear-gradient(150deg,#374425,#192332);border-color:var(--acid);box-shadow:inset 0 0 0 1px var(--acid);color:var(--acid)}
-#dailyGrid li.done{background:#102733;color:#8ae3d0;border-color:#28525a}
-.dayLabel{font-size:.95em;font-weight:850}
 .dayCoins,.dayPower{display:flex;align-items:center;gap:.29em;font-size:1.34em;font-weight:950;font-style:italic;color:#ffd262;line-height:1.12}
 .dayPower{font-size:1.21em;color:var(--acid)}
 .dayCoins .coin{font-size:.83em}
 .dayPower i{height:1.04em;width:.78em;background:currentColor;clip-path:polygon(46% 0,100% 0,67% 39%,100% 39%,18% 100%,33% 54%,0 54%)}
-#dailyGrid small{margin-top:.32em;font-size:.83em;color:#a8b8cd;font-weight:750}
-#dailyGrid :is(.done,.active,:last-child)>small{color:inherit}
 .done .dayCoins,.done .dayPower{opacity:.7}
-#dailyMessage{color:#f0f5ff;font-weight:800;line-height:1.6}
-.dailyRule{color:#b1c0d7;line-height:1.55;font-size:.93em;margin-top:.2em}
-#card:is([data-mode=daily],[data-mode=tasks],[data-mode=achievements]) #returnHome{width:auto;padding:0 1em;min-width:32%}
-#card:is([data-mode=daily],[data-mode=tasks],[data-mode=achievements]) #returnHome.navFocus{color:#091628}
-@media(max-height:530px) and (min-aspect-ratio:1/1){
- #card[data-mode=daily]{padding:12px 20px;font-size:12px}
- #card[data-mode=daily] .cap{margin-bottom:.2em}
- #dailyGrid{margin:.75em 0}
- #dailyGrid li{padding-block:.58em;gap:.4em}
- #dailyProgress{right:20px;top:1.45em}
-}
-@media(max-width:620px) and (max-aspect-ratio:1/1){
- #card[data-mode=daily]{padding:18px 15px;width:min(94vw,440px);font-size:clamp(12px,3.5vw,15px)}
- #card[data-mode=daily] h2{font-size:1.85em}
- #dailyProgress{right:16px;top:calc(18px + 1.5em)}
- #dailyGrid{grid-template-columns:repeat(3,1fr);margin:.92em 0}
- #dailyGrid li{gap:.45em;padding:.74em .12em}
- #dailyGrid li:last-child{grid-column:1/-1;flex-direction:row;justify-content:space-around;padding:.95em .5em}
- #dailyGrid li:last-child::before{inset:0}
- #dailyGrid small{margin-top:0}
- #dailyGrid li:last-child small{font-size:.9em}
- .dailyRule{margin-top:.42em}
-}
 #finishTasks{
  width:100%;justify-content:space-between;padding:.65em .95em;margin:0 0 .4em;
  color:#d4dfed;background:linear-gradient(100deg,#3c502f85,#21324260);border-left:3px solid var(--acid);
@@ -878,58 +780,11 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #card[data-mode=result] .actions button{padding:0 .68em;height:2.75em;min-height:33px}
  #card[data-mode=result] #storageNote{grid-area:note}
 }
-#card[data-mode=tasks]{
- --inset:clamp(20px,3.1vw,38px);width:min(640px,94vw);padding:var(--inset);font-size:clamp(13px,1.15vw,16px);
-}
-.taskClock{position:absolute;right:var(--inset);top:calc(var(--inset) + 2em);font-size:.94em;color:#bac8dc}
-#taskTimer{font-weight:850;font-style:italic;font-variant-numeric:tabular-nums;color:white;font-size:1.18em;margin-right:.22em}
-#taskList{list-style:none;margin:1.25em 0;padding:0;display:grid;gap:.55em}
-#taskList li{
- --tone:var(--acid);display:grid;align-items:center;grid-template-columns:3.3em 1fr 8em 4em;
- gap:1em;background:linear-gradient(110deg,#24354b,#192538);padding:1em 1.15em .98em .9em;
- border-left:3px solid #485e7a;font-variant-numeric:tabular-nums;
-}
-#taskList li.ready{background:linear-gradient(110deg,#323f25,#1c2c39);border-color:var(--acid)}
-#taskList li.done{--tone:#83ddcc;background:#142b34;border-color:#397d76}
-#taskList svg{
- width:100%;padding:.48em;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;
- color:var(--tone);background:#0d192b9c;transform:skew(-6deg);
-}
-.taskGoal{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.58em;font-weight:850}
-.taskGoal strong{font-size:1.07em}
-.taskGoal span{font-style:italic;color:var(--tone)}
-.taskGoal progress{
- grid-column:1/-1;appearance:none;border:0;display:block;height:.42em;width:100%;
- background:#43546a;color:var(--tone);transform:skew(-14deg);
-}
-.taskGoal progress::-webkit-progress-bar{background:#43546a}
-.taskGoal progress::-webkit-progress-value{background:var(--tone)}
-.taskGoal progress::-moz-progress-bar{background:var(--tone)}
-.taskPrize{display:flex;align-items:center;justify-content:space-between;padding-left:.34em}
-.taskPrize .dayCoins,.taskPrize .dayPower{font-size:1.14em}
-#taskList small{font-size:.91em;color:#b6c4d8;text-align:right;font-weight:850}
-#taskList :is(.done,.ready) small{color:var(--tone)}
-#taskMessage{line-height:1.55;font-weight:800;color:#eef5ff}
-@media(max-width:600px) and (max-aspect-ratio:1/1){
- #card[data-mode=tasks]{--inset:clamp(12px,4vw,20px);font-size:clamp(12px,3.5vw,15px)}
- #card[data-mode=tasks] h2{font-size:1.85em}
- #taskList li{grid-template-columns:2.9em 1fr auto;gap:.74em;padding:.98em .92em}
- #taskList svg{grid-row:span 2;padding:.35em}
- .taskGoal{grid-column:2/-1;gap:.48em}
- .taskPrize{justify-content:start;gap:1.2em;padding:0}
-}
 @media(max-height:530px) and (min-aspect-ratio:1/1){
- #card[data-mode=tasks]{--inset:16px;padding-block:10px;font-size:12px}
- #taskList{gap:.32em;margin:.58em 0}
- #taskList li{padding:.43em .9em;grid-template-columns:2.7em 1fr 8em 4em;gap:.8em}
- #taskList svg{padding:.3em}
- .taskClock{top:1.45em}
- .taskGoal{gap:.36em}
- #card[data-mode=tasks] .actions{margin-bottom:0}
  #finishTasks{padding-block:.4em}
 }
-/* Trophy room. The cup, selected target and tier grid use the same saved totals. */
-#card[data-mode=achievements]{
+/* Shared check-in, mission, achievement and race log panels. */
+#card.clubPanel{
  --gold:#ffcf53;--mint:#66e7c2;--soft:#afc1da;--rim:#b4d5ff29;
  --gutter:1.75em;--gap:1.2em;--notch:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
  font-size:clamp(13px,min(1.25vw,2.16vh),22px);width:min(94vw,69em);height:min(92vh,42em);max-height:96vh;
@@ -939,22 +794,22 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  background:linear-gradient(109deg,#1a273c 0%,#101b2e 35%,#0e1728 74%,#101e33 100%);
  font-variant-numeric:tabular-nums;isolation:isolate;
 }
-#card[data-mode=achievements]::before{
+#card.clubPanel::before{
  content:"";position:absolute;z-index:-1;inset:0 0 auto 30%;height:7em;pointer-events:none;
  background:repeating-linear-gradient(115deg,#789ce81c 0 2px,transparent 2px 9px);
  mask-image:linear-gradient(90deg,transparent,#0009 36%,transparent 74%);
 }
-#card[data-mode=achievements] .cap{
+#card.clubPanel .cap{
  grid-area:cap;display:flex;align-items:center;gap:.84em;letter-spacing:.19em;color:var(--gold);font-size:.76em;margin:0 0 .35em;
 }
-#card[data-mode=achievements] .cap:before{content:"";width:2.2em;height:.83em;transform:skewX(-22deg);background:repeating-linear-gradient(90deg,currentColor 0 25%,transparent 25% 37.5%);margin-left:.18em}
-#card[data-mode=achievements] h2{grid-area:title;font-size:2.12em;line-height:1.18;margin:0}
+#card.clubPanel .cap:before{content:"";width:2.2em;height:.83em;transform:skewX(-22deg);background:repeating-linear-gradient(90deg,currentColor 0 25%,transparent 25% 37.5%);margin-left:.18em}
+#card.clubPanel h2{grid-area:title;font-size:2.12em;line-height:1.18;margin:0}
 .trophyTotal{
  grid-area:total;align-self:center;justify-self:end;display:grid;grid-template-columns:1fr auto;
  align-items:baseline;width:16.5em;row-gap:.4em;color:var(--soft);font-size:.99em;
 }
 .trophyTotal strong{font-size:1.25em;font-weight:850;font-style:italic}
-#trophyTotal{color:var(--gold);font-weight:950;font-size:1.65em;line-height:1}
+:is(#trophyTotal,#dailyCount,#taskCount){color:var(--gold);font-weight:950;font-size:1.65em;line-height:1}
 #trophyProgress,#tierMeter{transform:skewX(-18deg);height:.49em;background:#35445e;overflow:hidden}
 #trophyProgress{grid-column:1/-1;mask:repeating-linear-gradient(90deg,#000 0 calc(100%/15 - 2px),transparent calc(100%/15 - 2px) calc(100%/15))}
 #trophyProgress i,#tierMeter i{display:block;height:100%;background:linear-gradient(90deg,#fb9c28,#ffe781)}
@@ -989,28 +844,28 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #tierReward>span:first-child{margin-right:auto;font-size:.86em;color:var(--soft)}
 #tierReward .dayCoins,#tierReward .dayPower{font-size:1.1em}
 .trophyBoard{display:flex;flex-direction:column;gap:.62em;min-width:0;min-height:0}
-#achievementTabs{display:flex;gap:.48em}
-#achievementTabs button{
+:is(#achievementTabs,#logFilters){display:flex;gap:.48em}
+:is(#achievementTabs,#logFilters) button{
  flex:1;min-width:0;background:#202e44;color:#cfdbef;border-bottom:2px solid #435674;gap:.65em;
  height:3.08em;font-weight:900;clip-path:var(--slant);font-size:1.03em;
 }
-#achievementTabs button[aria-pressed=true]{background:linear-gradient(100deg,#694624,#473427);color:#ffdc7a;border-color:var(--gold)}
-#achievementTabs small{font-style:italic;font-weight:850;font-size:.92em}
-#achievementTabs em{background:#ffd163;color:#211a0a;font-size:.77em;font-weight:850;font-style:normal;padding:.25em .58em;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+:is(#achievementTabs,#logFilters) button[aria-pressed=true]{background:linear-gradient(100deg,#694624,#473427);color:#ffdc7a;border-color:var(--gold)}
+:is(#achievementTabs,#logFilters) small{font-style:italic;font-weight:850;font-size:.92em}
+:is(#achievementTabs,#logFilters) em{background:#ffd163;color:#211a0a;font-size:.77em;font-weight:850;font-style:normal;padding:.25em .58em;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
 #chapterStars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.34em}
 #chapterStars div,#chapterStars strong{display:flex;align-items:center;justify-content:center;gap:.5em}
 #chapterStars div{background:#1a283d;color:#b7c8e1;padding:.65em .16em;font-size:.84em;white-space:nowrap}
 #chapterStars strong{color:white;gap:.16em;font-style:italic}
 #chapterStars .full{background:#153a3f;color:var(--mint)}
 #chapterStars .full strong{color:inherit}
-#achievementList{
+:is(#achievementList,#taskList){
  list-style:none;display:grid;grid-auto-rows:minmax(0,1fr);gap:.54em;margin:0;padding:0;flex:1;min-height:0;
 }
-:where(#achievementList) li{--tone:#ffd164;--tile:#ffcd5521}
-#achievement-drifts,#achievement-stars{--tone:#68ddff;--tile:#38d5ff1f}
-#achievement-wins,#achievement-bosses{--tone:#ff9373;--tile:#ff6a461f}
-#achievement-cars,#achievement-perfect{--tone:#c1a1ff;--tile:#bb82ff22}
-#achievement-tracks{--tone:#6be8c2;--tile:#3be6cd1f}
+:where(#achievementList,#taskList) li{--tone:#ffd164;--tile:#ffcd5521}
+#task-drifts,#achievement-drifts,#achievement-stars{--tone:#68ddff;--tile:#38d5ff1f}
+#task-wins,#achievement-wins,#achievement-bosses{--tone:#ff9373;--tile:#ff6a461f}
+#task-boosts,#achievement-cars,#achievement-perfect{--tone:#c1a1ff;--tile:#bb82ff22}
+#task-podiums,#achievement-tracks{--tone:#6be8c2;--tile:#3be6cd1f}
 .tier{
  display:grid;grid-template-columns:28% minmax(0,1fr) 25%;gap:4%;width:100%;height:100%;padding:0 1em;
  background:linear-gradient(106deg,#20324b,#19273c);box-shadow:inset 0 0 0 1px #a7cfff12;
@@ -1040,39 +895,39 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 .tier.done small:before{background:none;border-radius:0;width:.64em;height:.32em;transform:rotate(-45deg);border:solid currentColor;border-width:0 0 2px 2px;vertical-align:.22em}
 .tier.done .tierBar i{background:var(--mint)}
 .tier.ready .tierBar i{background:var(--gold)}
-#card[data-mode=achievements] #storageNote{grid-area:note;font-size:.85em;margin:0 0 .5em}
-#card[data-mode=achievements] .actions{grid-area:foot;align-items:center;gap:.6em;margin:0;padding-top:var(--gap);border-top:1px solid var(--rim)}
-#achievementMessage{min-width:0;flex:1;line-height:1.5;color:#c2d2e8;font-size:.94em}
-#achievementMessage.available{color:#ffd569}
-#achievementMessage.credited{color:var(--mint)}
-#card[data-mode=achievements] .actions button{font-weight:900;font-size:1.1em;height:3.04em;min-height:0;padding:0 .88em;letter-spacing:.035em}
-#card[data-mode=achievements] #claimAchievements{flex:none;width:30%}
-#card[data-mode=achievements] #returnHome{min-width:18%;width:auto}
-#card #claimAchievements:enabled:not(.navFocus){background:linear-gradient(112deg,#ffe47c,#ffbd3b);color:#121720}
-#card #claimAchievements:disabled{transition:none}
-#card[data-mode=achievements] button.navFocus{background:#eaf3ff;color:#101827;box-shadow:inset 0 0 0 3px white}
-#card[data-mode=achievements] .tier:is(:focus-visible,.navFocus){background:#31445d;color:white;box-shadow:inset 0 0 0 2px white}
+#card.clubPanel #storageNote{grid-area:note;font-size:.85em;margin:0 0 .5em}
+#card.clubPanel .actions{grid-area:foot;align-items:center;gap:.6em;margin:0;padding-top:var(--gap);border-top:1px solid var(--rim)}
+.clubMessage{min-width:0;flex:1;line-height:1.5;color:#c2d2e8;font-size:.94em}
+.clubMessage.available{color:#ffd569}
+.clubMessage.credited{color:var(--mint)}
+#card.clubPanel .actions button{font-weight:900;font-size:1.1em;height:3.04em;min-height:0;padding:0 .88em;letter-spacing:.035em}
+#card.clubPanel :is(#claimAchievements,#claimDaily,#claimTasks){flex:none;width:30%}
+#card.clubPanel #returnHome{min-width:18%;width:auto}
+#card :is(#claimAchievements,#claimDaily,#claimTasks):enabled:not(.navFocus){background:linear-gradient(112deg,#ffe47c,#ffbd3b);color:#121720}
+#card :is(#claimAchievements,#claimDaily,#claimTasks):disabled{transition:none}
+#card.clubPanel button.navFocus{background:#eaf3ff;color:#101827;box-shadow:inset 0 0 0 3px white}
+#card.clubPanel .tier:is(:focus-visible,.navFocus){background:#31445d;color:white;box-shadow:inset 0 0 0 2px white}
 @media(hover:hover){
  .tier:hover{filter:brightness(1.18)}
- #achievementTabs button:hover{color:white}
+ :is(#achievementTabs,#logFilters) button:hover{color:white}
 }
 @media(prefers-reduced-motion:no-preference){
  .tierBar i,#tierMeter i,#trophyProgress i{transition:width .25s ease-out}
  #tierDetail .cupSky svg{animation:cupIn .34s ease-out}
- #achievementMessage.credited{animation:creditIn .32s ease-out}
+ .clubMessage.credited{animation:creditIn .32s ease-out}
  @keyframes cupIn{from{opacity:0;transform:translateY(5%) scale(.9)}}
  @keyframes creditIn{from{opacity:.4;transform:translateX(.6em)}}
 }
-#card[data-mode=achievements] #returnHome.navFocus{color:#101827}
-#card[data-mode=achievements] #achievementTabs .navFocus{background:#304669;color:white;border-color:transparent}
-#card[data-mode=achievements] #achievementTabs .navFocus[aria-pressed=true]{background:#68451d;color:#ffe089}
+#card.clubPanel #returnHome.navFocus{color:#101827}
+#card.clubPanel :is(#achievementTabs,#logFilters) .navFocus{background:#304669;color:white;border-color:transparent}
+#card.clubPanel :is(#achievementTabs,#logFilters) .navFocus[aria-pressed=true]{background:#68451d;color:#ffe089}
 @media (orientation:portrait),(max-width:720px) and (min-height:600px){
- #card[data-mode=achievements]{
+ #card.clubPanel{
   width:min(95vw,42em);height:min(95vh,59em);--gap:.78em;--gutter:1em;
   font-size:clamp(12px,min(3.55vw,1.91vh),18px);
  }
- #card[data-mode=achievements] h2{font-size:1.82em}
- #card[data-mode=achievements] .cap{font-size:.7em;letter-spacing:.13em}
+ #card.clubPanel h2{font-size:1.82em}
+ #card.clubPanel .cap{font-size:.7em;letter-spacing:.13em}
  .trophyTotal{width:11.3em;font-size:.94em}
  .trophyTotal strong{font-size:1.1em}
  .trophyBody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
@@ -1087,22 +942,22 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #tierHint{line-height:1.45;min-height:2.9em;margin-top:.36em;font-size:.85em}
  #tierReward{margin-top:.52em;padding-top:.52em;font-size:.92em}
  .trophyBoard{gap:.4em}
- #achievementTabs button{height:3.18em;gap:.48em}
+ :is(#achievementTabs,#logFilters) button{height:3.18em;gap:.48em}
  #chapterStars div{padding:.48em .1em;flex-direction:column;gap:.2em}
  .tier{padding-inline:.78em;grid-template-columns:29% minmax(0,1fr) 24%}
  .careerStat{font-size:.95em;grid-template-columns:2.27em 1fr;column-gap:.56em}
  .careerStat svg{padding:.25em}
- #achievementList{gap:.33em}
- #card[data-mode=achievements] .actions{flex-wrap:wrap;gap:.52em}
- #achievementMessage{flex:0 0 100%;text-align:center}
- #card[data-mode=achievements] #claimAchievements{flex:1;width:auto}
- #card[data-mode=achievements] #returnHome{min-width:34%}
+ :is(#achievementList,#taskList){gap:.33em}
+ #card.clubPanel .actions{flex-wrap:wrap;gap:.52em}
+ .clubMessage{flex:0 0 100%;text-align:center}
+ #card.clubPanel :is(#claimAchievements,#claimDaily,#claimTasks){flex:1;width:auto}
+ #card.clubPanel #returnHome{min-width:34%}
 }
 @media (max-width:540px) and (orientation:portrait){
- #card[data-mode=achievements]{--gutter:.76em;--notch:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
- #achievementTabs button{gap:.38em;font-size:.97em}
- #achievementTabs button.ready small{display:none}
- #achievementTabs em{font-size:.84em}
+ #card.clubPanel{--gutter:.76em;--notch:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+ :is(#achievementTabs,#logFilters) button{gap:.38em;font-size:.97em}
+ :is(#achievementTabs,#logFilters) button.ready small{display:none}
+ :is(#achievementTabs,#logFilters) em{font-size:.84em}
 }
 @media (max-width:720px) and (orientation:portrait){
  .tier{grid-template-columns:32% minmax(0,1fr) 18%;gap:3%;padding-inline:.66em .42em}
@@ -1124,28 +979,28 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #tierDetail{grid-template-columns:29% minmax(0,1fr)}
 }
 @media (max-height:700px) and (orientation:portrait){
- #card[data-mode=achievements]{--gap:.5em}
- #card[data-mode=achievements] .cap{display:none}
- #card[data-mode=achievements] h2{font-size:1.68em}
+ #card.clubPanel{--gap:.5em}
+ #card.clubPanel .cap{display:none}
+ #card.clubPanel h2{font-size:1.68em}
  .tierInfo{padding-block:.55em}
  #tierReward{margin-top:.32em;padding-top:.32em}
- #card[data-mode=achievements] .actions button{height:2.8em}
+ #card.clubPanel .actions button{height:2.8em}
 }
 @media (orientation:portrait) and (max-height:545px){
- #card[data-mode=achievements]{--gap:.38em;height:96vh}
- #card[data-mode=achievements] .actions{gap:.33em}
- #achievementTabs button{height:2.78em}
+ #card.clubPanel{--gap:.38em;height:96vh}
+ #card.clubPanel .actions{gap:.33em}
+ :is(#achievementTabs,#logFilters) button{height:2.78em}
  .tierTrack{row-gap:.18em}
  .careerStat,.tierPayout{row-gap:.06em;line-height:1}
  .tierBar{height:.28em}
 }
 @media (orientation:landscape) and (max-height:599px),(orientation:landscape) and (min-width:721px) and (max-width:880px){
- #card[data-mode=achievements]{
+ #card.clubPanel{
   width:min(97vw,74em);height:min(96vh,43em);--gap:.66em;--gutter:1.2em;
   font-size:clamp(11px,min(3vh,1.63vw),14px);
  }
- #card[data-mode=achievements] h2{font-size:1.8em;align-self:center;grid-row:1/3}
- #card[data-mode=achievements] .cap{display:none}
+ #card.clubPanel h2{font-size:1.8em;align-self:center;grid-row:1/3}
+ #card.clubPanel .cap{display:none}
  .trophyTotal{width:22em;grid-template-columns:auto auto 1fr;column-gap:.9em;align-items:center}
  .trophyTotal strong{font-size:1.06em}
  #trophyProgress{grid-column:auto}
@@ -1155,9 +1010,9 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #tierHint{line-height:1.4;min-height:2.8em;font-size:.9em}
  #tierReward{margin-top:.42em;padding-top:.42em;gap:.8em}
  .trophyBoard{gap:.38em}
- #achievementTabs button{height:2.65em}
+ :is(#achievementTabs,#logFilters) button{height:2.65em}
  #chapterStars div{padding:.42em .12em}
- #achievementList{gap:.28em}
+ :is(#achievementList,#taskList){gap:.28em}
  .tier{padding-inline:.74em;gap:3%}
  .tierTrack{row-gap:.34em}
  .careerStat{font-size:.95em;column-gap:.56em;row-gap:.13em;grid-template-columns:2.5em 1fr}
@@ -1165,19 +1020,19 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  .tierPayout{padding-left:.56em}
  .tierPayout :is(.dayCoins,.dayPower){font-size:.96em}
  .careerStat span{font-size:.98em}
- #card[data-mode=achievements] .actions button{height:2.65em}
+ #card.clubPanel .actions button{height:2.65em}
 }
 @media (orientation:landscape) and (max-width:700px) and (max-height:599px){
- #card[data-mode=achievements]{--gap:.48em;--gutter:.78em}
+ #card.clubPanel{--gap:.48em;--gutter:.78em}
  #tierReward{gap:.53em;font-size:.9em}
  .tierInfo{padding-inline:.75em}
  #chapterStars div{flex-direction:column;gap:.06em}
- #achievementTabs button.ready small{display:none}
+ :is(#achievementTabs,#logFilters) button.ready small{display:none}
  .tier{grid-template-columns:32% minmax(0,1fr) 18%;padding-inline:.6em .32em}
  .tierPayout{grid-template-columns:1fr;gap:.22em;padding-left:.78em}
  .tierPayout :is(.dayCoins,.dayPower){justify-self:start}
  .tier.pending small:before{display:none}
- #card[data-mode=achievements] #returnHome{min-width:16%}
+ #card.clubPanel #returnHome{min-width:16%}
 }
 @media (orientation:landscape) and (max-width:550px){
  .tier{grid-template-columns:24% minmax(0,1fr) 20%}
@@ -1185,6 +1040,196 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  .careerStat svg{display:none}
  #tierReward>span:first-child{display:none}
  #tierReward{justify-content:space-between}
+}
+/* Login calendar and mission telemetry */
+.clubStrip{
+ display:flex;align-items:center;gap:1em;padding:0 1.12em;min-height:3.15em;
+ color:#cedff6;background:linear-gradient(105deg,#26354d,#192940);clip-path:var(--slant);
+}
+.clubStrip strong{display:flex;align-items:center;gap:.6em;font-weight:900}
+.clubStrip :is(.dayCoins,.dayPower){font-size:1.05em}
+#dailyNext{background:linear-gradient(110deg,#4b3625,#282739);color:#ffdf85}
+#dailyNext strong{margin-right:auto}
+#card[data-mode=daily] #trophyProgress{mask:repeating-linear-gradient(90deg,#000 0 calc(100%/30 - 1px),transparent calc(100%/30 - 1px) calc(100%/30))}
+#card[data-mode=daily] :is(#tierMeter,.tierNumbers){display:none}
+#card[data-mode=daily] #tierHint{margin-top:0}
+#card[data-mode=daily] #tierDetail[data-state=future] #tierState{color:var(--soft)}
+#dailyGrid{
+ flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+ grid-auto-rows:minmax(0,1fr);gap:.46em;list-style:none;padding:0;margin:0;
+}
+#dailyGrid button{
+ width:100%;height:100%;display:grid;align-content:center;grid-template-columns:1fr 1fr;gap:.5em .16em;
+ background:linear-gradient(125deg,#25354f,#1d2c44);box-shadow:inset 0 0 0 1px #3a4a66;
+ padding-inline:.58em;color:#dae7fb;clip-path:var(--notch);transition:filter .15s,transform .15s;
+}
+.dayLabel{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font-size:1.15em;font-style:italic;font-weight:950}
+.dayLabel small{font-size:.66em;font-weight:850;font-style:normal}
+.dayLabel .star{font-size:.8em}
+#dailyGrid :is(.dayPower,.dayCoins){font-size:.84em;gap:.21em}
+#dailyGrid .dayPower{justify-self:end}
+#dailyGrid .jackpot button{
+ background:repeating-linear-gradient(-60deg,#ffde540a 0 2px,transparent 2px 8px),linear-gradient(125deg,#734620,#3c2b23);
+ box-shadow:inset 0 0 0 1px #ce9246;color:#ffdf89;
+}
+#dailyGrid .done button{background:#123437;box-shadow:inset 0 0 0 1px #236057;color:var(--mint)}
+#dailyGrid .done small{font-size:.87em}
+#dailyGrid .active button{color:#111c25;background:linear-gradient(120deg,#eaff72,var(--acid));box-shadow:none}
+#dailyGrid .active :is(.dayCoins,.dayPower){color:#111c25}
+#dailyGrid .active .coin{box-shadow:inset 0 0 0 1px #784d09}
+#dailyGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px white}
+#dailyGrid .active button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f1ffa5}
+#card #dailyGrid button:is(:focus-visible,.navFocus){box-shadow:inset 0 0 0 3px white;filter:brightness(1.15)}
+#card[data-mode=tasks]{--gold:#67ddff;--taskBlue:#67ddff}
+#card[data-mode=tasks] #tierDetail{background:radial-gradient(ellipse at 50% 10%,#124c70b5,transparent 76%),#111e32;box-shadow:inset 0 0 0 1px #88daff35}
+#card[data-mode=tasks] .cupSky{background:radial-gradient(ellipse at 50% 50%,#15bdf54a,transparent 68%)}
+#card[data-mode=tasks] .cupSky:before{background:repeating-conic-gradient(#61eaff39 0deg 2deg,transparent 2deg 15deg)}
+#card[data-mode=tasks] .cupSky:after{background-image:repeating-conic-gradient(#95ebff26 0 25%,transparent 0 50%)}
+#card[data-mode=tasks] #trophyProgress{mask:repeating-linear-gradient(90deg,#000 0 calc(20% - 3px),transparent calc(20% - 3px) 20%)}
+#card[data-mode=tasks] #trophyProgress i{background:linear-gradient(90deg,#007ad8,#67efff)}
+#taskList .tier[aria-pressed=true]{background:linear-gradient(107deg,#164467,#22334d 64%);box-shadow:inset 4px 0 var(--taskBlue),inset 0 0 0 1px #58ebff80}
+#card[data-mode=tasks] #tierDetail[data-state=ready]{--accent:#ffd160}
+#taskList .ready .tierBar i{background:#ffd160}
+#taskList .tier.ready{--gold:#ffd160}
+.taskClock{margin-left:auto;font-size:.92em}
+#taskTimer{color:#85eaff;font-size:1.14em;font-weight:950;font-style:italic}
+#card.clubPanel #claimTasks:enabled:not(.navFocus){background:linear-gradient(112deg,#9bf5ff,#46c3ff)}
+@media (max-width:720px) and (orientation:portrait){
+ #dailyGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.34em}
+ #dailyGrid button{grid-template-columns:1fr;justify-items:start;gap:.2em;padding-inline:.78em}
+ .dayLabel{width:100%;font-size:1em}
+ #dailyGrid .dayPower{justify-self:start}
+ .clubStrip{gap:.73em;padding-inline:1em;font-size:.93em}
+ .taskClock{font-size:.88em}
+}
+@media (orientation:landscape) and (max-height:599px),(orientation:landscape) and (min-width:721px) and (max-width:880px){
+ .clubStrip{min-height:2.6em;gap:.77em}
+ #dailyGrid{gap:.32em}
+ #dailyGrid button{gap:.22em .08em}
+ .dayLabel{font-size:1em}
+}
+@media (orientation:landscape) and (max-width:740px){
+ .clubStrip{gap:.65em;font-size:.9em}
+ #dailyGrid button{padding-inline:.4em}
+ #dailyGrid :is(.dayPower,.dayCoins){font-size:.78em;gap:.12em}
+}
+@media (max-height:636px) and (orientation:portrait),(max-width:560px) and (orientation:landscape){
+ #dailyGrid button{grid-template-columns:1fr;justify-items:center;gap:.16em;padding-inline:.42em}
+ #dailyGrid .dayPower{display:none}
+ #dailyGrid .dayLabel{width:100%}
+}
+@media (max-height:545px) and (orientation:portrait){
+ #dailyGrid{gap:.22em}
+ #dailyGrid button{gap:.06em}
+ .clubStrip{min-height:2.25em}
+}
+@media (max-width:360px) and (orientation:portrait),(max-width:545px) and (orientation:landscape){
+ .clubStrip{padding-inline:.8em;gap:.56em;font-size:.85em}
+ #dailyGrid .dayLabel{font-size:.95em}
+}
+/* Selected track, finish telemetry and results. */
+.logSummary{grid-area:total;display:flex;justify-self:end;align-self:center}
+.logSummary span{display:grid;gap:.27em;text-align:center;min-width:5.8em;color:var(--soft);font-size:.91em}
+.logSummary span+span{border-left:1px solid var(--rim)}
+#card .logSummary b{font-size:1.75em;font-style:italic;font-weight:950;line-height:1;color:white}
+#card .logSummary span:nth-child(2) b{color:var(--gold)}
+#card .logSummary span:last-child b,#card .lapPoints b{color:var(--mint)}
+#logDetail{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;clip-path:var(--notch);background:#16253b;box-shadow:inset 0 0 0 1px var(--rim)}
+.logScenery{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;padding:1em}
+.logScenery img,.logScenery:after{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.logScenery:after{content:"";background:linear-gradient(180deg,#0a172419 28%,#101e31 100%)}
+.logScenery svg{position:absolute;right:.65em;top:.65em;width:30%;background:#0a1827bf;clip-path:var(--notch);fill:none;stroke:var(--mint);stroke-width:2;stroke-linejoin:round}
+.logScenery strong{font-size:1.5em;font-weight:950;font-style:italic;text-shadow:0 2px 5px #061322}
+.lapData{padding:1.05em 1.18em}
+.lapMode,.lapPoints{display:flex;justify-content:space-between;align-items:center;font-size:.9em;color:var(--gold)}
+.lapData>strong{display:block;font-size:1.18em;margin-top:.31em}
+.lapData dl{display:grid;grid-template-columns:1fr 1fr;gap:.9em 1em;margin:.9em 0}
+.lapData dt,.lapPoints{font-size:.87em;color:var(--soft)}
+.lapData dd,.lapPoints b{font-size:1.38em;font-weight:900;font-style:italic;line-height:1.1;margin:.22em 0 0}
+.lapPoints{border-top:1px solid var(--rim);padding-top:.76em}
+.lapPoints b{margin:0}
+.raceLog{margin:0;padding:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));list-style:none;gap:.48em;min-height:0;flex:1}
+.logRow{
+ width:100%;height:100%;display:grid;grid-template-columns:9% 23% minmax(0,1fr) auto;gap:1.05em;
+ clip-path:var(--notch);background:linear-gradient(115deg,#24344d,#19283e);box-shadow:inset 0 0 0 1px var(--rim);padding-inline:.64em 1.28em;
+}
+.logRow[aria-pressed=true]{background:linear-gradient(115deg,#244551,#1d3448);box-shadow:inset 4px 0 var(--mint),inset 0 0 0 1px #6affdf85}
+#card.clubPanel .logRow:is(:focus-visible,.navFocus){background:#31445d;color:white;box-shadow:inset 0 0 0 2px white}
+.logRow img{width:100%;height:100%;min-height:0;object-fit:contain}
+.finishPlace,.logScore strong{font-weight:950;font-size:2.09em;font-style:italic;color:var(--soft)}
+.victory .finishPlace{color:var(--gold)}
+.logCourse,.logScore{display:grid;gap:.23em;justify-items:start;line-height:1.2}
+.logCourse strong{font-size:1.16em;grid-column:1/-1}
+.logCourse :is(time,span){font-size:.84em;color:var(--soft)}
+.logCourse span{color:var(--mint)}
+.logScore{justify-items:end;gap:.4em}
+.logScore strong{font-size:1.28em;color:white}
+.logScore .dayCoins{font-size:.98em}
+.logGarage,.emptyLog{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;gap:1em;text-align:center;padding:1em;min-height:0;background:radial-gradient(ellipse at 50% 45%,#224254,transparent 76%);grid-row:1/-1}
+.logGarage{background:radial-gradient(ellipse at center,#17606099,transparent 75%),repeating-linear-gradient(112deg,#65ffdd08 0 2px,transparent 2px 11px)}
+.logGarage svg{width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 .9em .7em #091421b3)}
+.emptyLog svg{width:3.7em;height:3.7em;color:var(--gold)}
+.emptyLog strong{font-size:1.45em}
+.emptyLog span{color:var(--soft);line-height:1.6}
+#card[data-mode=history] .altBtn{min-width:13%}
+#card[data-mode=history] #closeLog{flex:none;width:21%;background:linear-gradient(105deg,#ffe47c,#ffbd3b)}
+@media (orientation:portrait),(max-width:720px) and (min-height:600px){
+ #card[data-mode=history] .trophyBody{grid-template-rows:30% minmax(0,1fr)}
+ #logDetail{grid-template-columns:39% minmax(0,1fr);grid-template-rows:100%}
+ .logGarage{grid-column:1/-1}
+ .logScenery{padding:.72em}
+ .logScenery svg{width:44%}
+ .logScenery strong{font-size:1.16em}
+ .lapData{align-self:center;padding:.6em .86em;font-size:.87em}
+ .lapData dl{margin:.58em 0;gap:.52em .85em}
+ .lapData dd{font-size:1.19em}
+ .lapPoints{padding-top:.5em}
+ .logRow{gap:.54em;padding-inline:.68em;grid-template-columns:10% 21% minmax(0,1fr) auto}
+ .finishPlace{font-size:1.5em}
+ .logScore strong{font-size:1.06em}
+ .logCourse strong{font-size:1.04em}
+ .logCourse :is(time,span){font-size:.77em}
+ #card[data-mode=history] .actions :is(.altBtn,#closeLog){flex:1;width:auto;padding-inline:.3em}
+ .logSummary span{min-width:4.2em}
+ #card .logSummary b{font-size:1.44em}
+ #logFilters{gap:.26em}
+ #logFilters button{font-size:.95em;gap:.35em}
+}
+@media (max-width:480px),(max-width:740px) and (orientation:landscape){
+ #logFilters small{display:none}
+ .logSummary span{min-width:3.96em}
+ .logRow{padding-inline:.66em;gap:.42em}
+ .logCourse :is(time,span){font-size:.81em}
+}
+@media (orientation:landscape) and (max-height:599px),(orientation:landscape) and (min-width:721px) and (max-width:880px){
+ .logScenery{padding:.68em}
+ .logScenery strong{font-size:1.26em}
+ .lapData{padding:.66em .92em}
+ .lapData dl{margin:.62em 0;gap:.55em .82em}
+ .lapData dd{font-size:1.18em;margin-top:.12em}
+ .lapPoints{padding-top:.54em}
+ .logCourse{gap:.1em}
+ .logCourse :is(time,span){font-size:.88em}
+ .logSummary span{display:flex;align-items:center;gap:.68em;padding-left:1em;margin-left:.7em;min-width:0}
+ #card .logSummary b{font-size:1.48em}
+}
+@media (max-height:368px) and (orientation:landscape),(max-height:635px) and (orientation:portrait){
+ .lapData{font-size:.9em;padding:.48em .8em}
+ .lapData dl{margin:.48em 0;gap:.48em .65em}
+ .logRow{grid-template-columns:10% 19% minmax(0,1fr) auto}
+ .logCourse{line-height:1.06;gap:.15em}
+ .logCourse strong{font-size:1em}
+ .logCourse :is(time,span){font-size:.83em}
+}
+@media (max-height:636px) and (orientation:portrait){
+ .lapData dl{gap:.36em .95em;grid-template-columns:auto auto}
+ .lapData dl div{display:flex;align-items:center;justify-content:space-between}
+ .lapData dd{margin:0;font-size:1.08em}
+ .lapPoints{padding-top:.36em}
+}
+@media (max-height:530px) and (orientation:portrait){
+ #card[data-mode=history] .trophyBody{grid-template-rows:32% minmax(0,1fr)}
+ .lapData{font-size:.88em}
 }
 /* The three race modes share a single row in the garage. */
 #start .raceFee{color:var(--acid);padding-left:.26em;border-color:#ffffff50}
@@ -1273,7 +1318,6 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #card[data-mode=career] #returnHome{width:auto}
 #card[data-mode=career] #returnHome.navFocus{color:var(--ink)}
 #stageHud{color:var(--acid);font-size:.94em;font-weight:850}
-.stageLog{font-size:.82em;color:#ffda80;margin-bottom:.18em}
 .tourResult{grid-area:stats;margin:.5em 0}
 .tourResult>div:first-child{justify-content:space-between;color:#ffdb79;margin-bottom:.46em}
 .tourResult .starGrade{font-size:1.44em}
@@ -1340,10 +1384,8 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  .stageGoals>div{padding:.25em .56em}
 }
 @media(max-width:375px){
- .stageLog{font-size:.73em}
  #chestRow .chestArt{width:1.52em}
 }
-.stageLog .starGrade{display:inline-flex;margin:0;overflow:visible}
 #card[data-mode=result]:has(.tourResult){padding-block:1em}
 #card[data-mode=result]:has(.tourResult) :is(.gridList,h2,.actions){margin-block:.4em}
 #card[data-mode=result]:has(.tourResult) .entry{min-height:2.68em}
@@ -1352,11 +1394,6 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #card[data-mode=result]:has(.tourResult) :is(h2,.actions){margin-block:.2em}
  #card[data-mode=result]:has(.tourResult) .entry{min-height:2.48em}
  #card[data-mode=result]:has(.tourResult) .finishPrize{font-size:.9em;padding:.36em}
-}
-@media(max-height:370px) and (orientation:landscape){
- #card[data-mode=history]:has(.stageLog){font-size:11px;padding-block:7px}
- #card[data-mode=history]:has(.stageLog) .raceLog{margin-block:3px}
- #card[data-mode=history]:has(.stageLog) .logRow{padding-block:.18em;margin-top:2px}
 }
 @media(max-height:620px) and (orientation:portrait){
  #card[data-mode=career]{padding-block:.68em;max-height:98vh}
@@ -1372,8 +1409,6 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #card[data-mode=result]:has(.tourResult) :is(.tourResult,.actions){margin-block:.26em}
  #card[data-mode=result]:has(.tourResult) .tourResult .stageGoals>div{padding-block:.23em}
  #card[data-mode=result]:has(.tourResult) .actions button{height:2.75em}
- #card[data-mode=history]:has(.stageLog){font-size:12px;padding-block:12px;max-height:96vh}
- #card[data-mode=history]:has(.stageLog) .logRow{padding-block:.48em}
 }
 
 /* Starting grid — keep the same clear area for the WebGL camera and pointer input. */
@@ -9391,10 +9426,11 @@ function cardButtons(){
 }
 function selectCardAction(){
   const buttons=cardButtons();
-  const initial=buttons.find(b=>b.closest(".actions"))||Zt("returnHome")||buttons[0];
+  const initial=Zt("closeLog")||buttons.find(b=>b.closest(".actions"))||Zt("returnHome")||buttons[0];
   navCol=buttons.indexOf(initial);
   if((device==="gamepad"&&ue!=="match")||Zt("card").querySelector(".navFocus"))highlight(initial);
 }
+const clubModes=["achievements","daily","tasks","history"];
 function navigate(action){
   if(ue==="shop"){shopNavigate(action);return}
   if(action==="back"){
@@ -9407,7 +9443,7 @@ function navigate(action){
   }
   const dx=(action==="right")-(action==="left");
   const dy=(action==="brake")-(action==="gas");
-  if(ue==="achievements"){navigateAchievements(dx,dy,action==="ok");return}
+  if(clubModes.includes(ue)){navigateClub(dx,dy,action==="ok");return}
   if(ue==="career"){navigateCareer(dx,dy,action==="ok");return}
   if(ue==="menu"){
     const rows=menuRows();
@@ -10090,9 +10126,10 @@ function renderWallet(){
 function recordFinish(rank){
   if(rr||!fe.done||fe.settled)return;
   fe.settled=true;
-  const race={at:Date.now(),track:Ie.id,car:fe.car??oe.car,rank,elapsed:fe.elapsed,points:fe.points,drifts:fe.drifts||0,reward:prizeCoins[rank-1]};
+  const race={at:Date.now(),track:Ie.id,car:fe.car??oe.car,rank,elapsed:fe.elapsed,points:fe.points,drifts:fe.drifts||0,
+    boosts:fe.boosts||0,hits:fe.hits,topSpeed:fe.topSpeed,reward:prizeCoins[rank-1]};
   if(fe.stage){
-    Object.assign(race,{stage:fe.stage.id,boosts:fe.boosts,hits:fe.hits,topSpeed:fe.topSpeed});
+    race.stage=fe.stage.id;
     race.stars=fe.stars=stageStars(fe.stage,race);
   }
   const day=localDay(race.at),driver=fe;
@@ -10104,8 +10141,7 @@ function recordFinish(rank){
     if(gained)driver.levelUp=next;
     const progress=tasksForDay(wallet,day);
     if(progress.day===day){
-      const earned={races:1,drifts:race.drifts,wins:rank===1?1:0};
-      for(const {id,goal} of tasks)progress[id]=Math.min(goal,progress[id]+earned[id]);
+      for(const {id,goal,gain} of tasks)progress[id]=Math.min(goal,progress[id]+gain(race));
       wallet.missions=progress;
     }
     // Count before updating either ledger, including any legacy wins missing from history.
@@ -10113,7 +10149,7 @@ function recordFinish(rank){
     if(driver.stage)settleStage(driver,race,wallet.career);
     saveRaceData(racesKey,[race,...races]);
     grantReward(wallet,{coins:race.reward+(race.bonus||0)+gained*levelReward.coins,power:gained*levelReward.power},Date.now());
-    if(ue==="history")showHistory(0);
+    if(ue==="history")showHistory(0,"closeLog",logFilter);
   });
 }
 
@@ -10130,39 +10166,76 @@ function courseShape(id){
   }
   return courseShapes.get(id);
 }
-function historyRow(r){
-  const stage=Number.isInteger(r.stage)&&stages[r.stage-1];
-  const badge=stage&&Number.isInteger(r.stars)&&r.stars>=0&&r.stars<=3?
-    '<div class="stageLog">第 '+Nl(stage.id)+' 关 · '+stage.name+'　'+starIcons(r.stars)+'</div>':"";
-  const dt=new Date(r.at);
-  const date=dt.getFullYear()+"."+Nl(dt.getMonth()+1)+"."+Nl(dt.getDate())+" "+Nl(dt.getHours())+":"+Nl(dt.getMinutes());
-  return '<li class="logRow'+(r.rank===1?' victory':'')+'">'+
-    '<strong class="finishPlace" aria-label="第 '+r.rank+' 名">'+Nl(r.rank)+'</strong>'+
-    courseShape(r.track)+'<div class="logCourse">'+badge+'<strong>'+eo[r.track].name+'</strong><span>'+carSpecs[r.car].name+'</span>'+
-    '<time>'+date+'</time></div><div class="logScore"><strong>'+io(r.elapsed)+'</strong><small>漂移 '+r.points+' 分'+
-    (r.reward===prizeCoins[r.rank-1]?'<span class="logPrize">+'+(r.reward+(badge&&Number.isSafeInteger(r.bonus)?r.bonus:0))+' 金币</span>':'')+'</small></div></li>';
+let logFilter="all";
+function raceStage(r){
+  return Number.isInteger(r.stage)&&Number.isInteger(r.stars)&&r.stars>=0&&r.stars<=3&&stages[r.stage-1];
 }
-function showHistory(page=0,focus="closeLog"){
-  const races=readRaces(),pages=Math.ceil(races.length/pageSize);
+function logValue(value){
+  return Number.isSafeInteger(value)&&value>=0?value:"—";
+}
+function logArt(kind,id){
+  return '<img alt="" src="data:image/webp;base64,'+catalogArt[kind][id]+'">';
+}
+function historyRow(r){
+  const stage=raceStage(r),dt=new Date(r.at);
+  const date=dt.getFullYear()+"."+Nl(dt.getMonth()+1)+"."+Nl(dt.getDate())+" "+Nl(dt.getHours())+":"+Nl(dt.getMinutes());
+  const bonus=stage&&Number.isSafeInteger(r.bonus)&&r.bonus>=0?r.bonus:0;
+  const prize=r.reward===prizeCoins[r.rank-1]?
+    '<span class="dayCoins" aria-label="比赛金币 +'+(r.reward+bonus)+'"><i class="coin"></i>+'+(r.reward+bonus)+'</span>':"";
+  return '<li><button type="button" class="logRow'+(r.rank===1?' victory':'')+'" aria-controls="logDetail" aria-pressed="false">'+
+    '<strong class="finishPlace" aria-label="第 '+r.rank+' 名">'+Nl(r.rank)+'</strong>'+
+    logArt("cars",r.car)+'<span class="logCourse"><strong>'+eo[r.track].name+'</strong>'+
+    '<span>'+(stage?'生涯 · '+Nl(stage.id)+' 关':'快速比赛')+'</span><time>'+date+'</time></span>'+
+    '<span class="logScore"><strong>'+io(r.elapsed)+'</strong>'+prize+'</span></button></li>';
+}
+function inspectRace(cell,r){
+  selectClubItem(cell);
+  const stage=raceStage(r);
+  const mode=stage?'第 '+Nl(stage.id)+' 关 · '+stage.name+starIcons(r.stars):'快速比赛';
+  const stats=[["极速 km/h",r.topSpeed],["漂移次数",r.drifts],["喷气次数",r.boosts],["撞墙次数",r.hits]];
+  Zt("logDetail").innerHTML='<div class="logScenery">'+logArt("tracks",r.track)+courseShape(r.track)+
+    '<strong>'+eo[r.track].name+'</strong></div><div class="lapData">'+
+    '<div class="lapMode">'+mode+'</div><strong>'+carSpecs[r.car].name+'</strong>'+
+    '<dl>'+stats.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+logValue(value)+'</dd></div>').join("")+
+    '</dl><div class="lapPoints">漂移积分 <b>'+r.points+'</b></div></div>';
+}
+function showHistory(page=0,focus="closeLog",filter="all"){
+  const races=readRaces(),wins=races.filter(r=>r.rank===1);
+  const groups={all:["全部",races],quick:["快速比赛",races.filter(r=>!raceStage(r))],
+    career:["生涯模式",races.filter(raceStage)],wins:["冠军",wins]};
+  logFilter=filter;
+  const list=groups[filter][1],pages=Math.ceil(list.length/pageSize);
   racePage=Me(page,0,Math.max(0,pages-1));
+  const offset=racePage*pageSize,records=list.slice(offset,offset+pageSize);
   ue="history";clearInput();Zt("garage").inert=true;
-  const wins=races.filter(r=>r.rank===1).length,offset=racePage*pageSize;
-  const body=races.length?
-    '<div class="logMeta"><span>完赛 <b>'+races.length+'</b>　冠军 <b>'+wins+'</b></span><span>第 '+(racePage+1)+' / '+pages+' 页</span></div>'+
-    '<ol class="raceLog">'+races.slice(offset,offset+pageSize).map(historyRow).join("")+'</ol>':
-    '<div class="noRaces">'+oo("flag")+'<strong>还没有完赛记录</strong><span>完成一场正式比赛后，成绩会保存在这里。</span></div>';
+  const summary='<div class="logSummary"><span>完赛<b>'+races.length+'</b></span><span>冠军<b>'+wins.length+'</b></span>'+
+    '<span>胜率<b>'+(races.length?Math.round(wins.length/races.length*100)+'%':'—')+'</b></span></div>';
+  const tabs='<div id="logFilters" role="group" aria-label="筛选对局">'+
+    Object.entries(groups).map(([key,[label,items]])=>'<button id="log-'+key+'" aria-pressed="'+(filter===key)+'">'+
+    label+'<small>'+items.length+'</small></button>').join("")+'</div>';
+  const detail='<div id="logDetail" aria-live="polite" aria-atomic="true">'+(records.length?"":
+    '<div class="logGarage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 196" fill="none" stroke="none" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><linearGradient id="redHistoryGold" x2=".3" y2="1"><stop stop-color="#fffce6"/><stop offset=".18" stop-color="#ffe852"/><stop offset=".45" stop-color="#ffac06"/><stop offset=".78" stop-color="#db6200"/><stop offset="1" stop-color="#ffdc35"/></linearGradient><linearGradient id="redHistoryBody" x2="0" y2="1"><stop stop-color="#baffef"/><stop offset=".15" stop-color="#39ffba"/><stop offset=".34" stop-color="#11c6a4"/><stop offset=".69" stop-color="#097c84"/><stop offset="1" stop-color="#16465d"/></linearGradient><linearGradient id="redHistoryGlass" x2=".27" y2="1"><stop stop-color="#05152d"/><stop offset=".58" stop-color="#232e55"/><stop offset="1" stop-color="#127884"/></linearGradient><pattern id="redHistoryFlag" patternUnits="userSpaceOnUse" width="28" height="28" patternTransform="skewX(-18)"><rect width="28" height="28" fill="#102038"/><path fill="#d0fff2" d="M0 0h14v14H0Zm14 14h14v14H14Z"/></pattern><path id="redHistoryGlint" d="M0-12 2-2 10 0 2 2 0 12-2 2-10 0-2-2Z"/><path id="redHistoryStar" d="M128 11l7 14 16 2-11 12 2 16-14-8-14 8 2-16-11-12 16-2Z"/><g id="redHistoryWing"><path fill="#30edb5" d="M2 62l49 20 17 20-45-21Zm7 27 32 13-15-1Zm2 74 58-12-25 12Z"/><path fill="#ffcc26" d="m29 35 21 17 3 12ZM3 142l33-7-10 9Z"/><path fill="#071025" d="M72 95 53 79l-22 1-6 16 24 6 4 10 24 1Z"/><path fill="url(#redHistoryBody)" d="m33 85 17-1 15 12-30-3-5-1Z"/><path fill="#fff" d="m33 85 17-1-16 4-4 4Z"/><path fill="#060d1b" d="M36 129h34v31q0 5-6 5H40q-6 0-6-6Z"/><path fill="#17586c" d="M38 149h4v12h-3Zm8 4h17v5H46Z"/></g><g id="redHistoryFender"><path fill="#007468" d="M85 69 74 96 53 122l-20-6 24-20Z"/><path fill="#e6fff9" d="M83 71 60 96l-18 13 13-13Z"/><path fill="#51ffb4" d="M30 121 41 105 72 98l29 26-32 9Z"/><path fill="#c4ffef" d="M39 109 58 97 78 99l13 15-20-10Z"/><path fill="#168885" d="M45 103 66 96l13 4z"/><path fill="#07576d" d="M27 121 64 130l27-1-9 21H31Z"/><path fill="#1cd0a1" d="M27 121 46 128l24 1 9 5-40 8-10-6Z"/><path fill="#071024" d="M35 109 75 114 94 128l-44-3-17-7Z"/><path fill="#fff8b9" d="M38 113 70 117 82 124l-31-3-13-5Z"/><path fill="#ffad16" d="m51 121 31 3-8-1-16-5Zm-10-5 7 1 5 4-5-1Z"/><path fill="#fff" d="M39 113 69 117 55 118 38 115Z"/><path fill="#071427" d="M37 130 64 133 54 147H34Z"/><path fill="#33425f" d="M39 133h19l-5 3H39zm-1 6h14l-2 3H38Z"/><path fill="#28efb8" d="m29 146 45 2 10 5H25Z"/><path fill="#e4fff3" d="M32 147h36l-21 2H29Z"/><path fill="#068480" d="M80 98 91 97 111 119 99 115Z"/><path fill="#cbfff4" d="M79 98 98 115 84 108 72 101Z"/></g></defs><path fill="url(#redHistoryGold)" stroke="#060c19" stroke-width="6" d="M128 6q38 20 83 20v63q0 65-83 101-83-36-83-101V26Q90 26 128 6Z"/><path fill="url(#redHistoryFlag)" stroke="#111931" stroke-width="5" d="M128 17q42 19 73 19v52q0 61-73 90-73-29-73-90V36Q86 36 128 17Z"/><path fill="#09182d" d="M84 35 128 16 172 35 175 147 128 183 81 147Z"/><path fill="#16ecbf" d="M89 55 81 41l20 8 10 8Zm70 2 10-8 20-8-8 14Z"/><use href="#redHistoryStar" fill="url(#redHistoryGold)" stroke="#0a1123" stroke-width="5"/><path fill="#fffcbb" d="m128 11 7 14-7 9-23-7 16-2Z"/><path fill="#ff970a" d="m128 34 14 21-14-8-14 8Z"/><use href="#redHistoryWing"/><use href="#redHistoryWing" transform="translate(256) scale(-1 1)"/><path fill="url(#redHistoryBody)" stroke="#070f20" stroke-width="6" d="M128 58Q83 58 78 65L53 93 35 105l-9 14v27l-5 9H235l-5-9v-27l-9-14-18-12-25-28q-5-7-50-7Z"/><path fill="#071628" d="M85 69q43-8 86 0l22 28H63Z"/><path fill="url(#redHistoryGlass)" d="M88 72q40-6 80 0l17 22H71Z"/><path fill="#6bbee4" opacity=".55" d="m108 71 17-1-24 24H80Zm24-1h7l-23 24h-8Z"/><path fill="#203354" d="m141 93 18-14 13 1 8 12Z"/><path fill="#13d699" d="M74 97H182l-28 32h-52Z"/><path fill="#80ffcf" d="m94 98h68l-14 26h-40Z"/><path fill="#112337" d="M113 97h30l-5 30h-20ZM112 59h32v7h-32Z"/><path fill="url(#redHistoryGold)" d="M125 97h6v31h-6Zm0-38h6v7h-6Z"/><path stroke="#071225" stroke-width="4" d="M68 97H188"/><path fill="#061022" d="M68 148 89 127H167l21 21v6H68Z"/><path fill="#263853" d="M87 137l5-6h72l5 6Zm-6 8h94l-4-5H85Z"/><use href="#redHistoryFender"/><use href="#redHistoryFender" transform="translate(256) scale(-1 1)"/><path fill="#071122" d="m66 147 51 2h22l51-2-10 11H76Z"/><path fill="url(#redHistoryGold)" d="m116 137-6 10h8l6-10zm13 0-6 10h8l6-10zm13 0-6 10h8l6-10z"/><path fill="#148c86" d="m103 159 25 7 25-7-25 15Z"/><path fill="#21f6ba" d="m95 151 33 7 33-7Z"/><use href="#redHistoryGlint" transform="translate(43 117)" fill="white"/><use href="#redHistoryGlint" transform="translate(172 67) scale(1.18)" fill="white"/><use href="#redHistoryGlint" transform="translate(225 39)" fill="#ffdf4d"/><use href="#redHistoryGlint" transform="translate(80 23) scale(.86)" fill="white"/><use href="#redHistoryGlint" transform="translate(168 174) scale(.68)" fill="#48ffc8"/></svg></div>')+'</div>';
+  const empty='<div class="emptyLog">'+oo("flag")+'<strong>'+(races.length?"暂无"+groups[filter][0]+"记录":"还没有完赛记录")+
+    '</strong><span>'+(races.length?"切换到「全部」查看其他比赛。":"完成快速比赛或生涯关卡后，成绩会保存在这里。")+'</span></div>';
+  const results=records.length?'<ol class="raceLog" aria-label="对局记录">'+records.map(historyRow).join("")+'</ol>':empty;
+  const body=summary+'<div class="trophyBody">'+detail+'<div class="trophyBoard">'+tabs+results+'</div></div>';
   const paging=pages>1?sr("prevLog","上一页",true)+sr("nextLog","下一页",true):"";
-  Yl("RACE LOG","历史对局",body+'<div class="localNote">仅保存此浏览器的正式完赛记录</div>',sr("closeLog","返回首页")+paging);
+  const note='<div class="clubMessage">'+(pages?'第 '+(racePage+1)+' / '+pages+' 页　·　':'')+'仅保存在当前浏览器</div>';
+  Yl("RACE LOG","历史对局",body,note+paging+sr("closeLog","返回首页"));
   Zt("closeLog").onclick=ir;
-  if(pages>1){
-    Zt("prevLog").onclick=()=>showHistory((racePage+pages-1)%pages,"prevLog");
-    Zt("nextLog").onclick=()=>showHistory((racePage+1)%pages,"nextLog");
-    if(focus!=="closeLog"&&device!=="touch"){
-      navCol=cardButtons().indexOf(Zt(focus));
-      highlight(Zt(focus));
-    }
+  for(const key of Object.keys(groups)){
+    const tab=Zt("log-"+key);
+    tab.onclick=event=>{if(key!==filter)showHistory(0,event.detail===0?tab.id:"closeLog",key)};
   }
-  renderStamina();
+  const cells=Zt("card").querySelectorAll(".logRow");
+  cells.forEach((cell,i)=>cell.onclick=()=>inspectRace(cell,records[i]));
+  if(cells.length)inspectRace(cells[0],records[0]);
+  if(pages>1){
+    const turn=(event,step)=>showHistory((racePage+pages+step)%pages,event.detail===0?event.currentTarget.id:"closeLog",filter);
+    Zt("prevLog").onclick=event=>turn(event,-1);
+    Zt("nextLog").onclick=event=>turn(event,1);
+  }
+  if(focus!=="closeLog")highlight(Zt(focus));
 }
 // Upgrades belong to the selected garage car. A showroom preview cannot buy them.
 const upgradeIcons=[
@@ -10954,11 +11027,37 @@ function setupShop(){
   Zt("confirmBuy").onclick=confirmBuy;
 }
 
+// Shared by the check-in calendar, daily missions and achievement center.
+function clubTotal(label,id,max,unit=""){
+  return '<div class="trophyTotal"><span id="trophyStatus">'+label+'</span><strong><span id="'+id+'"></span> / '+
+    max+unit+'</strong><div id="trophyProgress" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+max+'"><i></i></div></div>';
+}
+function clubProgress(id,value){
+  Ne(id,value);
+  const meter=Zt("trophyProgress");
+  meter.setAttribute("aria-valuenow",value);
+  meter.firstElementChild.style.width=100*value/Number(meter.getAttribute("aria-valuemax"))+"%";
+}
+function clubDetail(art){
+  return '<div id="tierDetail"><div class="cupSky">'+art+'</div>'+
+    '<div class="tierInfo" aria-live="polite" aria-atomic="true">'+
+    '<div class="tierHeading"><span id="tierRank"></span><span id="tierState"></span></div>'+
+    '<strong id="tierTitle"></strong><div id="tierMeter"><i></i></div>'+
+    '<div class="tierNumbers"><span id="tierValue"></span><span id="tierGap"></span></div>'+
+    '<div id="tierHint"></div><div id="tierReward"></div></div></div>';
+}
+function selectClubItem(cell){
+  const previous=cell.closest("ol,ul").querySelector('[aria-pressed="true"]');
+  if(previous!==cell){
+    previous?.setAttribute("aria-pressed","false");
+    cell.setAttribute("aria-pressed","true");
+  }
+}
 // Calendar dates in the device's time zone, including 23- and 25-hour days.
-const dailyRewards=[
+const dailyRewards=[150,180,210,240].flatMap((coins,week)=>[
   {coins:10,power:5},{coins:15,power:5},{coins:20,power:5},{coins:25,power:5},
-  {coins:30,power:5},{coins:50,power:10},{coins:150,power:15}
-];
+  {coins:30,power:5},{coins:50,power:10},{coins,power:15+week*5,jackpot:true}
+]).concat({coins:60,power:10},{coins:300,power:30,jackpot:true});
 function localDay(now){
   const date=new Date(now);
   return Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000;
@@ -10971,24 +11070,42 @@ function dailyState(saved,now){
 }
 function showDaily(){
   ue="daily";clearInput();Zt("garage").inert=true;
-  const days=dailyRewards.map(({coins,power},i)=>
-    '<li><span class="dayLabel">第 '+(i+1)+' 天</span>'+
-    '<span class="dayCoins" aria-label="'+coins+' 金币"><i class="coin" aria-hidden="true"></i>+'+coins+'</span>'+
-    '<span class="dayPower" aria-label="'+power+' 点体力"><i aria-hidden="true"></i>+'+power+'</span>'+
-    '<small></small></li>').join("");
-  const body='<div id="dailyProgress">本轮已签 <strong id="dailyCount"></strong> / 7 天</div>'+
-    '<ol id="dailyGrid">'+days+'</ol>'+
-    '<div id="dailyMessage" role="status"></div>'+
-    '<div class="dailyRule">每天零点刷新，漏签或签满 7 天后从第 1 天重新开始。</div>';
-  Yl("DAILY CHECK-IN","每日签到",body,sr("claimDaily","签到领取")+sr("returnHome","返回首页",true));
+  const days=dailyRewards.map((prize,i)=>
+    '<li'+(prize.jackpot?' class="jackpot"':'')+'><button data-index="'+i+'" aria-pressed="false" tabindex="-1">'+
+    '<span class="dayLabel">'+Nl(i+1)+'<small></small></span>'+milestonePrize(prize)+'</button></li>').join("");
+  const board='<div class="trophyBoard"><div class="clubStrip" id="dailyNext"></div>'+
+    '<ol id="dailyGrid" aria-label="本轮签到奖励">'+days+'</ol></div>';
+  const body=clubTotal("本轮已签","dailyCount",dailyRewards.length," 天")+
+    '<div class="trophyBody">'+clubDetail('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 196" fill="none" stroke="none" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><linearGradient id="redDailySun" x2=".23" y2="1"><stop stop-color="#fff6a3"/><stop offset=".25" stop-color="#ffdb33"/><stop offset=".68" stop-color="#ff9007"/><stop offset="1" stop-color="#c74805"/></linearGradient><linearGradient id="redDailyEdge" x2="1" y2=".3"><stop stop-color="#ffac03"/><stop offset=".18" stop-color="#ffffce"/><stop offset=".47" stop-color="#ffdc22"/><stop offset=".76" stop-color="#ff8e02"/><stop offset="1" stop-color="#ffeb4e"/></linearGradient><linearGradient id="redDailyArmor" x2=".25" y2="1"><stop stop-color="#8295b4"/><stop offset=".16" stop-color="#323f59"/><stop offset=".57" stop-color="#182339"/><stop offset="1" stop-color="#314569"/></linearGradient><g id="redDailyToken"><circle cx="-3" cy="3" r="19" fill="#ba4a03" stroke="#110f22" stroke-width="4"/><circle r="19" fill="url(#redDailyEdge)" stroke="#160e20" stroke-width="2"/><circle r="14" fill="url(#redDailySun)" stroke="#df7100" stroke-width="2"/><path fill="#a24503" d="M-4-9H9L7-4H-1L-4 4H5L3 9H-10Z"/><path stroke="#fff" stroke-width="2" d="M-15-6Q-11-16 1-16"/></g><path id="redDailyFlash" d="M0-12 2-2 10 0 2 2 0 12-2 2-10 0-2-2Z"/><g id="redDailyBrace" stroke="#0a1121" stroke-width="3" fill="url(#redDailyArmor)"><path d="M0 0l7-7h17v38l-6 6H0zm0 41h19l5 5v50H6l-6-6Z"/><path fill="#8193aa" stroke="none" d="M3 1l5-5h13v3H9L6 2v24l-3 6zm0 43h15l3 3H6v26L3 84z"/><path stroke="#0b1325" stroke-width="2" fill="#abbed3" d="M9 15h6v6H9zm0 60h6v6H9z"/></g></defs><path fill="#ffb623" d="m32 19 8 25-14-16ZM3 74l41 20-29-6Zm16 21 31 12-23-3ZM72 7l21 31-18-14Zm68 32 17-30-4 21Zm54 45 55-27-14 17Zm28 2 32-12-10 10Zm-22 26 41 11-30 2Z"/><use href="#redDailyToken" transform="translate(33 53) rotate(-27) scale(.85 1.03)"/><use href="#redDailyToken" transform="translate(118 24) rotate(15) scale(.72 .92)"/><use href="#redDailyToken" transform="translate(210 34) rotate(29) scale(1.04)"/><g stroke="#071122" stroke-width="5"><path fill="#e57106" d="m45 64 44-24 118 10 10 8v84l-43 32-127-11-6-7V73z"/><path fill="url(#redDailyEdge)" d="m45 65 44-25 117 10 9 9-44 23Z"/><path fill="#ffbf12" d="m41 73 9-11 121 11 5 8v87l-6 7-123-12-6-7z"/></g><path fill="#fff6a7" d="m64 61 27-18 99 9-30 17Z"/><path fill="#ffde24" d="m84 60 19-12 66 6-19 11Z"/><path fill="#af4300" d="m181 125 33-23v38l-33 24Z"/><path fill="#ffa514" d="m179 84 35-19v10l-35 21Zm1 45 34-24v8l-34 25Z"/><path stroke="#071122" stroke-width="6" d="m176 113 41-24"/><path fill="url(#redDailyArmor)" stroke="#081123" stroke-width="3" d="m47 63 41-25 22 1-42 26Zm102 9 40-25 19 1-39 26Z"/><path fill="#a9b9cc" d="m55 61 34-21h10L64 62Zm101 9 33-21h9l-33 22Z"/><g transform="matrix(1 .09 0 1 42 69)"><path fill="url(#redDailySun)" d="M8-4H123V93H8Z"/><path fill="#fffce1" d="M14-5H116V1H14ZM31 1h15L31 25h-7Z"/><path fill="#f79603" d="M24 26h85v8H24Z"/><path fill="#111827" d="M0 33h133v10H0Z"/><path fill="#ffcd20" d="M23 46h94v16H23ZM33 66h69v11H33Z"/><path fill="#a74006" d="M23 83h86v8H23Z"/><path fill="#ffe142" d="M21 82h87v4H21Z"/><use href="#redDailyBrace"/><use href="#redDailyBrace" transform="translate(132) scale(-1 1)"/><path fill="url(#redDailyEdge)" stroke="#070f1d" stroke-width="5" d="M66 3 99 20v37L66 76 33 57V20Z"/><path fill="#0a1225" d="M66 9 93 24v30L66 69 39 54V24Z"/><path fill="url(#redDailyArmor)" d="M65 14 89 27 43 45V27Z"/><path fill="url(#redDailySun)" d="M64 17H82L70 35H82L53 63 60 41H49Z"/><path fill="#fff693" d="M64 17H82L67 22 56 37H72L53 63 60 41H49Z"/></g><use href="#redDailyToken" transform="translate(47 162) rotate(-20) scale(1.14)"/><use href="#redDailyToken" transform="translate(202 159) rotate(17) scale(1.29)"/><use href="#redDailyToken" transform="translate(228 169) rotate(-12) scale(.86)"/><use href="#redDailyFlash" transform="translate(64 66) scale(1.27)" fill="white"/><use href="#redDailyFlash" transform="translate(159 93) scale(.85)" fill="white"/><use href="#redDailyFlash" transform="translate(185 139)" fill="white"/><use href="#redDailyFlash" transform="translate(224 39) scale(.8)" fill="white"/><use href="#redDailyFlash" transform="translate(14 131) scale(.81)" fill="#ffe462"/><use href="#redDailyFlash" transform="translate(170 21)" fill="#fff3a0"/></svg>')+board+'</div>';
+  Yl("DAILY CHECK-IN","每日签到",body,'<div id="dailyMessage" class="clubMessage" role="status"></div>'+
+    sr("claimDaily","签到领取")+sr("returnHome","返回首页",true));
   Zt("claimDaily").onclick=claimDailyReward;
+  Zt("dailyGrid").onclick=event=>{
+    const tile=event.target.closest("button");
+    if(tile)inspectDay(tile);
+  };
+}
+function inspectDay(tile){
+  const index=Number(tile.dataset.index),prize=dailyRewards[index];
+  const done=tile.parentElement.classList.contains("done"),today=tile.hasAttribute("aria-current");
+  const last=index===dailyRewards.length-1;
+  const previous=Zt("dailyGrid").querySelector('[aria-pressed="true"]');
+  if(previous)previous.tabIndex=-1;
+  selectClubItem(tile);
+  tile.tabIndex=0;
+  Zt("tierDetail").dataset.state=done?"done":today?"active":"future";
+  Ne("tierRank",today?"今日签到":done?"签到记录":"奖励预览");
+  Ne("tierState",done?"已领取":today?"可领取":"待解锁");
+  Ne("tierTitle","第 "+(index+1)+" 天");
+  Ne("tierHint","每天零点刷新。漏签或签满 "+dailyRewards.length+" 天后，下次从第 1 天开始。");
+  Zt("tierReward").innerHTML='<span>'+(last?"终点大奖":prize.jackpot?"每周大奖":"签到奖励")+'</span>'+milestonePrize(prize);
 }
 function renderDaily(wallet){
   const {claimed,streak,index,rollback}=dailyState(wallet.daily,Date.now());
   const button=Zt("dailyBtn");
   button.classList.toggle("claimed",claimed);
   Ne("dailyLabel",claimed?"已签到":"签到");
-  button.title=claimed?"每日签到 · 已领取":"每日签到 · 可领取";
+  button.title="每日签到 · "+(claimed?"已领取":"可领取");
   button.setAttribute("aria-label",button.title);
   if(ue!=="daily")return;
   const claim=Zt("claimDaily");
@@ -10997,20 +11114,28 @@ function renderDaily(wallet){
   if(claim.dataset.view===viewKey)return;
   claim.dataset.view=viewKey;
   claim.disabled=claimed;
-  Ne("claimDaily",claimed?"已签到":"签到领取");
-  Ne("dailyCount",streak);
-  [...Zt("dailyGrid").children].forEach((tile,i)=>{
-    const done=i<streak,today=i===index;
+  Ne("claimDaily",claimed?"今日已签到":"签到领取");
+  clubProgress("dailyCount",streak);
+  const grid=Zt("dailyGrid");
+  [...grid.children].forEach((tile,i)=>{
+    const done=i<streak,today=i===index,cell=tile.firstElementChild,prize=dailyRewards[i];
     tile.classList.toggle("done",done);
     tile.classList.toggle("active",today&&!done);
-    const label=done?"✓ 已领取":today?"今日可领":i===6?"大奖":"待解锁";
-    const state=tile.lastElementChild;
-    if(state.textContent!==label)state.textContent=label;
+    if(today)cell.setAttribute("aria-current","date");else cell.removeAttribute("aria-current");
+    const badge=cell.querySelector("small");
+    badge.textContent=done?"✓":today?"今天":"";
+    badge.className=!today&&!done&&prize.jackpot?"star lit":"";
+    cell.setAttribute("aria-label","第 "+(i+1)+" 天，"+prize.coins+" 金币和 "+prize.power+" 点体力，"+
+      (done?"已领取":today?"今日可领":"待解锁"));
   });
+  inspectDay(grid.children[index].firstElementChild);
+  const next=dailyRewards.findIndex((r,i)=>i>=streak&&r.jackpot);
+  Zt("dailyNext").innerHTML=next<0?'<strong>本轮 '+dailyRewards.length+' 天已签满</strong><span>明天开启新一轮</span>':
+    '<strong><i class="star lit"></i>第 '+(next+1)+' 天'+(next===dailyRewards.length-1?"终点大奖":"签到大奖")+'</strong>'+milestonePrize(dailyRewards[next]);
   const {coins,power}=dailyRewards[index],reserve=wallet.reserve;
-  const reward=(claimed?"已领取 ":"今日可领 ")+coins+" 金币和 "+power+" 点体力";
-  const note=reserve?"暂存体力 "+reserve+" 点，发车后自动补入。":"体力满 30 点后，超出部分会暂存。";
-  Ne("dailyMessage",rollback?"设备日期早于上次签到，请检查日期。":reward+"。"+note);
+  const reward=(claimed?"今日已领 ":"今日可领 ")+coins+" 金币和 "+power+" 点体力";
+  Ne("dailyMessage",rollback?"设备日期早于上次签到，请检查日期。":reward+(reserve?"，暂存体力 "+reserve+" 点":""));
+  Zt("dailyMessage").classList.toggle("credited",claimed&&!rollback);
   if(changed)selectCardAction();
 }
 // The caller has recorded the finish or claim under withRaceLock.
@@ -11042,39 +11167,66 @@ async function claimDailyReward(){
 
 const driftTarget=3; // metres of scoring drift
 const tasks=[
-  {id:"races",goal:3,label:"完成 3 场比赛",coins:15,power:5,
+  {id:"races",goal:3,label:"累计完赛",unit:"场",coins:15,power:5,gain:r=>1,
+    hint:"完成快速比赛或生涯关卡。练习和试驾不计入。",
     icon:'<path d="M5 27V5m0 1c9-6 12 5 22-1v13c-10 6-13-5-22 1"/><path class="fill" d="M6 6h7v6H6zm7 6 7 2v6l-7-2zm7-4 6-2v6l-6 2z"/>'},
-  {id:"drifts",goal:10,label:"累计漂移 10 次",coins:20,power:5,
+  {id:"drifts",goal:10,label:"累计漂移",unit:"次",coins:20,power:5,gain:r=>r.drifts,
+    hint:"计分漂移满 "+driftTarget+" 米算 1 次。连续漂移只算一次，完赛后结算。",
     icon:'<g transform="rotate(14 19 10)"><rect x="9" y="9" width="19" height="8" rx="2"/><path d="m11 9 2-5h11l2 5m-14 4h2m9 0h2"/></g><path d="M12 18c0 4-12 2-7 9m16-6c0 4-10 1-6 8"/>'},
-  {id:"wins",goal:1,label:"获得 1 次第一名",coins:25,power:5,
+  {id:"boosts",goal:5,label:"累计喷气",unit:"次",coins:20,power:5,gain:r=>r.boosts,
+    hint:"持续喷气满 0.15 秒算 1 次。松开后可再次喷气，完赛后结算。",
+    icon:'<path d="m18 3-12 15h9l-1 11 12-16h-9zM3 8h6M2 12h4m16 11h7m-10 4h7"/>'},
+  {id:"podiums",goal:2,label:"登领奖台",unit:"场",coins:20,power:5,gain:r=>Number(r.rank<=3),
+    hint:"在正式比赛中获得前 3 名。夺冠也计入领奖台次数。",
+    icon:'<path d="M3 27V16h8v11M11 27V11h10v16M21 18h8v9H3M15 5l2-1v4"/>'},
+  {id:"wins",goal:1,label:"赢得冠军",unit:"次",coins:25,power:5,gain:r=>Number(r.rank===1),
+    hint:"在快速比赛或生涯关卡中，以第一名冲过终点。",
     icon:'<path d="M8 5h16c0 8-2 15-8 15S8 13 8 5ZM8 8H3q0 8 8 8m13-8h5q0 8-8 8m-5 4v6m-6 1h12"/>'}
 ];
 function tasksForDay(wallet,day){
   // Keep a later saved day intact if the clock moves back or a write is delayed.
-  return wallet.missions?.day>=day?wallet.missions:{day,races:0,drifts:0,wins:0,claimed:[]};
+  if(wallet.missions?.day>=day)return wallet.missions;
+  return {day,claimed:[],...Object.fromEntries(tasks.map(({id})=>[id,0]))};
 }
 function availableTasks(progress,day){
   return progress.day===day?tasks.filter(({id,goal})=>progress[id]>=goal&&!progress.claimed.includes(id)):[];
 }
 function showTasks(back=ir){
   ue="tasks";clearInput();Zt("garage").inert=true;
-  const rows=tasks.map(({id,label,goal,coins,power,icon})=>
-    '<li id="task-'+id+'"><svg viewBox="0 0 32 32" aria-hidden="true">'+icon+'</svg>'+
-    '<div class="taskGoal"><strong>'+label+'</strong><span></span>'+
-    '<progress aria-label="'+label+'" max="'+goal+'" value="0"></progress></div>'+
-    '<div class="taskPrize"><span class="dayCoins" aria-label="'+coins+' 金币"><i class="coin"></i>+'+coins+'</span>'+
-    '<span class="dayPower" aria-label="'+power+' 点体力"><i></i>+'+power+'</span></div><small></small></li>').join("");
-  const body='<div class="taskClock"><time id="taskTimer"></time> 后刷新</div>'+
-    '<ul id="taskList">'+rows+'</ul><div id="taskMessage" role="status"></div>'+
-    '<div class="dailyRule">正式完赛后结算，单次漂移满 '+driftTarget+' 米计 1 次。每天零点重置，请及时领奖。</div>';
-  Yl("DAILY MISSIONS","每日任务",body,sr("claimTasks","领取奖励")+sr("returnHome",back===ir?"返回首页":"返回结算",true));
+  const ribbon='<div class="clubStrip"><strong>今日总奖励</strong>'+milestonePrize(taskReward(tasks))+
+    '<span class="taskClock"><time id="taskTimer"></time> 后刷新</span></div>';
+  const board='<div class="trophyBoard">'+ribbon+'<ul id="taskList" aria-label="今日任务">'+
+    tasks.map(task=>milestoneRow(task,"task")).join("")+'</ul></div>';
+  const body=clubTotal("今日完成","taskCount",tasks.length)+
+    '<div class="trophyBody">'+clubDetail('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 196" fill="none" stroke="none" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><linearGradient id="redTaskSteel" x2=".45" y2="1"><stop stop-color="#f4ffff"/><stop offset=".22" stop-color="#77eeff"/><stop offset=".45" stop-color="#1a9ce4"/><stop offset=".73" stop-color="#1461ca"/><stop offset="1" stop-color="#0e3185"/></linearGradient><linearGradient id="redTaskRim" x2=".82" y2=".55"><stop stop-color="#87ffff"/><stop offset=".19" stop-color="#0ac8f4"/><stop offset=".4" stop-color="#3176ee"/><stop offset=".72" stop-color="#04ddf6"/><stop offset=".85" stop-color="#f6ffff"/><stop offset="1" stop-color="#00a6ff"/></linearGradient><linearGradient id="redTaskFace" x2=".36" y2="1"><stop stop-color="#174992"/><stop offset=".62" stop-color="#10244f"/><stop offset="1" stop-color="#080e24"/></linearGradient><linearGradient id="redTaskFold" x2=".98" y2=".22"><stop stop-color="#619cf699"/><stop offset=".31" stop-color="#0a305900"/><stop offset=".53" stop-color="#14315f88"/><stop offset=".9" stop-color="#b0d4ff30"/></linearGradient><path id="redTaskFabric" d="M180 26c18-12 42 12 71-13l-26 64c-29 25-53 1-71 13Z"/><path id="redTaskChecks" d="M180 26q7-4 16-3l-6.5 16q-9-1-16 3Zm9.5 13 17 2-6.5 16-17-2Zm23.5-14q9 1 18-1l-6.5 16q-9 2-18 1Zm11.5 15q10-2 20-11L238 45q-10 9-20 11Z"/><g id="redTaskFlag"><use href="#redTaskFabric" fill="#f5fcff" stroke="#070e22" stroke-width="5"/><use href="#redTaskChecks" fill="#071329"/><use href="#redTaskChecks" transform="translate(-13 32)" fill="#071329"/><use href="#redTaskFabric" fill="url(#redTaskFold)"/><path d="M184 15 149 99" stroke="#070e22" stroke-width="8"/><path d="M184 15 149 99" stroke="#22cffa" stroke-width="4"/><circle cx="184" cy="15" r="5" fill="#94ffff" stroke="#060f23" stroke-width="2.5"/></g><path id="redTaskFlash" d="M0-11 2-2 10 0 2 2 0 11-2 2-10 0-2-2Z"/><g id="redTaskMarks" stroke-linecap="round"><path d="M0-47V-55" stroke="#e9feff" stroke-width="4"/><path d="M8-51 9-55m8 6 1-4" stroke="#97e0ff" stroke-width="2.3"/></g><g id="redTaskPush" stroke="#090f23" stroke-width="4"><path fill="#506b9e" d="M-9-85H9v17H-9z"/><path fill="url(#redTaskRim)" d="M-16-94l4-4h24l4 4v11h-32Z"/><path d="M-10-93v7m7-7v7m7-7v7m7-7v7" stroke-width="3" stroke="#194374"/></g></defs><path fill="#288bff" d="m8 116 55-10v12Zm6 34 70-13 6 12Zm45 22 43-10 10 10Zm136-60 53-17-16 15-43 7zm8 22 32-8-9 9-28 5z"/><path fill="#4dffff" d="m0 133 85-16-3 12Zm39 27 52-9-2 8zm156-36 56-13-14 10-42 7Z"/><use href="#redTaskFlag" transform="translate(219 24) scale(-.83 .83)"/><use href="#redTaskFlag"/><g transform="translate(128 111)"><use href="#redTaskPush" transform="rotate(-36) scale(.86 .93)"/><use href="#redTaskPush" transform="rotate(66) scale(.79 .91)"/><use href="#redTaskPush" transform="rotate(14)"/><circle r="74" cy="5" fill="#183e90" stroke="#050c1f" stroke-width="6"/><circle r="74" fill="url(#redTaskSteel)" stroke="#070e20" stroke-width="5"/><circle r="67" fill="url(#redTaskFace)" stroke="url(#redTaskRim)" stroke-width="6"/><circle r="62" stroke="#060f26" stroke-width="5"/><path d="M-69-12a70 70 0 0 1 86-56M62 33a70 70 0 0 1-19 22" stroke="#efffff" stroke-width="2.5"/><path d="M-46 18a49 49 0 0 1 83-50" stroke="#019ed4" stroke-width="7"/><path d="M-46 18a49 49 0 0 1 67-62" stroke="#2cffff" stroke-width="7"/><path d="M39-30a49 49 0 0 1 5 52" stroke="#ff4962" stroke-width="7"/><use href="#redTaskMarks" transform="rotate(-108)"/><use href="#redTaskMarks" transform="rotate(-81)"/><use href="#redTaskMarks" transform="rotate(-54)"/><use href="#redTaskMarks" transform="rotate(-27)"/><use href="#redTaskMarks"/><use href="#redTaskMarks" transform="rotate(27)"/><use href="#redTaskMarks" transform="rotate(54)"/><use href="#redTaskMarks" transform="rotate(81)"/><use href="#redTaskMarks" transform="rotate(108)"/><path d="M-57 14Q-69-42-11-58L28-52Z" fill="#c1edff" opacity=".16"/><path d="M-53-3q9-49 56-50l-10 4Q-39-43-53-3" fill="#f0ffff" opacity=".7"/><path d="m-31 30 56-3 9 5-10 11h-43Z" fill="#060d1d"/><path fill="url(#redTaskRim)" d="m-13 31-5 9h8l5-9Zm13 0-5 9h8l5-9Zm13 0-5 9h8l5-9Z"/><path d="M-21 7-5-9 48-29 5 9-13 20Z" fill="#ff542b" stroke="#090f20" stroke-width="4"/><path d="M-20 7-5-8 48-29Z" fill="#ffe986"/><circle r="12" fill="url(#redTaskSteel)" stroke="#070b1c" stroke-width="4"/><circle r="5" fill="#0b2146"/></g><use href="#redTaskFlash" transform="translate(89 55) scale(1.37)" fill="#fff"/><use href="#redTaskFlash" transform="translate(194 129)" fill="#cdfbff"/><use href="#redTaskFlash" transform="translate(117 17) scale(.78)" fill="#5dfbff"/><use href="#redTaskFlash" transform="translate(47 23)" fill="#fff"/><use href="#redTaskFlash" transform="translate(218 161)" fill="#59e9ff"/></svg>')+board+'</div>';
+  Yl("DAILY MISSIONS","每日任务",body,'<div id="taskMessage" class="clubMessage" role="status"></div>'+
+    sr("claimTasks","领取奖励")+sr("returnHome",back===ir?"返回首页":"返回结算",true));
   Zt("returnHome").onclick=back;
   Zt("claimTasks").onclick=claimTasks;
+  Zt("taskList").onclick=event=>{
+    const cell=event.target.closest(".tier");
+    if(cell)inspectTask(cell);
+  };
+}
+function inspectTask(cell){
+  selectClubItem(cell);
+  const row=cell.closest("li"),task=tasks.find(t=>t.id===row.dataset.metric);
+  const value=Number(row.dataset.value),{goal,unit,label,hint}=task;
+  Zt("tierDetail").dataset.state=cell.classList.contains("done")?"done":cell.classList.contains("ready")?"ready":"active";
+  Ne("tierRank","每日挑战");
+  Ne("tierTitle",label);
+  Ne("tierState",cell.querySelector("small").textContent);
+  Ne("tierValue",value+" / "+goal+" "+unit);
+  Ne("tierGap",value>=goal?"已达成":"还差 "+(goal-value)+" "+unit);
+  Zt("tierMeter").firstElementChild.style.width=value*100/goal+"%";
+  Ne("tierHint",hint);
+  Zt("tierReward").innerHTML='<span>任务奖励</span>'+milestonePrize(task);
 }
 function renderTasks(wallet){
   const now=Date.now(),day=localDay(now),progress=tasksForDay(wallet,day);
   const ready=availableTasks(progress,day),allClaimed=progress.claimed.length===tasks.length;
-  const status=ready.length?ready.length+" 项可领取":allClaimed?"奖励已领取":"查看进度";
+  const completed=tasks.filter(t=>progress[t.id]>=t.goal).length;
+  const status=ready.length?ready.length+" 项可领取":allClaimed?"奖励已领取":"已完成 "+completed+" / "+tasks.length;
   const button=Zt("taskBtn");
   button.classList.toggle("ready",!!ready.length);
   button.title="每日任务 · "+status;
@@ -11088,26 +11240,38 @@ function renderTasks(wallet){
   const view=[day,progress.day,...tasks.map(t=>progress[t.id]),...progress.claimed,wallet.reserve].join("/");
   if(claim.dataset.view===view)return;
   claim.dataset.view=view;
+  clubProgress("taskCount",completed);
+  let suggested,best=-1;
   for(const task of tasks){
-    const {id,goal}=task,row=Zt("task-"+id),done=progress.claimed.includes(id);
-    const active=ready.includes(task);
-    row.classList.toggle("ready",active);
-    row.classList.toggle("done",done);
-    row.querySelector(".taskGoal span").textContent=progress[id]+" / "+goal;
-    row.querySelector("progress").value=progress[id];
-    row.querySelector("small").textContent=done?"已领取":active?"可领取":"进行中";
+    const {id,goal,unit,label}=task,row=Zt("task-"+id),cell=row.firstElementChild;
+    const done=progress.claimed.includes(id),active=ready.includes(task),value=progress[id];
+    const state=done?"已领取":active?"可领取":"进行中";
+    row.dataset.value=value;
+    cell.classList.toggle("ready",active);
+    cell.classList.toggle("done",done);
+    cell.classList.toggle("pending",active);
+    cell.querySelector(".careerStat span").textContent=id==="podiums"?"前 3 名":"正式比赛";
+    cell.querySelector(".tierScore").textContent=value+" / "+goal+" "+unit;
+    cell.querySelector("small").textContent=state;
+    cell.querySelector(".tierBar i").style.width=100*value/goal+"%";
+    cell.querySelector(".tierPayout").innerHTML=milestonePrize(task);
+    cell.setAttribute("aria-label",label+"，"+value+" / "+goal+" "+unit+"，"+state+"，"+task.coins+" 金币和 "+task.power+" 点体力");
+    const priority=active?2:done?0:1+value/goal;
+    if(priority>best){best=priority;suggested=cell}
   }
+  inspectTask(Zt("taskList").querySelector('[aria-pressed="true"]')||suggested);
   const disabled=ready.length===0,changed=claim.disabled!==disabled;
   claim.disabled=disabled;
-  Ne("claimTasks",allClaimed?"今日已领完":ready.length?"领取奖励 · "+ready.length+" 项":"暂无奖励可领");
+  Ne("claimTasks",allClaimed?"今日已领完":ready.length?"一键领取 · "+ready.length+" 项":"暂无奖励可领");
   const rewards=ready.length?ready:tasks.filter(t=>progress.claimed.includes(t.id));
-  const {coins,power}=taskReward(rewards.length?rewards:tasks);
+  const {coins,power}=taskReward(rewards);
   const reserve=wallet.reserve?"，暂存体力 "+wallet.reserve+" 点":"";
   const message=progress.day>day?"设备日期早于任务记录，请检查日期。":
     ready.length?"可领取 "+coins+" 金币和 "+power+" 点体力":
     rewards.length?"今日已领 "+coins+" 金币和 "+power+" 点体力"+reserve:
-    "完成全部任务可领 "+coins+" 金币和 "+power+" 点体力";
+    "正式完赛后结算，奖励请在零点前领取。";
   Ne("taskMessage",message);
+  Zt("taskMessage").classList.toggle("credited",!ready.length&&rewards.length>0);
   if(changed)selectCardAction();
 }
 function taskReward(list){
@@ -11198,9 +11362,9 @@ function milestonePrize({coins,power}){
   return '<span class="dayCoins" aria-label="'+coins+' 金币"><i class="coin"></i>+'+coins+'</span>'+
     '<span class="dayPower" aria-label="'+power+' 点体力"><i></i>+'+power+'</span>';
 }
-function milestoneRow({id,label,icon}){
+function milestoneRow({id,label,icon},kind="achievement"){
   const symbol=icon||tasks.find(task=>task.id===id).icon;
-  return '<li id="achievement-'+id+'" data-metric="'+id+'">'+
+  return '<li id="'+kind+'-'+id+'" data-metric="'+id+'">'+
     '<button class="tier" aria-pressed="false">'+
     '<span class="careerStat"><svg aria-hidden="true" viewBox="0 0 32 32">'+symbol+
     '</svg><strong>'+label+'</strong><span></span></span>'+
@@ -11212,21 +11376,15 @@ function showAchievements(back=ir,section=null,backLabel=back===ir?"返回首页
   section??=progress.career.rewards.length&&!progress.driver.rewards.length?"career":"driver";
   ue="achievements";clearInput();Zt("garage").inert=true;
   const tour=section==="career";
-  const tally='<div class="trophyTotal"><span id="trophyStatus">总进度</span><strong><span id="trophyTotal"></span> / '+
-    (progress.driver.total+progress.career.total)+'</strong><div id="trophyProgress"><i></i></div></div>';
-  const detail='<div id="tierDetail"><div class="cupSky"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 206" fill="none" stroke="none" aria-hidden="true" focusable="false"><defs><linearGradient id="achCupMetal"><stop stop-color="#d46c08"/><stop offset=".14" stop-color="#ffe258"/><stop offset=".26" stop-color="#fff8ae"/><stop offset=".4" stop-color="#ffcd20"/><stop offset=".61" stop-color="#ffad09"/><stop offset=".78" stop-color="#f37b05"/><stop offset=".91" stop-color="#fff068"/><stop offset="1" stop-color="#d96100"/></linearGradient><linearGradient id="achCupEdge" x2="0" y2="1"><stop stop-color="#fffce4"/><stop offset=".22" stop-color="#ffe968"/><stop offset=".56" stop-color="#ffc211"/><stop offset=".8" stop-color="#ee8208"/><stop offset="1" stop-color="#aa4100"/></linearGradient><linearGradient id="achCupBase" x2=".35" y2="1"><stop stop-color="#667692"/><stop offset=".5" stop-color="#24324d"/><stop offset="1" stop-color="#10192a"/></linearGradient><linearGradient id="achCupFolds" x1="0" y1=".62" x2="1" y2=".35"><stop stop-color="#20335c" stop-opacity=".6"/><stop offset=".3" stop-color="#5872a2" stop-opacity=".1"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset=".7" stop-color="#1e2e56" stop-opacity=".5"/><stop offset="1" stop-color="#d2e9ff" stop-opacity=".15"/></linearGradient><path id="achCupCloth" d="M3 18C24 5 45 33 65 12l24 52C69 85 48 57 27 70Z"/><path id="achCupChecks" d="M3 18q6-4 15-2l6 13q-9-2-15 2zm21 11 15 4 6 13-15-4zm9-9q8 2 16 1l6 13q-8 1-16-1zm22 14q8-1 16-9l6 13q-8 8-16 9z"/><g id="achCupFlag"><use href="#achCupCloth" fill="#f6faff" stroke="#060d1d" stroke-width="5" stroke-linejoin="round"/><use href="#achCupChecks" fill="#071022"/><use href="#achCupChecks" transform="translate(12 26)" fill="#071022"/><use href="#achCupCloth" fill="url(#achCupFolds)"/><path d="M62 6l46 104" stroke="#040b17" stroke-width="8"/><path d="M62 6l46 104" stroke="url(#achCupEdge)" stroke-width="4"/><circle cx="62" cy="7" r="4.5" fill="url(#achCupMetal)" stroke="#050c1d" stroke-width="2"/></g><g id="achCupEar"><path d="M86 44H56Q44 44 47 57C50 78 68 96 102 103" stroke="#070e1d" stroke-width="18" stroke-linejoin="round"/><path d="M86 44H56Q44 44 47 57C50 78 68 96 102 103" stroke="url(#achCupEdge)" stroke-width="11"/><path d="M72 40H55q-13 0-11 13m7 10q7 18 24 25" stroke="#fffbd0" stroke-width="2.5"/><path d="M74 47H57q-8 0-6 9m4 24q14 21 48 26" stroke="#d15a0b" stroke-width="3"/></g><path id="achCupBowl" d="M75 32h106l-5 32c-4 29-21 48-38 53h-20c-17-5-34-24-38-53z"/><clipPath id="achCupClip"><use href="#achCupBowl"/></clipPath><path id="achCupFlare" d="M0-12 2-2 10 0 2 2 0 12-2 2-10 0-2-2Z"/><g id="achCupWing"><path d="M14 91l69 32-53-15Zm21 27 61 24-40-6Z" fill="#ffbe20"/><path d="M18 106l51 18-30-6Z" fill="#f08e17"/><use href="#achCupFlag"/><use href="#achCupEar"/></g></defs><use href="#achCupWing"/><use href="#achCupWing" transform="translate(256) scale(-1 1)"/><g stroke="#060d1d" stroke-width="5" stroke-linejoin="round"><path fill="url(#achCupBase)" d="M93 152h70l8 30 9 6v9H76v-9l9-6Z"/><path fill="url(#achCupMetal)" d="M114 112h28c-7 18-1 26 13 32v6h-54v-6c14-6 20-14 13-32Z"/><path fill="url(#achCupEdge)" d="M100 145h56l10 7v6H90v-6Z"/><use href="#achCupBowl" fill="url(#achCupMetal)"/></g><g clip-path="url(#achCupClip)"><path fill="#bf4e07" d="M75 31h106v17L78 39Z"/><path fill="#ffe34a" d="m82 43 21 1 14 70-24-22Z"/><path fill="#fffcec" d="m85 42 13 1 5 41-11-10Z"/><path fill="#ffef89" d="m103 44 7 1 15 61-12-10Z"/><path fill="#f89504" d="m155 45 16 2-14 53-24 15Z"/><path fill="#cd4e03" d="m160 46 8 1-8 32-16 22Z"/><path fill="#fff67a" d="m170 48 6-1-7 24-6 6Z"/><path fill="#d45605" d="m78 61 12 17 22 17 23 3 22-11 19-19-9 41-36 13-35-14Z"/><path fill="#ff9807" d="m81 67 23 24 35 10-24 4-29-15Z"/><path fill="#ffce27" d="m94 91 24 13 25-2 23-16-18 24-17 6-20-3Z"/><path fill="#fff28e" d="m91 83 21 14 14 5-20-4Z"/></g><path d="M75 22h106q5 0 5 5v5q0 5-5 5H75q-5 0-5-5v-5q0-5 5-5Z" fill="url(#achCupMetal)" stroke="#070e1c" stroke-width="5"/><path d="M73 27q0-2 3-2h104l3 2M73 30v2h18" stroke="#fffbd7" stroke-width="2"/><path d="M73 32h110v2H73z" fill="#f88106"/><path d="M128 46l8 15 17 2-12 13 3 17-16-8-16 8 3-17-12-13 17-2Z" stroke="#ffeb76" stroke-width="3" stroke-linejoin="round" fill="#a24502"/><path d="M128 49l7.5 15 15 1-11 11 3 14-14.5-8-14.5 8 3-14-11-11 15-1Z" fill="#0b172e"/><path d="m128 51-6 15-14 1 9 9 11-5zm0 20v10l13 7-3-12z" fill="#44516a"/><path d="M111 116h34v6h-34Z" stroke="#080d1b" stroke-width="4" fill="url(#achCupMetal)"/><path d="m121 126-1 9-8 7 12-4 1-12Zm-20 22h46l-3 2H98Z" fill="#fff9bc"/><path d="M93 154h70v2H93Z" fill="#b95405"/><path d="m97 161-5 20H87l6-20zm-11 24h84l5 4H81Z" fill="#52617a"/><path d="M103 163h50l3 17h-56Z" fill="url(#achCupMetal)" stroke="#0a1120" stroke-width="3"/><path d="m119 167-5 9h6l5-9zm10 0-5 9h6l5-9zm10 0-5 9h6l5-9z" fill="#241c22"/><path d="M81 192h94v2H81Z" fill="url(#achCupMetal)"/><use href="#achCupFlare" transform="translate(82 30) scale(1.2)" fill="#fff"/><use href="#achCupFlare" transform="translate(174 57) scale(.8)" fill="#fff"/><use href="#achCupFlare" transform="translate(200 114)" fill="#fff792"/><use href="#achCupFlare" transform="translate(52 104) scale(.64)" fill="#fff"/><use href="#achCupFlare" transform="translate(70 160) scale(.7)" fill="#ffdf3c"/><use href="#achCupFlare" transform="translate(177 180) scale(.6)" fill="#fff"/></svg></div>'+
-    '<div class="tierInfo" aria-live="polite" aria-atomic="true">'+
-    '<div class="tierHeading"><span id="tierRank"></span><span id="tierState"></span></div>'+
-    '<strong id="tierTitle"></strong><div id="tierMeter"><i></i></div>'+
-    '<div class="tierNumbers"><span id="tierValue"></span><span id="tierGap"></span></div>'+
-    '<div id="tierHint"></div><div id="tierReward"></div></div></div>';
+  const tally=clubTotal("总进度","trophyTotal",progress.driver.total+progress.career.total);
+  const detail=clubDetail('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 206" fill="none" stroke="none" aria-hidden="true" focusable="false"><defs><linearGradient id="achCupMetal"><stop stop-color="#d46c08"/><stop offset=".14" stop-color="#ffe258"/><stop offset=".26" stop-color="#fff8ae"/><stop offset=".4" stop-color="#ffcd20"/><stop offset=".61" stop-color="#ffad09"/><stop offset=".78" stop-color="#f37b05"/><stop offset=".91" stop-color="#fff068"/><stop offset="1" stop-color="#d96100"/></linearGradient><linearGradient id="achCupEdge" x2="0" y2="1"><stop stop-color="#fffce4"/><stop offset=".22" stop-color="#ffe968"/><stop offset=".56" stop-color="#ffc211"/><stop offset=".8" stop-color="#ee8208"/><stop offset="1" stop-color="#aa4100"/></linearGradient><linearGradient id="achCupBase" x2=".35" y2="1"><stop stop-color="#667692"/><stop offset=".5" stop-color="#24324d"/><stop offset="1" stop-color="#10192a"/></linearGradient><linearGradient id="achCupFolds" x1="0" y1=".62" x2="1" y2=".35"><stop stop-color="#20335c" stop-opacity=".6"/><stop offset=".3" stop-color="#5872a2" stop-opacity=".1"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset=".7" stop-color="#1e2e56" stop-opacity=".5"/><stop offset="1" stop-color="#d2e9ff" stop-opacity=".15"/></linearGradient><path id="achCupCloth" d="M3 18C24 5 45 33 65 12l24 52C69 85 48 57 27 70Z"/><path id="achCupChecks" d="M3 18q6-4 15-2l6 13q-9-2-15 2zm21 11 15 4 6 13-15-4zm9-9q8 2 16 1l6 13q-8 1-16-1zm22 14q8-1 16-9l6 13q-8 8-16 9z"/><g id="achCupFlag"><use href="#achCupCloth" fill="#f6faff" stroke="#060d1d" stroke-width="5" stroke-linejoin="round"/><use href="#achCupChecks" fill="#071022"/><use href="#achCupChecks" transform="translate(12 26)" fill="#071022"/><use href="#achCupCloth" fill="url(#achCupFolds)"/><path d="M62 6l46 104" stroke="#040b17" stroke-width="8"/><path d="M62 6l46 104" stroke="url(#achCupEdge)" stroke-width="4"/><circle cx="62" cy="7" r="4.5" fill="url(#achCupMetal)" stroke="#050c1d" stroke-width="2"/></g><g id="achCupEar"><path d="M86 44H56Q44 44 47 57C50 78 68 96 102 103" stroke="#070e1d" stroke-width="18" stroke-linejoin="round"/><path d="M86 44H56Q44 44 47 57C50 78 68 96 102 103" stroke="url(#achCupEdge)" stroke-width="11"/><path d="M72 40H55q-13 0-11 13m7 10q7 18 24 25" stroke="#fffbd0" stroke-width="2.5"/><path d="M74 47H57q-8 0-6 9m4 24q14 21 48 26" stroke="#d15a0b" stroke-width="3"/></g><path id="achCupBowl" d="M75 32h106l-5 32c-4 29-21 48-38 53h-20c-17-5-34-24-38-53z"/><clipPath id="achCupClip"><use href="#achCupBowl"/></clipPath><path id="achCupFlare" d="M0-12 2-2 10 0 2 2 0 12-2 2-10 0-2-2Z"/><g id="achCupWing"><path d="M14 91l69 32-53-15Zm21 27 61 24-40-6Z" fill="#ffbe20"/><path d="M18 106l51 18-30-6Z" fill="#f08e17"/><use href="#achCupFlag"/><use href="#achCupEar"/></g></defs><use href="#achCupWing"/><use href="#achCupWing" transform="translate(256) scale(-1 1)"/><g stroke="#060d1d" stroke-width="5" stroke-linejoin="round"><path fill="url(#achCupBase)" d="M93 152h70l8 30 9 6v9H76v-9l9-6Z"/><path fill="url(#achCupMetal)" d="M114 112h28c-7 18-1 26 13 32v6h-54v-6c14-6 20-14 13-32Z"/><path fill="url(#achCupEdge)" d="M100 145h56l10 7v6H90v-6Z"/><use href="#achCupBowl" fill="url(#achCupMetal)"/></g><g clip-path="url(#achCupClip)"><path fill="#bf4e07" d="M75 31h106v17L78 39Z"/><path fill="#ffe34a" d="m82 43 21 1 14 70-24-22Z"/><path fill="#fffcec" d="m85 42 13 1 5 41-11-10Z"/><path fill="#ffef89" d="m103 44 7 1 15 61-12-10Z"/><path fill="#f89504" d="m155 45 16 2-14 53-24 15Z"/><path fill="#cd4e03" d="m160 46 8 1-8 32-16 22Z"/><path fill="#fff67a" d="m170 48 6-1-7 24-6 6Z"/><path fill="#d45605" d="m78 61 12 17 22 17 23 3 22-11 19-19-9 41-36 13-35-14Z"/><path fill="#ff9807" d="m81 67 23 24 35 10-24 4-29-15Z"/><path fill="#ffce27" d="m94 91 24 13 25-2 23-16-18 24-17 6-20-3Z"/><path fill="#fff28e" d="m91 83 21 14 14 5-20-4Z"/></g><path d="M75 22h106q5 0 5 5v5q0 5-5 5H75q-5 0-5-5v-5q0-5 5-5Z" fill="url(#achCupMetal)" stroke="#070e1c" stroke-width="5"/><path d="M73 27q0-2 3-2h104l3 2M73 30v2h18" stroke="#fffbd7" stroke-width="2"/><path d="M73 32h110v2H73z" fill="#f88106"/><path d="M128 46l8 15 17 2-12 13 3 17-16-8-16 8 3-17-12-13 17-2Z" stroke="#ffeb76" stroke-width="3" stroke-linejoin="round" fill="#a24502"/><path d="M128 49l7.5 15 15 1-11 11 3 14-14.5-8-14.5 8 3-14-11-11 15-1Z" fill="#0b172e"/><path d="m128 51-6 15-14 1 9 9 11-5zm0 20v10l13 7-3-12z" fill="#44516a"/><path d="M111 116h34v6h-34Z" stroke="#080d1b" stroke-width="4" fill="url(#achCupMetal)"/><path d="m121 126-1 9-8 7 12-4 1-12Zm-20 22h46l-3 2H98Z" fill="#fff9bc"/><path d="M93 154h70v2H93Z" fill="#b95405"/><path d="m97 161-5 20H87l6-20zm-11 24h84l5 4H81Z" fill="#52617a"/><path d="M103 163h50l3 17h-56Z" fill="url(#achCupMetal)" stroke="#0a1120" stroke-width="3"/><path d="m119 167-5 9h6l5-9zm10 0-5 9h6l5-9zm10 0-5 9h6l5-9z" fill="#241c22"/><path d="M81 192h94v2H81Z" fill="url(#achCupMetal)"/><use href="#achCupFlare" transform="translate(82 30) scale(1.2)" fill="#fff"/><use href="#achCupFlare" transform="translate(174 57) scale(.8)" fill="#fff"/><use href="#achCupFlare" transform="translate(200 114)" fill="#fff792"/><use href="#achCupFlare" transform="translate(52 104) scale(.64)" fill="#fff"/><use href="#achCupFlare" transform="translate(70 160) scale(.7)" fill="#ffdf3c"/><use href="#achCupFlare" transform="translate(177 180) scale(.6)" fill="#fff"/></svg>');
   const tabs='<div id="achievementTabs" role="group" aria-label="成就分类" data-section="'+section+'">'+
     ["driver","career"].map(name=>'<button id="'+name+'Tab" aria-pressed="'+(name===section)+'">'+
       (name==="driver"?"车手成就":"生涯成就")+'<small>'+(name===section?'<span id="achievementCount"></span>':'<span></span>')+
       ' / '+progress[name].total+'</small><em hidden></em></button>').join("")+'</div>';
   const board='<div class="trophyBoard">'+tabs+(tour?'<div id="chapterStars" aria-label="各章星数"></div>':'')+
-    '<ul id="achievementList" aria-label="选择目标查看进度与奖励">'+progress[section].metrics.map(milestoneRow).join("")+'</ul></div>';
-  const actions='<div id="achievementMessage" role="status"></div>'+sr("claimAchievements","领取奖励")+sr("returnHome",backLabel,true);
+    '<ul id="achievementList" aria-label="选择目标查看进度与奖励">'+progress[section].metrics.map(metric=>milestoneRow(metric)).join("")+'</ul></div>';
+  const actions='<div id="achievementMessage" class="clubMessage" role="status"></div>'+sr("claimAchievements","领取奖励")+sr("returnHome",backLabel,true);
   Yl("ACHIEVEMENTS","成就中心",tally+'<div class="trophyBody">'+detail+board+'</div>',actions);
   for(const name of ["driver","career"])Zt(name+"Tab").onclick=event=>{
     if(name===section)return;
@@ -11243,12 +11401,8 @@ function showAchievements(back=ir,section=null,backLabel=back===ir?"返回首页
   renderAchievements(wallet,progress);
 }
 function inspectTier(cell){
-  const list=Zt("achievementList"),row=cell.closest("li");
-  const previous=list.querySelector('[aria-pressed="true"]');
-  if(previous!==cell){
-    previous?.setAttribute("aria-pressed","false");
-    cell.setAttribute("aria-pressed","true");
-  }
+  selectClubItem(cell);
+  const row=cell.closest("li");
   const id=row.dataset.metric,index=Number(cell.dataset.level);
   const {label,unit,goals}=allAchievements.find(metric=>metric.id===id);
   const value=Number(row.dataset.value),goal=goals[index];
@@ -11263,19 +11417,32 @@ function inspectTier(cell){
   Ne("tierHint",milestoneHints[id]);
   Zt("tierReward").innerHTML='<span>本档奖励</span>'+milestonePrize(tierRewards[index]);
 }
-function navigateAchievements(dx,dy,ok){
-  const card=Zt("card"),tabs=Zt("achievementTabs");
+// Directional navigation follows the visible rows, including the rotating calendar.
+function navigateClub(dx,dy,ok){
+  const card=Zt("card"),tabs=Zt("achievementTabs")||Zt("logFilters");
   const actions=[...card.querySelectorAll(".actions button:enabled")];
-  const focus=card.querySelector(".navFocus")||card.querySelector("button:focus")||actions[0];
+  const primary=Zt("closeLog")||actions[0];
+  const focus=card.querySelector(".navFocus")||card.querySelector("button:focus")||primary;
   if(ok){focus.click();return}
-  const rows=[[...tabs.children],...Array.from(Zt("achievementList").querySelectorAll(".tier"),cell=>[cell]),actions];
+  const rows=tabs?[[...tabs.children]]:[];
+  if(ue==="daily"){
+    const grid=Zt("dailyGrid"),days=[...grid.querySelectorAll("button")];
+    const columns=getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    for(let n=0;n<days.length;n+=columns)rows.push(days.slice(n,n+columns));
+  }else{
+    for(const cell of card.querySelectorAll(".tier,.logRow"))rows.push([cell]);
+  }
+  rows.push(actions);
   const i=rows.findIndex(row=>row.includes(focus));
   if(i<0)return;
-  const row=rows[(i+dy+rows.length)%rows.length];
-  const target=dx?row[(row.indexOf(focus)+dx+row.length)%row.length]:
-    row===rows[0]?tabs.querySelector('[aria-pressed="true"]'):row[0];
+  const row=rows[(i+dy+rows.length)%rows.length],col=rows[i].indexOf(focus);
+  let target;
+  if(dx)target=row[(col+dx+row.length)%row.length];
+  else if(tabs&&row===rows[0])target=tabs.querySelector('[aria-pressed="true"]');
+  else if(row===actions)target=primary;
+  else target=row[rows[i]===actions?0:col]||row[0];
   if(document.activeElement!==target)document.activeElement?.blur();
-  if(target.classList.contains("tier"))inspectTier(target);
+  if(target.closest("li"))target.click();
   highlight(target);
 }
 function renderAchievements(wallet,progress=careerProgress(wallet)){
@@ -11300,9 +11467,8 @@ function renderAchievements(wallet,progress=careerProgress(wallet)){
   if(ue!=="achievements")return;
   const {metrics,totals,completed,total,earned,rewards}=progress[Zt("achievementTabs").dataset.section];
   const available=rewards.length,all=driver.total+career.total,achieved=driver.completed+career.completed;
-  Ne("trophyTotal",achieved);
+  clubProgress("trophyTotal",achieved);
   Ne("trophyStatus",achieved===all?"全部达成":"总进度");
-  Zt("trophyProgress").firstElementChild.style.width=100*achieved/all+"%";
   for(const name of ["driver","career"]){
     const tab=Zt(name+"Tab"),group=progress[name],count=group.rewards.length;
     tab.querySelector("small span").textContent=group.completed;
@@ -11385,7 +11551,7 @@ function setupRacingData(){
     if((!event.key||event.key===walletKey)&&ue==="shop"&&!Zt("purchase").hidden&&!shopState.pending)dismissBuy();
     if(!event.key||event.key===walletKey||event.key===racesKey)renderWallet();
     if(!event.key||event.key===fullKey||event.key===walletKey)renderStamina();
-    if(ue==="history"&&(!event.key||event.key===racesKey))showHistory(racePage);
+    if(ue==="history"&&(!event.key||event.key===racesKey))showHistory(racePage,"closeLog",logFilter);
   });
 }
 
@@ -11884,6 +12050,7 @@ function Yl(cap,title,body,actions,footer=""){
   Se("tools",false);Se("pad",false);Se("overlay",true);Se("guide",false);
   const card=Zt("card");
   card.dataset.mode=ue;
+  card.classList.toggle("clubPanel",clubModes.includes(ue));
   card.innerHTML='<div class="cap">'+cap+'</div><h2 id="cardTitle" aria-live="polite">'+title+"</h2>"+body+
     '<p id="storageNote" hidden>浏览器存储不可用，新增数据仅在当前页面有效。</p>'+
     '<div class="actions">'+actions+'</div>'+footer;
