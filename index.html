@@ -530,10 +530,10 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #historyBtn{font-size:0;width:34px;padding:0}
  #historyBtn svg{width:16px;height:16px}
 }
-@media(max-width:550px) and (min-aspect-ratio:1/1){
+@media(max-width:590px) and (min-aspect-ratio:1/1){
  #powerTimer{display:none}
  #stamina{padding-inline:8px}
- #shopBtn{position:fixed;right:4.4vw;top:calc(4.6vh + 37px)}
+ #shopBtn{position:absolute;right:0;top:calc(100% + 5px)}
 }
 @media(max-aspect-ratio:1/1){
  #shopBtn{position:fixed;right:max(4.4vw,env(safe-area-inset-right));width:min(37vw,235px);
@@ -695,16 +695,17 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 @media(max-height:420px),(max-height:670px) and (max-aspect-ratio:1/1),(min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){
  #showroomTurn span{display:none}
 }
-/* Daily check-in */
-#dailyBtn{
+/* Daily check-in and missions */
+.dailyTools{display:contents}
+#dailyBtn,#taskBtn{
  height:clamp(40px,3.35vw,65px);padding-inline:1em;gap:.45em;
  background:var(--acid);color:#0a1525;font-size:clamp(13px,1.08vw,21px);font-weight:900;
  clip-path:var(--slant);white-space:nowrap;
 }
-#dailyBtn svg{width:1.36em;height:1.36em}
-#dailyBtn.claimed{color:#f1f6ff;background:#091223ed}
-#dailyBtn.claimed svg{color:var(--acid)}
-#dailyBtn.claimed.navFocus svg{color:inherit}
+#dailyBtn svg,#taskBtn svg{width:1.36em;height:1.36em}
+#dailyBtn.claimed,#taskBtn:not(.ready){color:#f1f6ff;background:#091223ed}
+#dailyBtn.claimed svg,#taskBtn:not(.ready) svg{color:var(--acid)}
+#dailyBtn.claimed.navFocus svg,#taskBtn.navFocus svg{color:inherit}
 #card[data-mode=daily]{width:min(790px,94vw);padding:clamp(20px,3.3vw,42px);font-size:clamp(13px,1.16vw,17px)}
 #card[data-mode=daily] .cap{letter-spacing:.17em}
 #dailyProgress{position:absolute;right:clamp(20px,3.3vw,42px);top:calc(clamp(20px,3.3vw,42px) + 1.6em);color:#c1cde1;font-weight:700}
@@ -735,32 +736,48 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 .done .dayCoins,.done .dayPower{opacity:.7}
 #dailyMessage{color:#f0f5ff;font-weight:800;line-height:1.6}
 .dailyRule{color:#b1c0d7;line-height:1.55;font-size:.93em;margin-top:.2em}
-#card[data-mode=daily] #returnHome{width:auto;padding:0 1em;min-width:32%}
-#card[data-mode=daily] #returnHome.navFocus{color:#091628}
+#card:is([data-mode=daily],[data-mode=tasks]) #returnHome{width:auto;padding:0 1em;min-width:32%}
+#card:is([data-mode=daily],[data-mode=tasks]) #returnHome.navFocus{color:#091628}
 @media(max-height:530px) and (min-aspect-ratio:1/1){
- #dailyBtn{height:34px;font-size:11px;padding-inline:.9em}
+ #dailyBtn,#taskBtn{height:34px;font-size:11px;padding-inline:.9em}
  #card[data-mode=daily]{padding:12px 20px;font-size:12px}
  #card[data-mode=daily] .cap{margin-bottom:.2em}
  #dailyGrid{margin:.75em 0}
  #dailyGrid li{padding-block:.58em;gap:.4em}
  #dailyProgress{right:20px;top:1.45em}
 }
-@media(max-width:950px) and (min-aspect-ratio:1/1){
- #dailyBtn{font-size:11px;padding-inline:10px}
+@media(max-width:1050px) and (min-aspect-ratio:1/1){
+ #dailyBtn,#taskBtn{font-size:11px;padding-inline:10px}
  #profileBtn{width:48px;padding:0}
  #profileBtn span,#profileBtn svg{display:none}
 }
 @media(max-width:760px) and (min-aspect-ratio:1/1){
- #dailyBtn{height:32px}
+ #dailyBtn,#taskBtn{height:32px}
 }
-@media(max-width:650px) and (min-aspect-ratio:1/1){
- #dailyBtn{position:fixed;right:4.4vw;top:calc(4.6vh + 37px)}
+@media(max-width:835px) and (min-aspect-ratio:1/1){
+ .dailyTools{display:flex;gap:inherit;position:absolute;right:0;top:calc(100% + 5px)}
 }
-@media(max-width:550px) and (min-aspect-ratio:1/1){
- #dailyBtn{right:calc(4.4vw + 104px)}
+@media(max-width:590px) and (min-aspect-ratio:1/1){
+ .dailyTools{right:104px}
+}
+@media(max-width:480px) and (orientation:landscape){
+ .dailyTools{right:0}
+ #shopBtn{position:static}
+ #shopBtn span,#dailyBtn svg,#taskBtn svg{display:none}
+ #side .kicker{visibility:hidden}
+ #side .brand{width:min(39vw,43vh);margin-top:max(2vh,calc(76px - 16vh))}
+}
+@media(max-width:395px) and (orientation:landscape){
+ #profileBtn{width:34px}
+ #stamina{width:62px;padding-inline:5px}
+ .powerText{font-size:0}
+ #powerValue{font-size:11px}
+ #shopBtn{font-size:10px;padding-inline:8px}
+ .square{width:29px}
 }
 @media(max-aspect-ratio:1/1){
- #dailyBtn{height:clamp(32px,8.4vw,4.9vh);font-size:clamp(11px,3vw,16px)}
+ .dailyTools{display:contents}
+ #dailyBtn,#taskBtn{height:clamp(32px,8.4vw,4.9vh);font-size:clamp(11px,3vw,16px)}
  #side .kicker{height:clamp(32px,8.4vw,4.9vh)}
  #side .brand{margin-top:6px}
 }
@@ -775,6 +792,99 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #dailyGrid small{margin-top:0}
  #dailyGrid li:last-child small{font-size:.9em}
  .dailyRule{margin-top:.42em}
+}
+@media(max-width:600px) and (max-aspect-ratio:1/1){
+ #side .kicker{gap:.5em;letter-spacing:.18em}
+ #dailyBtn,#taskBtn{padding-inline:8px;gap:.26em}
+}
+@media(max-width:389px) and (max-aspect-ratio:1/1){
+ #dailyBtn svg,#taskBtn svg{display:none}
+}
+#finishTasks{
+ width:100%;justify-content:space-between;padding:.65em .95em;margin:0 0 .4em;
+ color:#d4dfed;background:linear-gradient(100deg,#3c502f85,#21324260);border-left:3px solid var(--acid);
+}
+#finishTasks strong{color:var(--acid)}
+#finishTasks.navFocus strong{color:inherit}
+@media(min-height:681px){
+ #card[data-mode=result]{max-height:95vh;padding-block:clamp(16px,2.8vh,36px);font-size:clamp(13px,min(1.85vh,3.5vw),18px)}
+ #card[data-mode=result] .entry{min-height:3.1em}
+ #card[data-mode=result] :is(.gridList,.times,.actions){margin-block:.78em}
+ #card[data-mode=result] #returnHome{padding:.38em 0}
+}
+/* On short displays keep mission rewards and race controls beside the standings. */
+@media(min-width:540px) and (max-height:680px) and (min-aspect-ratio:1/1){
+ #card[data-mode=result]{
+  display:grid;width:min(94vw,920px);max-height:96vh;padding:1.3em;column-gap:1.4em;
+  grid-template-columns:1.22fr 1fr;font-size:clamp(11px,1.55vw,15px);
+  grid-template-areas:"cap stats" "title stats" "meta prize" "drivers task" "drivers power" "drivers buttons" "drivers back" "note note";
+ }
+ #card[data-mode=result] .cap{grid-area:cap;margin-bottom:.4em}
+ #card[data-mode=result] h2{grid-area:title;font-size:1.6em;margin-bottom:.32em}
+ #card[data-mode=result] .eventMeta{grid-area:meta;align-items:center}
+ #card[data-mode=result] .gridList{grid-area:drivers;margin:.35em 0 0;display:grid;grid-template-rows:repeat(4,1fr)}
+ #card[data-mode=result] .entry{min-height:2.6em;grid-template-columns:12% 32% 26% 30%;padding-inline:.75em}
+ #card[data-mode=result] .entry>span{font-size:.9em}
+ #card[data-mode=result] .times{grid-area:stats;margin:0 0 .4em}
+ #card[data-mode=result] .times div{padding:.48em .64em}
+ #card[data-mode=result] .finishPrize{grid-area:prize}
+ #finishTasks{grid-area:task}
+ #card[data-mode=result] .staminaLine{grid-area:power}
+ #card[data-mode=result] :is(.finishPrize,#finishTasks,.staminaLine){padding:.52em .7em;margin:0 0 .38em}
+ #card[data-mode=result] .actions{grid-area:buttons;margin:.36em 0 .15em}
+ #card[data-mode=result] .actions button{padding:0 .68em;height:2.75em;min-height:33px}
+ #card[data-mode=result] #returnHome{grid-area:back;padding:.45em 0}
+ #card[data-mode=result] #storageNote{grid-area:note}
+}
+#card[data-mode=tasks]{
+ --inset:clamp(20px,3.1vw,38px);width:min(640px,94vw);padding:var(--inset);font-size:clamp(13px,1.15vw,16px);
+}
+.taskClock{position:absolute;right:var(--inset);top:calc(var(--inset) + 2em);font-size:.94em;color:#bac8dc}
+#taskTimer{font-weight:850;font-style:italic;font-variant-numeric:tabular-nums;color:white;font-size:1.18em;margin-right:.22em}
+#taskList{list-style:none;margin:1.25em 0;padding:0;display:grid;gap:.55em}
+#taskList li{
+ --tone:var(--acid);display:grid;align-items:center;grid-template-columns:3.3em 1fr 8em 4em;
+ gap:1em;background:linear-gradient(110deg,#24354b,#192538);padding:1em 1.15em .98em .9em;
+ border-left:3px solid #485e7a;font-variant-numeric:tabular-nums;
+}
+#taskList li.ready{background:linear-gradient(110deg,#323f25,#1c2c39);border-color:var(--acid)}
+#taskList li.done{--tone:#83ddcc;background:#142b34;border-color:#397d76}
+#taskList svg{
+ width:100%;padding:.48em;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;
+ color:var(--tone);background:#0d192b9c;transform:skew(-6deg);
+}
+.taskGoal{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.58em;font-weight:850}
+.taskGoal strong{font-size:1.07em}
+.taskGoal span{font-style:italic;color:var(--tone)}
+.taskGoal progress{
+ grid-column:1/-1;appearance:none;border:0;display:block;height:.42em;width:100%;
+ background:#43546a;color:var(--tone);transform:skew(-14deg);
+}
+.taskGoal progress::-webkit-progress-bar{background:#43546a}
+.taskGoal progress::-webkit-progress-value{background:var(--tone)}
+.taskGoal progress::-moz-progress-bar{background:var(--tone)}
+.taskPrize{display:flex;align-items:center;justify-content:space-between;padding-left:.34em}
+.taskPrize .dayCoins,.taskPrize .dayPower{font-size:1.14em}
+#taskList small{font-size:.91em;color:#b6c4d8;text-align:right;font-weight:850}
+#taskList :is(.done,.ready) small{color:var(--tone)}
+#taskMessage{line-height:1.55;font-weight:800;color:#eef5ff}
+@media(max-width:600px) and (max-aspect-ratio:1/1){
+ #card[data-mode=tasks]{--inset:clamp(12px,4vw,20px);font-size:clamp(12px,3.5vw,15px)}
+ #card[data-mode=tasks] h2{font-size:1.85em}
+ #taskList li{grid-template-columns:2.9em 1fr auto;gap:.74em;padding:.98em .92em}
+ #taskList svg{grid-row:span 2;padding:.35em}
+ .taskGoal{grid-column:2/-1;gap:.48em}
+ .taskPrize{justify-content:start;gap:1.2em;padding:0}
+}
+@media(max-height:530px) and (min-aspect-ratio:1/1){
+ #card[data-mode=tasks]{--inset:16px;padding-block:10px;font-size:12px}
+ #taskList{gap:.32em;margin:.58em 0}
+ #taskList li{padding:.43em .9em;grid-template-columns:2.7em 1fr 8em 4em;gap:.8em}
+ #taskList svg{padding:.3em}
+ .taskClock{top:1.45em}
+ .taskGoal{gap:.36em}
+ #card[data-mode=tasks] .actions{margin-bottom:0}
+ #finishTasks{padding-block:.4em}
 }
 </style>
 </head><body>
@@ -929,10 +1039,16 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  </span>
 </button>
 <button id="shopBtn" title="金币商城"><i class="coin" aria-hidden="true"></i><b id="homeCoins">0</b><span>商城</span></button>
+<div class="dailyTools">
 <button id="dailyBtn" title="每日签到">
  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
  <span id="dailyLabel">签到</span>
 </button>
+<button id="taskBtn" title="每日任务">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 2 2 4-5m-6 9 2 2 4-5m-6 9 2 2 4-5M13 6h8m-8 6h8m-8 6h8"/></svg>
+ <span>任务</span>
+</button>
+</div>
 <button id="historyBtn" title="历史对局" aria-label="历史对局">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1.3 7M3 5v5h5M12 7v5l3 2"/></svg>
  历史对局
@@ -7064,6 +7180,7 @@ function navigate(action){
   if(ue==="shop"){shopNavigate(action);return}
   if(action==="back"){
     if(ue==="pause")Vl();
+    else if(ue==="tasks")Zt("returnHome").click();
     else if(ue!=="menu")ir();
     else resetNav();
     return;
@@ -7238,6 +7355,7 @@ function Xl(racing){
   Se("stamina",!racing);
   Se("historyBtn",!racing);
   Se("dailyBtn",!racing);
+  Se("taskBtn",!racing);
   Se("shopBtn",!racing);
   Se("help",!racing);
   Se("camera",racing);
@@ -7314,8 +7432,9 @@ function staminaLine(){
 }
 function renderStamina(){
   const {points,nextMs,readyMs,fullMs}=getStamina(),low=points<raceCost;
-  const wallet=readWallet(),reserve=wallet.daily?.reserve||0;
+  const wallet=readWallet(),reserve=wallet.reserve;
   if(ue==="menu"||ue==="daily")renderDaily(wallet);
+  if(ue==="menu"||ue==="tasks"||ue==="result")renderTasks(wallet);
   const balance=points+" / "+staminaCap;
   Ne("powerValue",balance);
   Ne("powerTimer",fullMs?"+1 · "+countdown(nextMs):reserve?"待补 "+reserve:"已满");
@@ -7349,7 +7468,7 @@ function showEnergy(){
   Yl("RACE ENERGY","比赛体力",staminaLine()+
     cs("下次恢复 1 点",'<b id="nextPoint"></b>')+
     cs("恢复至满体力",'<b id="fullPower"></b>')+
-    cs("签到暂存 · 发车后自动补入",'<b id="reservePower"></b>')+
+    cs("奖励暂存 · 发车后自动补入",'<b id="reservePower"></b>')+
     '<p>每 5 分钟恢复 1 点，上限 30 点。正式发车和重开各消耗 5 点，取消匹配和自由练习不消耗体力。</p>',
     sr("energyStart","开始游戏")+sr("energyPractice","自由练习",true),true);
   Zt("energyStart").onclick=startMatch;
@@ -7387,7 +7506,19 @@ function readWallet(){
   }
   const daily=saved?.daily;
   if(Number.isSafeInteger(daily?.day)&&Number.isInteger(daily.streak)&&daily.streak>=1&&daily.streak<=dailyRewards.length){
-    wallet.daily={day:daily.day,streak:daily.streak,reserve:Number.isSafeInteger(daily.reserve)&&daily.reserve>0?daily.reserve:0};
+    wallet.daily={day:daily.day,streak:daily.streak};
+  }
+  // Before missions, only check-ins could grant extra stamina.
+  const reserve=saved?.reserve??daily?.reserve;
+  wallet.reserve=Number.isSafeInteger(reserve)&&reserve>0?reserve:0;
+  const savedTasks=saved?.missions;
+  if(Number.isSafeInteger(savedTasks?.day)){
+    wallet.missions={day:savedTasks.day,claimed:[]};
+    for(const {id,goal} of tasks){
+      const count=savedTasks[id];
+      wallet.missions[id]=Number.isSafeInteger(count)?Me(count,0,goal):0;
+      if(Array.isArray(savedTasks.claimed)&&savedTasks.claimed.includes(id))wallet.missions.claimed.push(id);
+    }
   }
   return wallet;
 }
@@ -7431,10 +7562,17 @@ function renderWallet(){
 function recordFinish(rank){
   if(rr||!fe.done||fe.settled)return;
   fe.settled=true;
-  const race={at:Date.now(),track:je,car:oe.car,rank,elapsed:fe.elapsed,points:fe.points,reward:prizeCoins[rank-1]};
+  const race={at:Date.now(),track:je,car:oe.car,rank,elapsed:fe.elapsed,points:fe.points,drifts:fe.drifts||0,reward:prizeCoins[rank-1]};
+  const day=localDay(race.at);
   withRaceLock(()=>{
     const wallet=readWallet();
     wallet.coins+=race.reward;
+    const progress=tasksForDay(wallet,day);
+    if(progress.day===day){
+      const earned={races:1,drifts:race.drifts,wins:rank===1?1:0};
+      for(const {id,goal} of tasks)progress[id]=Math.min(goal,progress[id]+earned[id]);
+      wallet.missions=progress;
+    }
     saveRaceData(walletKey,wallet);
     saveRaceData(racesKey,[race,...readRaces()]);
     if(ue==="history")showHistory(0);
@@ -7697,7 +7835,7 @@ function renderDaily(wallet){
   if(ue!=="daily")return;
   const claim=Zt("claimDaily");
   const changed=claim.disabled!==claimed;
-  const viewKey=[wallet.daily?.reserve,index,claimed,rollback].join("/");
+  const viewKey=[wallet.reserve,index,claimed,rollback].join("/");
   if(claim.dataset.view===viewKey)return;
   claim.dataset.view=viewKey;
   claim.disabled=claimed;
@@ -7711,11 +7849,22 @@ function renderDaily(wallet){
     const state=tile.lastElementChild;
     if(state.textContent!==label)state.textContent=label;
   });
-  const {coins,power}=dailyRewards[index],reserve=wallet.daily?.reserve||0;
+  const {coins,power}=dailyRewards[index],reserve=wallet.reserve;
   const reward=(claimed?"已领取 ":"今日可领 ")+coins+" 金币和 "+power+" 点体力";
   const note=reserve?"暂存体力 "+reserve+" 点，发车后自动补入。":"体力满 30 点后，超出部分会暂存。";
   Ne("dailyMessage",rollback?"设备日期早于上次签到，请检查日期。":reward+"。"+note);
   if(changed)selectCardAction();
+}
+// The caller has checked eligibility and marked the claim under withRaceLock.
+function grantReward(wallet,{coins,power},now){
+  const {points,fullMs}=getStamina(now);
+  const credit=Math.min(power,staminaCap-points);
+  wallet.coins+=coins;
+  wallet.reserve+=power-credit;
+  saveRaceData(walletKey,wallet);
+  // Move the full-gauge deadline back by whole points, retaining partial progress.
+  if(credit)saveRaceData(fullKey,now+Math.max(0,fullMs-credit*rechargeMs));
+  renderStamina();renderWallet();
 }
 let dailyPending=false;
 async function claimDailyReward(){
@@ -7727,25 +7876,103 @@ async function claimDailyReward(){
       const now=Date.now(),wallet=readWallet();
       const {day,claimed,index}=dailyState(wallet.daily,now);
       if(claimed){renderDaily(wallet);return}
-      const {coins,power}=dailyRewards[index];
-      const {points,fullMs}=getStamina(now);
-      const credit=Math.min(power,staminaCap-points);
-      wallet.coins+=coins;
-      wallet.daily={day,streak:index+1,reserve:(wallet.daily?.reserve||0)+power-credit};
-      saveRaceData(walletKey,wallet);
-      // Move the full-gauge deadline back by whole points, retaining partial progress.
-      if(credit)saveRaceData(fullKey,now+Math.max(0,fullMs-credit*rechargeMs));
-      renderStamina();renderWallet();
+      wallet.daily={day,streak:index+1};
+      grantReward(wallet,dailyRewards[index],now);
     });
   }finally{dailyPending=false}
 }
 
+const driftTarget=3; // metres of scoring drift
+const tasks=[
+  {id:"races",goal:3,label:"完成 3 场比赛",coins:15,power:5,
+    icon:'<path d="M5 27V5m0 1c9-6 12 5 22-1v13c-10 6-13-5-22 1"/><path class="fill" d="M6 6h7v6H6zm7 6 7 2v6l-7-2zm7-4 6-2v6l-6 2z"/>'},
+  {id:"drifts",goal:10,label:"累计漂移 10 次",coins:20,power:5,
+    icon:'<g transform="rotate(14 19 10)"><rect x="9" y="9" width="19" height="8" rx="2"/><path d="m11 9 2-5h11l2 5m-14 4h2m9 0h2"/></g><path d="M12 18c0 4-12 2-7 9m16-6c0 4-10 1-6 8"/>'},
+  {id:"wins",goal:1,label:"获得 1 次第一名",coins:25,power:5,
+    icon:'<path d="M8 5h16c0 8-2 15-8 15S8 13 8 5ZM8 8H3q0 8 8 8m13-8h5q0 8-8 8m-5 4v6m-6 1h12"/>'}
+];
+function tasksForDay(wallet,day){
+  // Keep a later saved day intact if the clock moves back or a write is delayed.
+  return wallet.missions?.day>=day?wallet.missions:{day,races:0,drifts:0,wins:0,claimed:[]};
+}
+function availableTasks(progress,day){
+  return progress.day===day?tasks.filter(({id,goal})=>progress[id]>=goal&&!progress.claimed.includes(id)):[];
+}
+function showTasks(back=ir){
+  ue="tasks";clearInput();Zt("garage").inert=true;
+  const rows=tasks.map(({id,label,goal,coins,power,icon})=>
+    '<li id="task-'+id+'"><svg viewBox="0 0 32 32" aria-hidden="true">'+icon+'</svg>'+
+    '<div class="taskGoal"><strong>'+label+'</strong><span></span>'+
+    '<progress aria-label="'+label+'" max="'+goal+'" value="0"></progress></div>'+
+    '<div class="taskPrize"><span class="dayCoins" aria-label="'+coins+' 金币"><i class="coin"></i>+'+coins+'</span>'+
+    '<span class="dayPower" aria-label="'+power+' 点体力"><i></i>+'+power+'</span></div><small></small></li>').join("");
+  const body='<div class="taskClock"><time id="taskTimer"></time> 后刷新</div>'+
+    '<ul id="taskList">'+rows+'</ul><div id="taskMessage" role="status"></div>'+
+    '<div class="dailyRule">正式完赛后结算，单次漂移满 '+driftTarget+' 米计 1 次。每天零点重置，请及时领奖。</div>';
+  Yl("DAILY MISSIONS","每日任务",body,sr("claimTasks","领取奖励")+sr("returnHome",back===ir?"返回首页":"返回结算",true));
+  Zt("returnHome").onclick=back;
+  Zt("claimTasks").onclick=claimTasks;
+}
+function renderTasks(wallet){
+  const now=Date.now(),day=localDay(now),progress=tasksForDay(wallet,day);
+  const ready=availableTasks(progress,day),allClaimed=progress.claimed.length===tasks.length;
+  const status=ready.length?ready.length+" 项可领取":allClaimed?"奖励已领取":"查看进度";
+  const button=Zt("taskBtn");
+  button.classList.toggle("ready",!!ready.length);
+  button.title="每日任务 · "+status;
+  button.setAttribute("aria-label",button.title);
+  if(ue==="result"&&Zt("finishTaskStatus"))Ne("finishTaskStatus",status);
+  if(ue!=="tasks")return;
+  const midnight=new Date(now);
+  midnight.setHours(24,0,0,0);
+  Ne("taskTimer",countdown(midnight-now));
+  const claim=Zt("claimTasks");
+  const view=[day,progress.day,...tasks.map(t=>progress[t.id]),...progress.claimed,wallet.reserve].join("/");
+  if(claim.dataset.view===view)return;
+  claim.dataset.view=view;
+  for(const task of tasks){
+    const {id,goal}=task,row=Zt("task-"+id),done=progress.claimed.includes(id);
+    const active=ready.includes(task);
+    row.classList.toggle("ready",active);
+    row.classList.toggle("done",done);
+    row.querySelector(".taskGoal span").textContent=progress[id]+" / "+goal;
+    row.querySelector("progress").value=progress[id];
+    row.querySelector("small").textContent=done?"已领取":active?"可领取":"进行中";
+  }
+  const disabled=ready.length===0,changed=claim.disabled!==disabled;
+  claim.disabled=disabled;
+  Ne("claimTasks",allClaimed?"今日已领完":ready.length?"领取奖励 · "+ready.length+" 项":"暂无奖励可领");
+  const rewards=ready.length?ready:tasks.filter(t=>progress.claimed.includes(t.id));
+  const {coins,power}=taskReward(rewards.length?rewards:tasks);
+  const reserve=wallet.reserve?"，暂存体力 "+wallet.reserve+" 点":"";
+  const message=progress.day>day?"设备日期早于任务记录，请检查日期。":
+    ready.length?"可领取 "+coins+" 金币和 "+power+" 点体力":
+    rewards.length?"今日已领 "+coins+" 金币和 "+power+" 点体力"+reserve:
+    "完成全部任务可领 "+coins+" 金币和 "+power+" 点体力";
+  Ne("taskMessage",message);
+  if(changed)selectCardAction();
+}
+function taskReward(list){
+  return list.reduce((sum,t)=>({coins:sum.coins+t.coins,power:sum.power+t.power}),{coins:0,power:0});
+}
+function claimTasks(){
+  return withRaceLock(()=>{
+    if(ue!=="tasks")return;
+    const now=Date.now(),day=localDay(now),wallet=readWallet();
+    const progress=tasksForDay(wallet,day),ready=availableTasks(progress,day);
+    if(!ready.length){renderTasks(wallet);return}
+    progress.claimed.push(...ready.map(t=>t.id));
+    grantReward(wallet,taskReward(ready),now);
+  });
+}
+
 function setupRacingData(){
   Zt("dailyBtn").onclick=showDaily;
+  Zt("taskBtn").onclick=()=>showTasks();
   Zt("historyBtn").onclick=()=>showHistory();
   Zt("stamina").onclick=showEnergy;
   renderStamina();
-  setInterval(()=>{if(!document.hidden&&["menu","pause","result","energy","daily"].includes(ue))renderStamina()},1000);
+  setInterval(()=>{if(!document.hidden&&["menu","pause","result","energy","daily","tasks"].includes(ue))renderStamina()},1000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderStamina()});
   window.addEventListener("pageshow",()=>{renderStamina();renderWallet()});
   window.addEventListener("storage",event=>{
@@ -7958,9 +8185,9 @@ async function Ri(practice=false){
       if(!available(wallet)){ir();return}
       const now=Date.now(),balance=getStamina(now);
       if(balance.points<raceCost){insufficientPower();return}
-      const refill=Math.min(wallet.daily?.reserve||0,raceCost);
+      const refill=Math.min(wallet.reserve,raceCost);
       if(refill){
-        wallet.daily.reserve-=refill;
+        wallet.reserve-=refill;
         saveRaceData(walletKey,wallet);
       }
       saveRaceData(fullKey,now+balance.fullMs+(raceCost-refill)*rechargeMs);
@@ -7972,6 +8199,7 @@ function launchRace(practice){
   if(ue!=="match")clearInput();
   rr=practice;
   fe=Yh();
+  fe.drifts=fe.driftMeters=fe.driftGap=0;
   if(!practice)Re.selectRivals(grid);
   ni=practice?[]:Jh(Ie).map((r,i)=>Object.assign(r,grid[i]));
   if(practice)fe.s=6;
@@ -8042,13 +8270,18 @@ function Vl(){
 function cu(){return 1+ni.filter(ai=>ai.done||ai.s>fe.s).length}
 function L0(){
   ue="result";clearInput();hs();Se("race",false);Gl(je);
-  const {elapsed,points,maxChain,slideDist}=fe;
+  const {elapsed,points}=fe;
   const best=oe.bests[je],record=!best||elapsed<best.time;
   oe.bests[je]={time:record?elapsed:best.time,pts:Math.max(points,best?.pts||0)};
   nr(".result."+je,oe.bests[je]);
   const order=[fe,...ni].sort((a,b)=>a.done&&b.done?(a.elapsed-b.elapsed||Number(a===fe)-Number(b===fe)):b.s-a.s);
   const rank=order.indexOf(fe)+1;
   recordFinish(rank);
+  showResult(order,rank,record);
+}
+function showResult(order,rank,record){
+  ue="result";
+  const {points,maxChain,slideDist,drifts}=fe;
   const results=order.map((r,i)=>entrant(r===fe?null:r,i+1,
     r.done?io(r.elapsed):"剩 "+Math.ceil(Ie.length-r.s)+" m")).join("");
   const reward='<div class="finishPrize"><span><i class="coin" aria-hidden="true"></i>完赛奖励 <strong>+'+prizeCoins[rank-1]+' 金币</strong></span>'+
@@ -8056,8 +8289,10 @@ function L0(){
   const details='<div class="eventMeta">'+Ie.name+' · 1 圈<span>'+(record?"刷新个人纪录":"个人最佳 "+io(best.time))+'</span></div>'+
     '<div class="gridList">'+results+'</div><div class="times"><div>漂移积分<b>'+points+'</b></div><div>连击得分<b>'+
     maxChain+'</b></div><div>漂移距离<b>'+Math.round(slideDist)+' m</b></div></div>';
-  Yl("FINISH　/　"+Ie.en,"比赛结算 · "+(rank===1?"冠军！":"第 "+rank+" 名"),details+reward+staminaLine(),
+  const taskLink='<button id="finishTasks"><span>本场漂移 '+drifts+' 次</span><span>每日任务 · <strong id="finishTaskStatus"></strong>  ›</span></button>';
+  Yl("FINISH　/　"+Ie.en,"比赛结算 · "+(rank===1?"冠军！":"第 "+rank+" 名"),details+reward+taskLink+staminaLine(),
     sr("restart","再跑一次")+sr("nextRace","下一赛道",true),true);
+  Zt("finishTasks").onclick=()=>showTasks(()=>showResult(order,rank,record));
   Zt("nextRace").onclick=()=>{
     if(getStamina().points<raceCost){insufficientPower();return}
     stepTrack(1);startMatch();
@@ -8109,7 +8344,7 @@ function D0(){
   window.addEventListener("resize",()=>{
     Re.resize();
     if(ue==="shop")previewShop(0);
-    else if(["menu","guide","match","energy","history","profile","daily"].includes(ue))Re.menu();
+    else if(["menu","guide","match","energy","history","profile","daily","tasks"].includes(ue))Re.menu();
     else Re.chase(fe,ni,0,true);
     Se("full",!!document.fullscreenEnabled&&(ue==="menu"||innerWidth>740));
   });
@@ -8148,7 +8383,20 @@ function N0(dt){
   const input=w0();
   if(rr&&!so&&!input.gas)return;
   so=true;
+  const before=fe.slideDist;
   Zh(fe,Ie,input,dt);
+  // Count distance that actually scored. A held slide counts once, and
+  // brief interruptions in scoring do not split it into multiple drifts.
+  if(fe.slideDist>before){
+    fe.driftGap=0;
+    if(fe.driftMeters<driftTarget){
+      fe.driftMeters+=fe.slideDist-before;
+      if(fe.driftMeters>=driftTarget)fe.drifts++;
+    }
+  }else if(fe.driftMeters>0){
+    fe.driftGap+=dt;
+    if(fe.driftGap+1e-9>=.2)fe.driftMeters=0;
+  }
   for(const driver of ni)$h(driver,Ie,fe,dt);
   if(!fe.done)return;
   if(!rr){L0();return}
