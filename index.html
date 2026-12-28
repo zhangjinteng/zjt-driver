@@ -10637,7 +10637,7 @@ function setShopFilter(filter){
   shopState.filter[kind]=filter;
   showCatalog(kind);
 }
-function showCatalog(kind,sort=shopState.sort[kind]||"default"){
+function showCatalog(kind,sort=shopState.sort[kind]||"cheap"){
   if(shopState.pending)return;
   const isCar=kind==="cars",wallet=readWallet();
   const filter=shopState.filter[kind],owned=ownedIds(kind,wallet);
@@ -10646,12 +10646,13 @@ function showCatalog(kind,sort=shopState.sort[kind]||"default"){
     button.setAttribute("aria-pressed",String(button.dataset.filter===filter));
   }
   const ids=[...prices[kind].keys()].filter(id=>filter==="all"||owned.includes(id)===(filter==="owned"));
-  const options={default:"推荐顺序",cheap:"价格升序",owned:"已拥有优先",...(isCar?{speed:"极速优先",accel:"加速优先",grip:"操控优先"}:{length:"短赛道优先",long:"长赛道优先"})};
+  const options={cheap:"价格升序",expensive:"价格降序",default:"推荐顺序",owned:"已拥有优先",...(isCar?{speed:"极速优先",accel:"加速优先",grip:"操控优先"}:{length:"短赛道优先",long:"长赛道优先"})};
   const select=Zt("shopSort");
   select.replaceChildren(...Object.entries(options).map(([value,name])=>new Option(name,value)));
   select.value=sort;
   const scores=ids.map(id=>{
     if(sort==="cheap")return prices[kind][id];
+    if(sort==="expensive")return -prices[kind][id];
     if(sort==="owned")return owned.includes(id)?0:1;
     if(sort==="default")return prices[kind][id]===0?-1:Number(isCar&&id<6);
     if(isCar)return -tunedCar(id,wallet).stats[["speed","accel","grip"].indexOf(sort)];
