@@ -319,8 +319,6 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #powerTimer{color:#d9dfed;font-size:.8em;margin-left:auto}
 .powerTrack{display:block;height:4px;background:#525c70;transform:skewX(-18deg);mask:repeating-linear-gradient(90deg,#000 0 calc(100%/6 - 2px),transparent calc(100%/6 - 2px) calc(100%/6))}
 #powerFill{display:block;height:100%;background:var(--charge)}
-#start{padding-inline:.7em;white-space:nowrap}
-#start.low{background:#ffc083}
 .raceFee{display:inline-flex;gap:.06em;align-items:center;font-style:italic;font-size:.89em;border-left:1px solid #161d3255;padding-left:.5em}
 .raceFee svg{height:1.24em;width:1em}
 #card .staminaLine{display:flex;align-items:center;justify-content:space-between;gap:.5em;padding:.78em .95em;background:#1b2638;border-left:3px solid var(--acid);color:#e0e6f4;font-variant-numeric:tabular-nums}
@@ -356,9 +354,6 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  .logRow{padding:.53em .8em}
  .logRow svg{width:3em}
  .raceFee{font-size:.9em}
-}
-@media(max-width:940px){
- #start [data-icon=flag]{display:none}
 }
 @media(max-width:760px) and (min-aspect-ratio:1/1){
  #stamina,#historyBtn{height:32px;font-size:11px;padding-inline:10px}
@@ -1135,6 +1130,198 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #card[data-mode=achievements]{--stat:7.6em}
  .careerStat svg{display:none}
 }
+/* The three race modes share a single row in the garage. */
+#startButtons{container-type:inline-size;gap:0}
+#startButtons button{min-width:0;flex:1;padding:0 .45em;font-size:clamp(11px,4.15cqw,24px);letter-spacing:.02em;gap:.32em}
+#startButtons #careerBtn{flex:1.27;font-size:clamp(11px,4.68cqw,26px)}
+#startButtons #start{flex:1.17;border-block:1px solid #ffffff36}
+#start.low:not(.navFocus){color:#ffc38e;background:#493136}
+#start .raceFee{color:var(--acid);padding-left:.26em;border-color:#ffffff50}
+#start.navFocus .raceFee{color:inherit}
+@container (max-width:335px){
+ #startButtons #start .raceFee{display:none}
+ #startButtons #start{flex:1}
+}
+@container (max-width:268px){
+ #careerBtn [data-icon=flag]{display:none}
+}
+#card[data-mode=career]{
+ --pad:1.8em;--g:1.5em;--panel:#1a2539;--soft:#afbed5;--gold:#ffd264;
+ width:min(95vw,65em);max-height:96vh;display:grid;align-items:center;
+ grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);
+ grid-template-areas:"cap total" "title total" "map detail" "map power" "map buttons" "note note";
+ padding:var(--pad);column-gap:var(--g);font-size:clamp(12px,min(1.45vw,2.38vh),18px);
+ background:linear-gradient(118deg,#172138 0%,#0c1423 55%,#121b2c 100%);
+}
+#card[data-mode=career] .cap{grid-area:cap;margin:0 0 .3em}
+#card[data-mode=career] h2{grid-area:title;line-height:1.15;margin:0 0 .55em}
+#card[data-mode=career] #storageNote{grid-area:note;margin:0}
+#tourTotal,#chapterGrade{display:flex;align-items:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tourTotal{grid-area:total;justify-self:end;gap:.45em;color:var(--gold);font-weight:900;font-size:1.18em;font-style:italic}
+#tourTotal span{color:#e2ecfa;border-right:1px solid #ffffff40;padding-right:.94em;margin-right:.46em;font-size:.9em}
+.tourMap{grid-area:map;display:flex;flex-direction:column;align-self:stretch}
+.chapterHeading{display:flex;align-items:center;gap:.8em;background:#22304a;padding:.2em .25em;border-left:3px solid var(--acid)}
+.chapterHeading button{width:2.6em;height:2.6em}
+.chapterHeading svg{stroke-width:3}
+#chapterTitle{font-size:1.32em;font-weight:900;font-style:italic}
+#chapterGrade{color:var(--gold);margin-left:auto;gap:.5em}
+#chapterTabs{display:flex;gap:.3em}
+#chapterTabs button{position:relative;flex:1;height:1.6em}
+#chapterTabs button::before{content:"";width:100%;height:.24em;background:#394968;transform:skewX(-20deg)}
+#chapterTabs button[aria-pressed=true]::before{background:var(--acid)}
+#chapterTabs .pending::after{content:"";position:absolute;right:.24em;top:.22em;border-radius:50%;background:var(--gold);width:.65em;height:.65em;box-shadow:0 0 .4em #ffce61}
+#stageGrid{
+ position:relative;display:grid;flex:1;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;
+ min-height:12em;background:radial-gradient(#a2c5fe22 1px,transparent 1px) center / .85em .85em,#0d1627;
+}
+.road{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#354661;stroke-linejoin:round}
+.road path{vector-effect:non-scaling-stroke;stroke-width:4}
+.road path+path{stroke:var(--acid)}
+#stageGrid button{position:relative;flex-direction:column;gap:0;align-self:stretch;justify-self:center;width:90%;min-width:0}
+#stageGrid em{display:grid;place-items:center;position:relative;font-size:1.42em;line-height:1;font-weight:1000;letter-spacing:.03em;width:2.16em;height:1.83em;background:#2e405f;color:#b6c4db;clip-path:polygon(15% 0,100% 0,100% 80%,85% 100%,0 100%,0 20%)}
+#stageGrid .cleared em{background:#285454;color:#b5ffff}
+#stageGrid .current em{color:var(--acid);background:#425337}
+#stageGrid button[aria-pressed=true] em{background:var(--acid);color:var(--ink)}
+#stageGrid .duel em{background:#743549;color:#ffd4ce}
+#stageGrid .duel small{position:absolute;top:calc(50% - 2.68em);z-index:1;padding:.1em .56em;background:#ff614b;transform:skew(-10deg);font-size:.67em;font-weight:1000;letter-spacing:.08em;color:#111727}
+#stageGrid button[aria-pressed=true]::before{position:absolute;content:"";inset:6% 2%;border:1px solid var(--acid);background:#dfff2310}
+#card #stageGrid button.navFocus{background:#ffffff15;box-shadow:inset 0 0 0 2px white}
+.tinyLock{position:absolute;bottom:.22em;right:.38em;width:.7em;height:.58em;background:#c5d3ea;font-size:.45em}
+.tinyLock:before{content:"";position:absolute;top:-.47em;left:.09em;width:.26em;height:.4em;border:.13em solid #c5d3ea;border-radius:1em 1em 0 0}
+.starGrade{display:inline-flex;align-items:center;gap:.16em;line-height:1;vertical-align:middle}
+.star{display:inline-block;width:1.03em;height:1.03em;flex-shrink:0;background:#526482;clip-path:polygon(50% 0,65% 33%,100% 38%,74% 64%,81% 98%,50% 81%,19% 98%,26% 64%,0 38%,35% 33%)}
+.star.lit,.met .star{background:linear-gradient(#ffea8a,#ffb328)}
+#stageGrid .starGrade{position:absolute;top:calc(50% + 1.86em);font-size:.76em;background:#0d1627}
+#stageGrid button[aria-pressed=true] .tinyLock{background:currentColor}
+#stageGrid button[aria-pressed=true] .tinyLock:before{border-color:currentColor}
+.lootTitle,.goalTitle{display:flex;justify-content:space-between;align-items:center;margin:1em 0 .55em;font-weight:850}
+.lootTitle span,.goalTitle span{color:var(--soft);font-size:.84em;font-weight:600}
+#chestRow{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em}
+#chestRow button{min-width:0;padding:.68em .2em;gap:.42em;text-align:left}
+#card #chestRow button:disabled{background:#1b283e;color:#bccce3}
+#chestRow .chestArt{width:2.34em;height:2em;flex-shrink:0}
+#chestRow .ready{background:#4b3b28;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+#chestRow .claimed .chestArt{color:#7fe8cf}
+.loot{display:flex;gap:.44em;font-size:.68em;margin-top:.42em}
+#stageDetail{grid-area:detail;align-self:start}
+.stageBanner{display:flex;justify-content:space-between;align-items:center;padding:.74em 1.1em;background:repeating-linear-gradient(115deg,transparent 0 14px,#ffffff07 14px 17px),linear-gradient(110deg,#233652 38%,#16505d);border-left:3px solid #71f6ff}
+.stageBanner.showdown{background:linear-gradient(110deg,#562e48,#a03935);border-color:#ff775e}
+.stageBanner>div>span:first-child{color:#dceafa;font-weight:800;letter-spacing:.14em;font-size:.88em}
+.stageBanner strong{display:block;font-size:1.58em;font-weight:950;font-style:italic;margin:.18em 0}
+.stageBanner svg{width:8em;height:5.65em;stroke:#9ffff2;stroke-width:2.2;fill:none;stroke-linejoin:round;filter:drop-shadow(0 0 .4em #47d2d8aa)}
+.stageBanner img{width:5.6em;height:5.6em;clip-path:polygon(20% 0,100% 0,100% 80%,80% 100%,0 100%,0 20%)}
+.tourSpec{margin-top:.74em;display:flex;justify-content:space-between;align-items:center;gap:.4em}
+.tourSpec span{font-size:.91em;color:#d7e3ff}
+.stageTip{font-size:.88em;color:#aabbda;margin-top:.3em}
+.goalTitle{padding-top:.69em;border-top:1px solid #ffffff24;margin:.82em 0 .36em}
+.stageGoals>div,.stageGoals strong,.tourResult>div:first-child{display:flex;align-items:center;gap:.54em}
+.stageGoals>div{background:#ffffff08;color:#e3ecfd;padding:.54em .8em;margin-top:2px;font-variant-numeric:tabular-nums}
+.stageGoals strong{margin-left:auto;font-size:.94em;gap:.36em;color:#ffd466}
+.stageGoals .met{background:#8cbd6818}
+.stageGoals .met strong{color:#dfff77}
+#card[data-mode=career] .staminaLine{grid-area:power;padding:.62em .8em;margin:.72em 0}
+#card[data-mode=career] .actions{grid-area:buttons;margin:0;align-items:stretch}
+#card[data-mode=career] .actions button{height:2.88em;font-size:1em;padding-inline:.67em}
+#card[data-mode=career] #returnHome{width:auto}
+#card[data-mode=career] #returnHome.navFocus{color:var(--ink)}
+#stageHud{color:var(--acid);font-size:.94em;font-weight:850}
+.stageLog{font-size:.82em;color:#ffda80;margin-bottom:.18em}
+.tourResult{grid-area:stats;margin:.5em 0}
+.tourResult>div:first-child{justify-content:space-between;color:#ffdb79;margin-bottom:.46em}
+.tourResult .starGrade{font-size:1.44em}
+.tourResult .stageGoals>div{padding:.34em .65em}
+.tourResult .stageGoals strong{color:inherit}
+.resultLinks:has(>#stageMap){grid-template-columns:repeat(2,1fr)}
+.resultLinks:has(>#stageMap):has(#finishAchievements){grid-template-columns:1fr 1fr 1.4fr}
+@media(max-width:760px) and (orientation:landscape){
+ #card[data-mode=career]{--g:1em;--pad:1em;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);font-size:clamp(10px,1.64vw,12px)}
+ .chapterHeading{gap:.42em}
+ #chestRow button{flex-direction:column;gap:.22em;text-align:center}
+ .loot{margin-top:.22em}
+}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+ #card[data-mode=career]{--pad:1em;font-size:clamp(10px,min(1.63vw,3.14vh),14px);padding-block:.8em;grid-template-areas:"title total" "map detail" "map power" "map buttons" "note note"}
+ #card[data-mode=career] .cap{display:none}
+ #card[data-mode=career] h2{font-size:1.54em;margin-bottom:.34em}
+ #tourTotal{font-size:1em;margin-bottom:.56em}
+ .chapterHeading button{height:2.15em}
+ #stageGrid{min-height:10em}
+ .stageBanner{padding:.47em .85em}
+ .stageBanner strong{font-size:1.42em;margin:.1em 0}
+ .stageBanner :is(img,svg){height:4.45em}
+ .tourSpec,.goalTitle,.lootTitle{margin:.38em 0}
+ .goalTitle{padding-top:.32em}
+ .stageGoals>div{padding:.23em .65em}
+ #card[data-mode=career] .staminaLine{margin:.4em 0;padding:.32em .64em}
+ #card[data-mode=career] .actions button{height:2.6em;min-height:29px}
+ #chestRow button{padding:.45em .12em}
+ .tourResult{margin:0 0 .34em}
+ .tourResult .stageGoals>div{padding:.18em .48em}
+}
+@media(max-aspect-ratio:1/1),(max-width:459px){
+ #card[data-mode=career]{--pad:1.1em;width:min(94vw,32em);grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "map" "detail" "power" "buttons" "note";font-size:clamp(11px,min(3.45vw,1.72vh),16px)}
+ #card[data-mode=career] h2{font-size:1.65em;margin:0 0 .6em}
+ #card[data-mode=career] .cap{display:none}
+ #tourTotal{grid-area:title;font-size:1em;margin-bottom:.96em}
+ .chapterHeading{gap:.4em}
+ #stageGrid{min-height:10.8em}
+ #chestRow button{gap:.35em;padding:.54em .14em}
+ #chestRow .chestArt{width:1.92em;height:1.7em}
+ .loot{font-size:.65em}
+ .stageBanner{margin-top:.87em;padding:.56em .94em}
+ .stageBanner :is(svg,img){height:4.7em}
+ .stageBanner img{width:4.7em}
+ .stageBanner strong{font-size:1.37em;margin:.1em 0}
+ .stageBanner .starGrade{font-size:.86em}
+ .tourSpec,.goalTitle,.lootTitle{margin:.52em 0}
+ .goalTitle{padding-top:.5em}
+ .stageGoals>div{padding:.36em .7em}
+ #card[data-mode=career] .actions button{height:3.04em}
+ #card[data-mode=career] .staminaLine{margin:.5em 0}
+}
+@media(max-height:660px) and (orientation:portrait){
+ #card[data-mode=career]{padding-block:.75em}
+ #stageGrid{min-height:9.9em}
+ .stageBanner{margin-top:.46em}
+ .tourSpec,.goalTitle,.lootTitle{margin:.28em 0}
+ .stageGoals>div{padding:.25em .56em}
+}
+@media(max-width:375px){
+ .stageLog{font-size:.73em}
+ #chestRow .chestArt{width:1.52em}
+}
+.stageLog .starGrade{display:inline-flex;margin:0;overflow:visible}
+#card[data-mode=result]:has(.tourResult){padding-block:1em}
+#card[data-mode=result]:has(.tourResult) :is(.gridList,h2,.actions){margin-block:.4em}
+#card[data-mode=result]:has(.tourResult) .entry{min-height:2.68em}
+@media(min-width:540px) and (max-height:680px) and (min-aspect-ratio:1/1){
+ #card[data-mode=result]:has(.tourResult) .gridList{grid-template-rows:none;align-content:center;margin:0}
+ #card[data-mode=result]:has(.tourResult) :is(h2,.actions){margin-block:.2em}
+ #card[data-mode=result]:has(.tourResult) .entry{min-height:2.48em}
+ #card[data-mode=result]:has(.tourResult) .finishPrize{font-size:.9em;padding:.36em}
+}
+@media(max-height:370px) and (orientation:landscape){
+ #card[data-mode=history]:has(.stageLog){font-size:11px;padding-block:7px}
+ #card[data-mode=history]:has(.stageLog) .raceLog{margin-block:3px}
+ #card[data-mode=history]:has(.stageLog) .logRow{padding-block:.18em;margin-top:2px}
+}
+@media(max-height:620px) and (orientation:portrait){
+ #card[data-mode=career]{padding-block:.68em;max-height:98vh}
+ #card[data-mode=career] h2{margin-bottom:.32em}
+ #stageGrid em{font-size:1.29em}
+ #stageGrid .starGrade{font-size:.69em}
+ #stageGrid .duel small{font-size:.59em}
+ #chestRow button{padding-block:.36em}
+ #card[data-mode=career] .staminaLine{padding-block:.38em}
+ #card[data-mode=result]:has(.tourResult){padding-block:.6em}
+ #card[data-mode=result]:has(.tourResult) .entry{min-height:2.32em}
+ #card[data-mode=result]:has(.tourResult) :is(.tourResult,.actions){margin-block:.26em}
+ #card[data-mode=result]:has(.tourResult) .tourResult .stageGoals>div{padding-block:.23em}
+ #card[data-mode=result]:has(.tourResult) .actions button{height:2.75em}
+ #card[data-mode=history]:has(.stageLog){font-size:12px;padding-block:12px;max-height:96vh}
+ #card[data-mode=history]:has(.stageLog) .logRow{padding-block:.48em}
+}
+
 </style>
 </head><body>
 <div id="loading">
@@ -1192,7 +1379,8 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
   <button id="next" aria-label="下一条赛道" data-icon="right"></button>
  </div>
  <div id="startButtons">
-  <button class="mainBtn" id="start"><span data-icon="flag"></span>开始游戏<span class="raceFee" aria-label="消耗 5 点体力"><svg aria-hidden="true" viewBox="0 0 18 24"><path class="fill" d="M8 1h9l-6 8h6L4 23l3-10H1Z"/></svg>5</span></button>
+  <button class="mainBtn" id="careerBtn"><span data-icon="flag"></span>生涯模式</button>
+  <button class="altBtn" id="start">快速比赛<span class="raceFee" aria-label="消耗 5 点体力"><svg aria-hidden="true" viewBox="0 0 18 24"><path class="fill" d="M8 1h9l-6 8h6L4 23l3-10H1Z"/></svg>5</span></button>
   <button class="altBtn" id="practice">自由练习</button>
  </div>
 </div>
@@ -1204,7 +1392,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 <section id="race" hidden>
  <div id="progress"></div>
  <div id="hudTop"><div id="rank"><span id="pos">4</span><span id="rankSmall"> / 4</span></div><div id="mode" hidden>练习</div>
-  <div id="topInfo"><span id="trackTitle"></span><span id="stopwatch"></span></div>
+  <div id="topInfo"><span id="trackTitle"></span><span id="stopwatch"></span><span id="stageHud" hidden></span></div>
  </div>
  <div id="routeInfo"></div><canvas id="hudMap" width="420" height="380"></canvas>
  <div id="dial">
@@ -7048,26 +7236,47 @@ E("trim",tt,V,[[0,.289],[.335,.289],[.454,.371],[.591,.549],[0,.549]],.019),E("t
 }
 E("trim",it,Y,[[0,.124],[.926,.124],[.926,.084],[0,.076]],.069);let X=(q,x,P)=>[H*q,x,P];B("trim",it,X(.912,.438,-2.03),X(.918,.496,-2.03),X(.934,.489,-1.931),X(.931,.448,-1.931)),B("flat",16757834,X(.921,.459,-2.019),X(.922,.482,-2.019),X(.934,.481,-1.949),X(.934,.461,-1.949)),B("trim",it,X(.887,.635,2.227),X(.886,.762,2.227),X(.96,.785,2.039),X(.961,.727,2.039)),B("brake",ut,X(.895,.704,2.217),X(.895,.745,2.217),X(.96,.772,2.055),X(.96,.747,2.055)),T("trim",tt,H*.774,.105,-2.081,.342,.061,.453),T("trim",tt,H*.801,.103,2.012,.316,.052,.37)}T("trim",at,0,.425,2.275,.488,.175,.033),T("trim",tt,0,.067,-2.13,1.83,.036,.331),T("trim",it,0,.109,-2.134,1.76,.086,.287),T("trim",it,0,.122,2.128,1.78,.054,.266),G((H,V,Y)=>{H.fillStyle="#ffda70",H.fillRect(0,0,V,Y),H.strokeStyle="#19192c",H.lineWidth=7,H.strokeRect(8,8,V-16,Y-16),H.fillStyle="#14192e",H.textAlign="center",H.font="bold 23px Arial",H.fillText("R  \u2022  D    M O T O R S",V/2,38),H.font="900 140px Arial",H.fillText(spec.code.slice(0,3)+m,V/2,156);for(let E of[32,V-32])H.beginPath(),H.arc(E,32,6,0,s),H.fill()},[[-.233,.344,2.294],[.233,.344,2.294],[.233,.505,2.294],[-.233,.505,2.294]]);if(model===0){for(let H of[-1,1]){let V=(y,O,X=.562)=>[H*X,y,O];T("trim",tt,H*.56,.912,1.917,.136,.048,.323),A("trim",at,[V(.912,1.811),V(1.156,1.956),V(1.156,2.106),V(.912,2.031)]),D("trim",tt,V(.909,1.811),V(1.156,1.956),.016,5),D("trim",tt,V(.909,2.031),V(1.156,2.106),.016,5);let Y=[V(1.128,1.843,0),V(1.13,2.125,0),V(1.154,2.141,.987),V(1.16,1.874,.987)],E=Y.map(y=>R(y,[0,.031,0]));for(let y=0;y<4;y++)B("trim",tt,Y[y],E[y],E[(y+1)%4],Y[(y+1)%4]);A("trim",it,Y),A("trim",3685962,E),D("trim",it,E[1],E[2],.012,5),A("trim",tt,[V(1.109,1.866,.987),V(1.104,2.149,.987),V(1.213,2.178,.987),V(1.228,1.93,.987),V(1.169,1.84,.987)]),A("paint",ut,[V(1.126,1.91,.989),V(1.116,2.147,.989),V(1.131,2.154,.989),V(1.152,1.935,.989)])}}else{}
 }
-K(n);let ee=[],Dt=new ge,kt=(H,V,Y)=>[H,a(Y)*V,r(Y)*V],W=(H,V,Y,E,y,O,X=32)=>{for(let q=0;q<X;q++){let x=q/X*s,P=(q+1)/X*s;B(H,V,kt(Y,E,x),kt(y,O,x),kt(y,O,P),kt(Y,E,P))}};W("trim",1118749,-.148,.31,-.125,.355),W("trim",1974315,-.125,.355,.112,.355),W("trim",2171181,.112,.355,.146,.327),W("trim",1250331,.146,.327,.148,.271),W("trim",2698295,.149,.317,.149,.311);for(let H of[-.073,-.026,.026,.073])W("trim",it,H-.006,.356,H+.006,.356);for(let H=0;H<32;H++){let V=H/32*s;for(let Y of[-1,1])B("trim",it,kt(.09*Y,.3556,V),kt(.131*Y,.352,V+.082),kt(.131*Y,.352,V+.102),kt(.09*Y,.3556,V+.024))}W("chrome",14014171,.149,.273,.155,.256),W("chrome",9212320,.155,.256,.114,.246),W("trim",1710627,.114,.246,.044,.246),W("trim",it,.044,.246,.044,0),W("chrome",6579829,.063,.219,.063,.06);for(let H=0;H<20;H++){let V=H/20*s;B("trim",it,kt(.066,.19,V-.036),kt(.066,.19,V+.036),kt(.066,.203,V+.036),kt(.066,.203,V-.036))}const spokes=spec.spokes??[6,5,10,8,6,9][model];for(let H=0;H<spokes;H++){let V=H/spokes*s,Y=kt(.135,.055,V-.38),E=kt(.135,.055,V+.31),y=kt(.138,.25,V+.052),O=kt(.138,.25,V-.159),X=[Y,E,y,O];B(rally?"flat":"chrome",spec.rims??[16772051,0x665f5d,0xecece7,0xbcbccc,0x424f5e,0xffb94d][model],...X);for(let q=0;q<4;q++){let x=X[q],P=X[(q+1)%4];B("trim",9335130,x,P,R(P,[-.034,0,0]),R(x,[-.034,0,0]))}B("trim",it,kt(.141,.037,V-.19),kt(.141,.037,V+.19),kt(.141,.055,V+.19),kt(.141,.055,V-.19))}D("chrome",rally?0xffb42e:13283983,[.11,0,0],[.1355,0,0],.071,12,.061,!0),D("trim",tt,[.136,0,0],[.151,0,0],.034,12,.033,!0),K(Dt);for(let H of[-1,1])for(let V of Lt){let Y=new ge,E=Dt.clone();e.add(Y),Y.position.set(H*.853*spec.width,Ft,V*spec.length),E.scale.x=H,Y.add(E),T("trim",16067097,H*.09,.033,.165,.046,.164,.067),K(Y),ee.push({steerAxis:Y,spin:E,front:V<0})}let _e=n.getObjectByName("flare");function Ht({steer:H=0,roll:V=0,pitch:Y=0,travel:E=0,brake:y=!1,boost:O=!1}={}){n.rotation.set(Y,0,V);for(let X of ee)X.front&&(X.steerAxis.rotation.y=H),X.spin.rotation.x=-E/Ft;M.brake.color.setHex(y?16755876:15405087),_e.visible=!!O,O&&(_e.scale.z=.89+.14*r(E*4.8)+.18*r(E*2.3),_e.position.z=2.381*(1-_e.scale.z))}Ht();function Gt(H){d.set(H)}return{root:e,update:Ht,repaint:Gt}}var Me=(i,t,e)=>Math.max(t,Math.min(e,i)),bn=(i,t,e,n)=>t+(i-t)*Math.exp(-e*n);function Yh(){return{s:-44,x:0,v:0,a:0,steer:0,slip:0,turn:0,rev:0,lock:0,dir:0,travel:0,points:0,chain:0,combo:0,chainTime:0,banked:0,scoreLife:0,fuel:28,boost:!1,impact:0,wall:0,brake:!1,smoke:0,throttle:0,gear:1,shift:0,slide:0,slideTime:0,slideDist:0,maxChain:0,elapsed:0,done:!1}}function Pl(i){i.chain>1&&(i.banked=Math.floor(i.chain),i.maxChain=Math.max(i.maxChain,i.banked),i.scoreLife=1.45,i.points+=i.banked),i.chain=0,i.combo=0,i.chainTime=0,i.slideTime=0}function Zh(i,t,e,n){
+K(n);let ee=[],Dt=new ge,kt=(H,V,Y)=>[H,a(Y)*V,r(Y)*V],W=(H,V,Y,E,y,O,X=32)=>{for(let q=0;q<X;q++){let x=q/X*s,P=(q+1)/X*s;B(H,V,kt(Y,E,x),kt(y,O,x),kt(y,O,P),kt(Y,E,P))}};W("trim",1118749,-.148,.31,-.125,.355),W("trim",1974315,-.125,.355,.112,.355),W("trim",2171181,.112,.355,.146,.327),W("trim",1250331,.146,.327,.148,.271),W("trim",2698295,.149,.317,.149,.311);for(let H of[-.073,-.026,.026,.073])W("trim",it,H-.006,.356,H+.006,.356);for(let H=0;H<32;H++){let V=H/32*s;for(let Y of[-1,1])B("trim",it,kt(.09*Y,.3556,V),kt(.131*Y,.352,V+.082),kt(.131*Y,.352,V+.102),kt(.09*Y,.3556,V+.024))}W("chrome",14014171,.149,.273,.155,.256),W("chrome",9212320,.155,.256,.114,.246),W("trim",1710627,.114,.246,.044,.246),W("trim",it,.044,.246,.044,0),W("chrome",6579829,.063,.219,.063,.06);for(let H=0;H<20;H++){let V=H/20*s;B("trim",it,kt(.066,.19,V-.036),kt(.066,.19,V+.036),kt(.066,.203,V+.036),kt(.066,.203,V-.036))}const spokes=spec.spokes??[6,5,10,8,6,9][model];for(let H=0;H<spokes;H++){let V=H/spokes*s,Y=kt(.135,.055,V-.38),E=kt(.135,.055,V+.31),y=kt(.138,.25,V+.052),O=kt(.138,.25,V-.159),X=[Y,E,y,O];B(rally?"flat":"chrome",spec.rims??[16772051,0x665f5d,0xecece7,0xbcbccc,0x424f5e,0xffb94d][model],...X);for(let q=0;q<4;q++){let x=X[q],P=X[(q+1)%4];B("trim",9335130,x,P,R(P,[-.034,0,0]),R(x,[-.034,0,0]))}B("trim",it,kt(.141,.037,V-.19),kt(.141,.037,V+.19),kt(.141,.055,V+.19),kt(.141,.055,V-.19))}D("chrome",rally?0xffb42e:13283983,[.11,0,0],[.1355,0,0],.071,12,.061,!0),D("trim",tt,[.136,0,0],[.151,0,0],.034,12,.033,!0),K(Dt);for(let H of[-1,1])for(let V of Lt){let Y=new ge,E=Dt.clone();e.add(Y),Y.position.set(H*.853*spec.width,Ft,V*spec.length),E.scale.x=H,Y.add(E),T("trim",16067097,H*.09,.033,.165,.046,.164,.067),K(Y),ee.push({steerAxis:Y,spin:E,front:V<0})}let _e=n.getObjectByName("flare");function Ht({steer:H=0,roll:V=0,pitch:Y=0,travel:E=0,brake:y=!1,boost:O=!1}={}){n.rotation.set(Y,0,V);for(let X of ee)X.front&&(X.steerAxis.rotation.y=H),X.spin.rotation.x=-E/Ft;M.brake.color.setHex(y?16755876:15405087),_e.visible=!!O,O&&(_e.scale.z=.89+.14*r(E*4.8)+.18*r(E*2.3),_e.position.z=2.381*(1-_e.scale.z))}Ht();function Gt(H){d.set(H)}return{root:e,update:Ht,repaint:Gt}}var Me=(i,t,e)=>Math.max(t,Math.min(e,i)),bn=(i,t,e,n)=>t+(i-t)*Math.exp(-e*n);function Yh(){return{s:-44,x:0,v:0,a:0,steer:0,slip:0,turn:0,rev:0,lock:0,dir:0,travel:0,points:0,chain:0,combo:0,chainTime:0,banked:0,scoreLife:0,fuel:28,boost:!1,
+  boosts:0,boostTime:0,boostCounted:false,hits:0,topSpeed:0,
+  impact:0,wall:0,brake:!1,smoke:0,throttle:0,gear:1,shift:0,slide:0,slideTime:0,slideDist:0,maxChain:0,elapsed:0,done:!1}}function Pl(i){i.chain>1&&(i.banked=Math.floor(i.chain),i.maxChain=Math.max(i.maxChain,i.banked),i.scoreLife=1.45,i.points+=i.banked),i.chain=0,i.combo=0,i.chainTime=0,i.slideTime=0}function Zh(i,t,e,n){
 if(i.done)return;
 const spec=i.spec||carSpecs[oe.car]||carSpecs[0];
 let{gas:s,brake:r,hand:a,boost:o,assist:l}=e,c=e.steer,h=i.v;i.elapsed+=n;let u=t.sample(i.s),d=t.sample(i.s+Math.max(4,i.v*.32)),m=-u.k,v=-(.48*u.k+.52*d.k);i.steer=bn(i.steer,c,(c?7.9:10)*spec.response,n),i.impact=Math.max(0,i.impact-n*2.3),i.wall=Math.max(0,i.wall-n),i.scoreLife=Math.max(0,i.scoreLife-n),a&&i.v>9&&Math.abs(i.steer)>.26&&(!i.dir||i.dir*i.steer<-.64||i.lock<=0)&&(i.dir=Math.sign(i.steer),i.lock=.42),i.dir&&a&&i.dir*c>=0&&i.v>9?i.lock=.34:i.lock=Math.max(0,i.lock-n*(i.dir*c<0?1.9:1)),(!i.lock||i.v<7)&&(i.dir=0);let p=i.dir?Me((i.v-7)/9,0,1):0;i.slide=bn(i.slide,p,i.dir?6*(spec.driftRate??1):4.6,n),i.slip=bn(i.slip,i.dir*(.32+.28*Math.abs(i.steer)+.14*Math.min(1,Math.abs(v)*70))*p,i.dir?5.8:5.2,n),i.brake=r||a,i.boost=o&&i.fuel>.25&&i.v>4&&!r&&!a&&i.wall<.08,i.throttle=s||i.boost?1:0,i.boost&&(i.fuel=Math.max(0,i.fuel-32*n));
+// Count one sustained burst per press. Blocked input and dry taps do not count.
+if(!o)i.boostCounted=false;
+if(!i.boost)i.boostTime=0;
+else if(!i.boostCounted){
+  i.boostTime+=n;
+  if(i.boostTime+1e-9>=.15){i.boosts++;i.boostCounted=true}
+}
 // Phase in taller gearing above 70% of factory top speed. At the new limit
 // resistance matches the factory limit, without changing low-speed launches.
 const gearing=spec.speedFactor??1;
 const roadSpeed=h/(1+(gearing-1)*Me((h*gearing/spec.speed-.7)/.3,0,1));
 let f=Math.abs(v)*h*h,L=Me(Math.sqrt(24/Math.max(.004,Math.abs(v))),22,37),
     R=(s||i.boost?spec.accel-spec.drag*roadSpeed:-1.6)-.0023*roadSpeed*roadSpeed+(i.boost?16:0),w=r?-22:R;
-if(i.wall>.26&&(w=Math.min(w,-3)),a){let xt=i.dir?2.5+.88*Math.max(0,h-L)+(i.lock>.35?4:0):15;w=Math.min(w,(s&&i.dir?(L-h)*1.5:0)-xt)}else l&&!i.boost&&f>21&&h>23&&(w=Math.min(w,-Math.min(11,(f-21)*.36)));i.v=Me(h+n*(w-5*u.grade),0,spec.speed+11),!i.boost&&i.v>spec.speed&&(i.v=Math.max(spec.speed,i.v-13*n));let U=Me(i.v/38,0,1),k=l?.58:.2,B=(i.steer*(1-.39*i.slide)+i.dir*.58*i.slide)*(.84-.32*U+.28*i.slide)*spec.grip,A=-(l?2.42:1.43)*i.a*(1-.3*i.slide),T=l?-.026*i.x*(1-Math.abs(i.steer)*.85):0,D=k*v*i.v+B+A+T,K=Math.min(1.44,(21*spec.grip+10.8*i.slide)/Math.max(i.v,1));D=Me(D,-K,K)*Me(i.v/6,0,1),i.turn=bn(i.turn,D,i.dir?7.4:10,n);let G=i.v*Math.cos(i.a)/Math.max(.65,1-m*i.x)*n;i.s+=G,i.travel+=i.v*n,i.x+=Math.sin(i.a)*i.v*n,i.a=Me(i.a+i.turn*n-m*G,-.78,.78),i.v<3&&(i.a=bn(i.a,0,4,n));let tt=t.half-.84*spec.width-1.62*spec.length*Math.abs(Math.sin(i.a+i.slip));if(Math.abs(i.x)>tt){let xt=Math.sign(i.x),st=Math.max(0,xt*Math.sin(i.a)*i.v);i.wall<=0&&st>1.15&&(i.v*=Me(.68-st*.014,.46,.68),i.impact=Me(st*.095,.18,1),i.wall=.55,i.chain*=.45,Pl(i)),i.x=xt*(tt-.055),i.a=-xt*(.065+Math.min(.11,st*.012)),i.turn*=.15,i.dir=0,i.lock=0,i.slip*=.6,i.slide*=.55}let it=Math.abs(i.slip);if(i.smoke=Me((it-.09)*1.9,0,1)*Me(i.v/14,0,1),i.v>9&&it>.17&&i.wall<=0){let xt=n*i.v*it*(2.3+Math.min(1.6,Math.abs(m)*88));i.slideTime+=n,i.slideDist+=i.v*n,i.chainTime=1.35,i.combo=1+Math.min(4,Math.floor(i.slideTime/1.55)),i.chain+=xt*i.combo*2,i.fuel=Math.min(100,i.fuel+xt*.38*(spec.driftRate??1))}else i.chainTime>0&&(i.chainTime-=n)<=0&&Pl(i);i.shift=Math.max(0,i.shift-n);let at=1+[10,19,28,37,46].filter(xt=>i.v>xt+(i.gear>Math.round(xt/9)?-1:0)).length;i.gear!==at&&(i.gear=at,i.shift=.14),i.rev=bn(i.rev,Me(.2+(i.v-(i.gear-1)*9)*.06+i.throttle*.14+i.slide*.12,.13,1),11,n),i.s>=t.length&&(i.done=!0,Pl(i))}function Jh(i){return[-4.1,3.9,-2].map((t,e)=>({i:e,s:-34+e*10,x:t,home:t,v:0,travel:0,a:0,cool:0,done:!1,elapsed:0}))}function $h(i,t,e,n){if(i.done){i.s+=n*i.v,i.travel+=n*i.v;return}i.elapsed+=n,i.cool=Math.max(0,i.cool-n);let s=41.8+i.i*1.8+(t.paceTier??t.id)*.75;for(let l=0;l<6;l++){let c=Math.abs(t.sample(i.s+l*13).k);s=Math.min(s,Math.sqrt((16.5+i.i*1.42+(t.paceTier??t.id)*.74)/Math.max(.004,c)+l*255))}s*=i.pace??1;let r=Math.sin(i.s*.018+i.i*3)*.77+Math.sin(i.s*.052+i.i)*.52,a=i.home+r;Math.abs(e.s-i.s)<13&&Math.abs(e.x-a)<2.4&&(a=Me(e.x+(i.x>=e.x?2.7:-2.7),-5.5,5.5));let o=i.x;if(i.x=bn(i.x,a,1.8,n),i.a=bn(i.a,Math.atan2((i.x-o)/n,Math.max(9,i.v)),6,n),i.v+=Me(s-i.v,-15*n,(11.3+i.i*.78-i.v*.095)*n*(i.launch??1)),i.s+=n*i.v,i.travel+=n*i.v,Math.abs(e.s-i.s)<4.25&&Math.abs(e.x-i.x)<1.94&&i.cool===0&&!e.done){let l=e.x>=i.x?1:-1;i.x=Me(i.x-l*.68,-5.9,5.9),e.x=Me(e.x+l*.4,-6.1,6.1),e.a=l*.082,e.impact=Math.max(e.impact,.24),e.v*=.92,i.v*=.92,i.cool=.64}i.s>=t.length&&(i.done=!0)}var Ll=Math.PI/180;function S0(){let i=kn(256,256,(e,n,s)=>{e.filter="blur(12px)",e.fillStyle="#04081799",e.fillRect(25,24,208,217),e.filter="blur(5px)",e.fillStyle="#070817ee",e.fillRect(39,33,178,193)}),t=new ce(new Fn(3.18,5.94),new Ee({map:i,transparent:!0,opacity:.95,depthWrite:!1,polygonOffset:!0,polygonOffsetFactor:-1}));return t.rotation.x=-Math.PI/2,t.position.y=.012,t.renderOrder=2,t}function b0(){return kn(128,128,(i,t,e)=>{let n=i.createRadialGradient(64,64,0,64,64,64);for(let[s,r]of[[0,1],[.14,.6],[.42,.16],[1,0]])n.addColorStop(s,"rgba(255,255,255,"+r+")");i.fillStyle=n,i.fillRect(0,0,t,e)})}function T0(i,t,e,model=0){const spec=carSpecs[model],shadow=S0();shadow.scale.set(spec.width,spec.length,1);let n=qh(i,t,model),s=new ge,r=new ge;s.add(r),r.add(n.root,shadow);let a=[];for(let o of[-1,1]){let l=new Qi(new gi({map:e,color:16725793,transparent:!0,opacity:.32,blending:Bn,depthWrite:!1}));l.position.set(o*.61*spec.width,.74,2.36*spec.length),l.scale.set(1.75,1.15,1),r.add(l),a.push(l)}return{...n,pivot:s,turn:r,flares:a}}function Dl(i,t,e,n=!1){let s=t.sample(e.s);i.pivot.position.set(...Ut(s,e.x,.036)),i.pivot.rotation.set(Math.atan(s.grade),s.yaw,0,"YXZ"),i.turn.rotation.y=-e.a-(e.slip||0),i.update({steer:n?-.27:Me(-(e.steer||0)*.34+(e.slip||0)*.84,-.53,.53),roll:-(e.turn||0)*.039,pitch:e.brake?-.018:e.boost?.027:.004,travel:e.travel,brake:!!e.brake,boost:!!e.boost});for(let r of i.flares)r.material.opacity=e.brake?.98:t.night?.42:.11}var Ul=class{constructor(t){let e=kn(128,128,s=>{let r=s.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,"#ffffffce"),r.addColorStop(.47,"#ffffff72"),r.addColorStop(1,"#ffffff00"),s.fillStyle=r,s.fillRect(0,0,128,128)});this.dots=Array.from({length:46},()=>{let s=new Qi(new gi({map:e,depthWrite:!1,transparent:!0}));return s.visible=!1,t.add(s),s}),this.part=0,this.max=900,this.buf=new He(new Float32Array(this.max*18),3),this.buf.setUsage(ol);let n=new Ae;n.setAttribute("position",this.buf),this.mesh=new ce(n,new Ee({side:ye,transparent:!0,depthWrite:!1,color:461080,opacity:.62,polygonOffset:!0,polygonOffsetFactor:-2})),this.mesh.renderOrder=1,this.mesh.frustumCulled=!1,t.add(this.mesh),this.clear()}clear(){this.i=0,this.last=null,this.mesh.geometry.setDrawRange(0,0);for(let t of this.dots)t.visible=!1}update(t,e,n){for(let a of this.dots)if(a.visible){if(a.life-=n,a.life<=0){a.visible=!1;continue}a.position.y+=n*.87,a.position.x+=a.vx*n,a.position.z+=a.vz*n,a.scale.setScalar(.86+(1-a.life/.86)*2.9),a.material.opacity=a.str*a.life*.61}if(e.smoke<.05||e.v<4){this.last=null;return}if(this.last&&Math.abs(e.s-this.last.s)<.5)return;let s=e.a+e.slip,r=[];for(let a=0;a<2;a++){let o=a===0?-1:1,l=e.s-1.405*Math.cos(s)-o*.85*Math.sin(s),c=t.sample(l),h=e.x-1.405*Math.sin(s)+o*.85*Math.cos(s),u=Ut(c,h-.13,.033),d=Ut(c,h+.13,.033);if(r.push([u,d]),this.last){let[v,M]=this.last.endpoints[a];this.buf.array.set([...u,...d,...M,...v,...u,...M],this.i%this.max*18),this.i++,this.mesh.geometry.setDrawRange(0,Math.min(this.max,this.i)*6),this.buf.needsUpdate=!0}let m=this.dots[this.part++%this.dots.length];m.visible=!0,m.life=.86,m.str=e.smoke,m.material.color.set(t.night?11516159:16776696),m.material.rotation=Math.random()*Math.PI,m.vx=o*c.rx*1.2,m.vz=o*c.rz*1.2,m.position.set(...Ut(c,h+(Math.random()-.5)*.62,.19+Math.random()*.18,-.22)),m.scale.setScalar(.82),m.material.opacity=e.smoke*.52}this.last={s:e.s,endpoints:r}}},Qa=class{constructor(t,e){this.renderer=new Ka({canvas:t,alpha:!1,antialias:!0,powerPreference:"high-performance"}),this.cam=new Ve(56,1,.13,850),this.scene=new Ds;let n=b0();this.cars=[T0(e,carSpecs[0].code.slice(-2),n,0)];this.aiCars=[];this.playerCars=[this.cars[0]];this.flareMap=n;for(let{pivot:s}of this.cars)this.scene.add(s);this.trails=new Ul(this.scene),this.detail=1,this.resize(),this.context=0,this.view=0,this.clock=0}resize(){this.w=innerWidth,this.h=innerHeight,this.ratio=this.w/this.h,this.cam.aspect=this.ratio;let t=Math.min(devicePixelRatio||1,Math.sqrt(215e4/(this.w*this.h)),2);this.renderer.setPixelRatio(t*this.detail),this.renderer.setSize(this.w,this.h,!1),this.cam.updateProjectionMatrix()}load(t){if(this.group){this.scene.remove(this.group);let e=new Set,n=new Set,s=new Set;this.group.traverse(r=>{r.geometry&&n.add(r.geometry);for(let a of[].concat(r.material||[]))a.map&&s.add(a.map),e.add(a)});for(let r of[...n,...e,...s])r.dispose();this.sky.material.uniforms.uTex.value.dispose(),this.renderer.renderLists.dispose()}this.c=t,this.trails.clear(),this.group=Wh(t.id),this.sky=Hh(t.id),this.scene.fog=new Ls(...t.fog);
+if(i.wall>.26&&(w=Math.min(w,-3)),a){let xt=i.dir?2.5+.88*Math.max(0,h-L)+(i.lock>.35?4:0):15;w=Math.min(w,(s&&i.dir?(L-h)*1.5:0)-xt)}else l&&!i.boost&&f>21&&h>23&&(w=Math.min(w,-Math.min(11,(f-21)*.36)));i.v=Me(h+n*(w-5*u.grade),0,spec.speed+11),!i.boost&&i.v>spec.speed&&(i.v=Math.max(spec.speed,i.v-13*n));let U=Me(i.v/38,0,1),k=l?.58:.2,B=(i.steer*(1-.39*i.slide)+i.dir*.58*i.slide)*(.84-.32*U+.28*i.slide)*spec.grip,A=-(l?2.42:1.43)*i.a*(1-.3*i.slide),T=l?-.026*i.x*(1-Math.abs(i.steer)*.85):0,D=k*v*i.v+B+A+T,K=Math.min(1.44,(21*spec.grip+10.8*i.slide)/Math.max(i.v,1));D=Me(D,-K,K)*Me(i.v/6,0,1),i.turn=bn(i.turn,D,i.dir?7.4:10,n);let G=i.v*Math.cos(i.a)/Math.max(.65,1-m*i.x)*n;i.s+=G,i.travel+=i.v*n,i.x+=Math.sin(i.a)*i.v*n,i.a=Me(i.a+i.turn*n-m*G,-.78,.78),i.v<3&&(i.a=bn(i.a,0,4,n));let tt=t.half-.84*spec.width-1.62*spec.length*Math.abs(Math.sin(i.a+i.slip));if(Math.abs(i.x)>tt){let xt=Math.sign(i.x),st=Math.max(0,xt*Math.sin(i.a)*i.v);i.wall<=0&&st>1.15&&(i.hits++,i.v*=Me(.68-st*.014,.46,.68),i.impact=Me(st*.095,.18,1),i.wall=.55,i.chain*=.45,Pl(i)),i.x=xt*(tt-.055),i.a=-xt*(.065+Math.min(.11,st*.012)),i.turn*=.15,i.dir=0,i.lock=0,i.slip*=.6,i.slide*=.55}
+i.topSpeed=Math.max(i.topSpeed,Math.round(i.v*3.6));
+let it=Math.abs(i.slip);if(i.smoke=Me((it-.09)*1.9,0,1)*Me(i.v/14,0,1),i.v>9&&it>.17&&i.wall<=0){let xt=n*i.v*it*(2.3+Math.min(1.6,Math.abs(m)*88));i.slideTime+=n,i.slideDist+=i.v*n,i.chainTime=1.35,i.combo=1+Math.min(4,Math.floor(i.slideTime/1.55)),i.chain+=xt*i.combo*2,i.fuel=Math.min(100,i.fuel+xt*.38*(spec.driftRate??1))}else i.chainTime>0&&(i.chainTime-=n)<=0&&Pl(i);i.shift=Math.max(0,i.shift-n);let at=1+[10,19,28,37,46].filter(xt=>i.v>xt+(i.gear>Math.round(xt/9)?-1:0)).length;i.gear!==at&&(i.gear=at,i.shift=.14),i.rev=bn(i.rev,Me(.2+(i.v-(i.gear-1)*9)*.06+i.throttle*.14+i.slide*.12,.13,1),11,n),i.s>=t.length&&(i.done=!0,Pl(i))}
+function Jh(track,count=3){
+  // A duel starts side by side. Group races retain the staggered grid.
+  return [-4.1,3.9,-2].slice(0,count).map((x,i)=>({
+    i,s:count===1?-44:-34+i*10,x,home:x,v:0,travel:0,a:0,cool:0,done:false,elapsed:0
+  }));
+}
+function $h(i,t,e,n){if(i.done){i.s+=n*i.v,i.travel+=n*i.v;return}i.elapsed+=n,i.cool=Math.max(0,i.cool-n);let s=41.8+i.i*1.8+(t.paceTier??t.id)*.75;for(let l=0;l<6;l++){let c=Math.abs(t.sample(i.s+l*13).k);s=Math.min(s,Math.sqrt((16.5+i.i*1.42+(t.paceTier??t.id)*.74)/Math.max(.004,c)+l*255))}s*=i.pace??1;let r=Math.sin(i.s*.018+i.i*3)*.77+Math.sin(i.s*.052+i.i)*.52,a=i.home+r;Math.abs(e.s-i.s)<13&&Math.abs(e.x-a)<2.4&&(a=Me(e.x+(i.x>=e.x?2.7:-2.7),-5.5,5.5));let o=i.x;if(i.x=bn(i.x,a,1.8,n),i.a=bn(i.a,Math.atan2((i.x-o)/n,Math.max(9,i.v)),6,n),i.v+=Me(s-i.v,-15*n,(11.3+i.i*.78-i.v*.095)*n*(i.launch??1)),i.s+=n*i.v,i.travel+=n*i.v,Math.abs(e.s-i.s)<4.25&&Math.abs(e.x-i.x)<1.94&&i.cool===0&&!e.done){let l=e.x>=i.x?1:-1;i.x=Me(i.x-l*.68,-5.9,5.9),e.x=Me(e.x+l*.4,-6.1,6.1),e.a=l*.082,e.impact=Math.max(e.impact,.24),e.v*=.92,i.v*=.92,i.cool=.64}i.s>=t.length&&(i.done=!0)}var Ll=Math.PI/180;function S0(){let i=kn(256,256,(e,n,s)=>{e.filter="blur(12px)",e.fillStyle="#04081799",e.fillRect(25,24,208,217),e.filter="blur(5px)",e.fillStyle="#070817ee",e.fillRect(39,33,178,193)}),t=new ce(new Fn(3.18,5.94),new Ee({map:i,transparent:!0,opacity:.95,depthWrite:!1,polygonOffset:!0,polygonOffsetFactor:-1}));return t.rotation.x=-Math.PI/2,t.position.y=.012,t.renderOrder=2,t}function b0(){return kn(128,128,(i,t,e)=>{let n=i.createRadialGradient(64,64,0,64,64,64);for(let[s,r]of[[0,1],[.14,.6],[.42,.16],[1,0]])n.addColorStop(s,"rgba(255,255,255,"+r+")");i.fillStyle=n,i.fillRect(0,0,t,e)})}function T0(i,t,e,model=0){const spec=carSpecs[model],shadow=S0();shadow.scale.set(spec.width,spec.length,1);let n=qh(i,t,model),s=new ge,r=new ge;s.add(r),r.add(n.root,shadow);let a=[];for(let o of[-1,1]){let l=new Qi(new gi({map:e,color:16725793,transparent:!0,opacity:.32,blending:Bn,depthWrite:!1}));l.position.set(o*.61*spec.width,.74,2.36*spec.length),l.scale.set(1.75,1.15,1),r.add(l),a.push(l)}return{...n,pivot:s,turn:r,flares:a}}function Dl(i,t,e,n=!1){let s=t.sample(e.s);i.pivot.position.set(...Ut(s,e.x,.036)),i.pivot.rotation.set(Math.atan(s.grade),s.yaw,0,"YXZ"),i.turn.rotation.y=-e.a-(e.slip||0),i.update({steer:n?-.27:Me(-(e.steer||0)*.34+(e.slip||0)*.84,-.53,.53),roll:-(e.turn||0)*.039,pitch:e.brake?-.018:e.boost?.027:.004,travel:e.travel,brake:!!e.brake,boost:!!e.boost});for(let r of i.flares)r.material.opacity=e.brake?.98:t.night?.42:.11}var Ul=class{constructor(t){let e=kn(128,128,s=>{let r=s.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,"#ffffffce"),r.addColorStop(.47,"#ffffff72"),r.addColorStop(1,"#ffffff00"),s.fillStyle=r,s.fillRect(0,0,128,128)});this.dots=Array.from({length:46},()=>{let s=new Qi(new gi({map:e,depthWrite:!1,transparent:!0}));return s.visible=!1,t.add(s),s}),this.part=0,this.max=900,this.buf=new He(new Float32Array(this.max*18),3),this.buf.setUsage(ol);let n=new Ae;n.setAttribute("position",this.buf),this.mesh=new ce(n,new Ee({side:ye,transparent:!0,depthWrite:!1,color:461080,opacity:.62,polygonOffset:!0,polygonOffsetFactor:-2})),this.mesh.renderOrder=1,this.mesh.frustumCulled=!1,t.add(this.mesh),this.clear()}clear(){this.i=0,this.last=null,this.mesh.geometry.setDrawRange(0,0);for(let t of this.dots)t.visible=!1}update(t,e,n){for(let a of this.dots)if(a.visible){if(a.life-=n,a.life<=0){a.visible=!1;continue}a.position.y+=n*.87,a.position.x+=a.vx*n,a.position.z+=a.vz*n,a.scale.setScalar(.86+(1-a.life/.86)*2.9),a.material.opacity=a.str*a.life*.61}if(e.smoke<.05||e.v<4){this.last=null;return}if(this.last&&Math.abs(e.s-this.last.s)<.5)return;let s=e.a+e.slip,r=[];for(let a=0;a<2;a++){let o=a===0?-1:1,l=e.s-1.405*Math.cos(s)-o*.85*Math.sin(s),c=t.sample(l),h=e.x-1.405*Math.sin(s)+o*.85*Math.cos(s),u=Ut(c,h-.13,.033),d=Ut(c,h+.13,.033);if(r.push([u,d]),this.last){let[v,M]=this.last.endpoints[a];this.buf.array.set([...u,...d,...M,...v,...u,...M],this.i%this.max*18),this.i++,this.mesh.geometry.setDrawRange(0,Math.min(this.max,this.i)*6),this.buf.needsUpdate=!0}let m=this.dots[this.part++%this.dots.length];m.visible=!0,m.life=.86,m.str=e.smoke,m.material.color.set(t.night?11516159:16776696),m.material.rotation=Math.random()*Math.PI,m.vx=o*c.rx*1.2,m.vz=o*c.rz*1.2,m.position.set(...Ut(c,h+(Math.random()-.5)*.62,.19+Math.random()*.18,-.22)),m.scale.setScalar(.82),m.material.opacity=e.smoke*.52}this.last={s:e.s,endpoints:r}}},Qa=class{constructor(t,e){this.renderer=new Ka({canvas:t,alpha:!1,antialias:!0,powerPreference:"high-performance"}),this.cam=new Ve(56,1,.13,850),this.scene=new Ds;let n=b0();this.cars=[T0(e,carSpecs[0].code.slice(-2),n,0)];this.aiCars=Object.create(null);this.playerCars=[this.cars[0]];this.flareMap=n;for(let{pivot:s}of this.cars)this.scene.add(s);this.trails=new Ul(this.scene),this.detail=1,this.resize(),this.context=0,this.view=0,this.clock=0}resize(){this.w=innerWidth,this.h=innerHeight,this.ratio=this.w/this.h,this.cam.aspect=this.ratio;let t=Math.min(devicePixelRatio||1,Math.sqrt(215e4/(this.w*this.h)),2);this.renderer.setPixelRatio(t*this.detail),this.renderer.setSize(this.w,this.h,!1),this.cam.updateProjectionMatrix()}load(t){if(this.group){this.scene.remove(this.group);let e=new Set,n=new Set,s=new Set;this.group.traverse(r=>{r.geometry&&n.add(r.geometry);for(let a of[].concat(r.material||[]))a.map&&s.add(a.map),e.add(a)});for(let r of[...n,...e,...s])r.dispose();this.sky.material.uniforms.uTex.value.dispose(),this.renderer.renderLists.dispose()}this.c=t,this.trails.clear(),this.group=Wh(t.id),this.sky=Hh(t.id),this.scene.fog=new Ls(...t.fog);
     const scenery=t.build(t);
     this.rotors=scenery.userData.rotors||[];
     this.group.add(Gh(t),this.sky,scenery);
     this.scene.add(this.group);
   }
   selectRivals(racers){
+    while(this.cars.length>racers.length+1)this.scene.remove(this.cars.pop().pivot);
     for(const [slot,driver] of racers.entries()){
       const index=slot+1, previous=this.cars[index];
-      const next=this.aiCars[driver.car]??=T0(parseInt(driver.color.slice(1),16),driver.number,this.flareMap,driver.car);
+      // Boss liveries can use the same model as a regular opponent.
+      const key=[slot,driver.car,driver.number,driver.color].join("/");
+      const next=this.aiCars[key]??=T0(parseInt(driver.color.slice(1),16),driver.number,this.flareMap,driver.car);
       if(previous!==next){
         if(previous)this.scene.remove(previous.pivot);
         this.cars[index]=next;
@@ -7093,7 +7302,7 @@ if(i.wall>.26&&(w=Math.min(w,-3)),a){let xt=i.dir?2.5+.88*Math.max(0,h-L)+(i.loc
     }
     this.sky.position.copy(this.cam.position);
     this.renderer.render(this.scene,this.cam);
-  }menu(t=0){let e=this.c,n=this.cam,s=this.cars[0],r=this.ratio<=1;this.clock+=t;for(let v=1;v<this.cars.length;v++)this.cars[v].pivot.visible=!1;let a={s:e.gridS,x:1.25,a:0,travel:0};Dl(s,e,a,!0);let o=s.pivot.position,l=e.sample(a.s),c=(e.id===0?28:-30)+Math.sin(this.clock*.32)*3.5,h=r?e.id===0?.046:-.045:e.id===0?.232:.137,u=(r?7.1:7.04)*Math.max(1,carSpecs[oe.car].length*.975),d=r?.8:.82,m=l.yaw+c*Ll;n.position.set(o.x+Math.sin(m)*u,o.y+(r?2.06:1.58)+Math.sin(this.clock*.42)*.11,o.z+Math.cos(m)*u),n.clearViewOffset(),n.fov=2*Math.atan(r?Math.max(.36/this.ratio,.68):Math.max(.598/this.ratio,.276))/Ll,r&&(n.fov=Math.min(102,n.fov)),n.lookAt(o.x,o.y+d,o.z),n.setViewOffset(this.w,this.h,-this.w*h,-this.h*(r?-.133:.028),this.w,this.h),n.updateProjectionMatrix(),this.render()}chase(t,e,n,s=!1){let r=this.c,a=this.cam,o=r.sample(t.s),l=this.cars[0];Dl(l,r,t);for(let K=0;K<this.cars.length-1;K++){let G=e[K],tt=this.cars[K+1];tt.pivot.visible=!!G&&G.s<r.length+190&&G.s-t.s<295&&G.s>t.s-18,tt.pivot.visible&&Dl(tt,r,G)}n>0&&this.trails.update(r,t,n);let c=this.ratio<=1,h=this.view===1,u=o.yaw-.62*t.a-.14*t.slip,d=h?9.6:7.62,m=h?4.67:3.11;c&&(d+=1.65,m+=1.28);let v=l.pivot.position,M=t.impact,p=t.v/51,f=Math.sin(t.elapsed*61)*M,L=u+.014*f;(s||this.angle===void 0)&&(this.angle=L),this.angle+=Math.atan2(Math.sin(L-this.angle),Math.cos(L-this.angle))*(1-Math.exp(-n*12));let R=r.sample(t.s-d),w=v.x+Math.sin(this.angle)*d,U=v.z+Math.cos(this.angle)*d,k=Me((w-R.x)*R.rx+(U-R.z)*R.rz,-r.half+.77,r.half-.77),F=Ut(R,k,m+p*.23+f*.13);a.position.set(...F);let B=r.sample(t.s+8),A=Ut(B,t.x*.87+Math.sin(t.a)*4,1.03+(h?.15:0));a.lookAt(...A),a.rotateZ(t.turn*.023+f*.017);let D=(c?Math.max(68,2*Math.atan(.32/this.ratio)/Ll):h?58:55)+p*4+(t.boost?9:0);a.clearViewOffset(),a.fov=s?D:bn(a.fov,D,7,n),a.aspect=this.ratio,a.setViewOffset(this.w,this.h,0,this.h*(c?.083:h?.064:.023),this.w,this.h),a.updateProjectionMatrix(),this.render()}};var Ci=i=>Math.max(0,Math.min(1,i)),Kh=Math.PI*2,to=class{constructor(){this.ctx=null,this.muted=!1,this.playing=!1,this.prevHit=0,this.gear=1,this.boost=!1,this.lastVent=-1}unlock(){if(!this.ctx){let t=window.AudioContext||window.webkitAudioContext;if(!t)return;try{this.ctx=new t({latencyHint:"interactive"}),this.build()}catch{this.ctx?.close().catch(()=>{}),this.ctx=null;return}}this.ctx.state!=="running"&&this.ctx.resume().catch(()=>{})}mute(t){this.muted!==!!t&&(this.muted=!!t,t&&(this.playing=!1),this.ctx&&t&&this.gate.gain.setTargetAtTime(0,this.ctx.currentTime,.015))}build(){let t=this.ctx,e=t.sampleRate,n=625321,s=()=>(n=Math.imul(n,1664525)+1013904223>>>0)/2147483648-1,r=(A,T)=>{let D=t.createGain();return D.gain.value=A,D.connect(T),D},a=(A,T,D,K)=>{let G=t.createBiquadFilter();return G.type=A,G.frequency.value=T,G.Q.value=D,G.connect(K),G},o=(A,T)=>{let D=t.createBuffer(1,Math.ceil(e*A),e),K=D.getChannelData(0);for(let G=0;G<K.length;G++)K[G]=T(G/e);return D};this.gate=r(0,t.destination);let l=t.createWaveShaper();l.curve=Float32Array.from({length:1025},(A,T)=>.55*Math.tanh((T-512)/272)),l.connect(this.gate),this.bus=a("highpass",33,-2,l);let c=t.createBufferSource();c.buffer=o(3.42,s),c.loop=!0,c.start();let h=(A,T,D=0)=>{let K=this.bus;D&&t.createStereoPanner&&(K=t.createStereoPanner(),K.pan.value=D,K.connect(this.bus));let G=r(0,K),tt=a("bandpass",A,T,G);return c.connect(tt),{vol:G.gain,hz:tt.frequency}},u=(A,T)=>{let D=new Float32Array(73),K=new Float32Array(73);for(let tt=1;tt<D.length;tt++){let it=1/(1+Math.pow(tt/T,1.8));A.forEach(([at,xt])=>{let st=at*tt*Kh;D[tt]+=Math.cos(st)*xt*it,K[tt]+=Math.sin(st)*xt*it})}let G=t.createOscillator();return G.setPeriodicWave(t.createPeriodicWave(D,K)),G.frequency.value=9,G.start(),G},d=u([[0,1],[.224,.57],[.49,.93],[.711,.49]],9.4),m=u([[.021,.56],[.272,.84],[.503,.45],[.794,.81]],22.5),v=r(1,this.bus),M=r(0,v);this.engine=M.gain,c.connect(a("bandpass",21,.8,r(5.75,v.gain)));let p=a("peaking",125,.9,M);p.gain.value=3.5;let f=a("lowpass",410,1.4,p);d.connect(f),this.exhaust=f.frequency;let L=r(0,M),R=a("bandpass",620,.85,L);m.connect(R),this.intake=R.frequency,this.open=L.gain,this.rpm=[d.frequency,m.frequency];let w=a("lowpass",27,0,r(970,d.detune));c.connect(w),w.connect(r(1670,m.detune));let U=a("bandpass",483,1,M),k=r(.24,U);m.connect(r(1.07,k.gain)),c.connect(k),this.wind=h(430,.66,-.22),this.road=h(129,.9,.17),this.scrub=h(610,.8),this.tyres=[h(850,8,-.35),h(1040,17,.35)],this.squeal=h(788,46,.13),this.turbo=h(2110,2.4,.18),this.jet=h(630,.85,-.13);let F=0,B=0;this.knock=o(.46,A=>{let T=s();return F+=.038*(T-F),B+=.24*(T-B),Math.min(1,A*850)*(.71*Math.exp(-19*A)*Math.sin(Kh*(118*A-320*A*A))+.85*B*Math.exp(-21*A)+3.9*F*Math.exp(-11*A)+.21*(T-B)*Math.exp(-43*A)+.23*Math.sin(1394*A)*Math.exp(-36*A)+(A>.067?B*.52*Math.exp(-16*(A-.067)):0))}),this.shift=o(.13,A=>(B+=.084*(s()-B),Math.min(1,A*820)*Math.exp(-43*A)*(.84*Math.sin(530*A)+1.12*B))),this.vent=o(.47,A=>{let T=s();return F+=.091*(T-F),B+=.48*(T-B),(B-F)*Math.min(1,70*A)*Math.exp(-8*A)*(.82+.18*Math.cos(77*A))})}fire(t,e,n=1){let s=this.ctx,r=s.createBufferSource(),a=s.createGain();r.buffer=t,r.playbackRate.value=n,a.gain.value=e,r.connect(a),a.connect(this.bus),r.start(s.currentTime)}update(t,e){let n=this.ctx;if(!n||this.muted||!t)return;let s=n.currentTime,r=!this.playing;r&&(this.gate.gain.setTargetAtTime(.545,s,.038),this.playing=!0,this.gear=t.gear,this.boost=!!t.boost,this.prevHit=0);let a=(R,w,U=.044)=>R.setTargetAtTime(w,s,U),o=Math.max(0,t.v),l=Ci(o/58),c=Ci(t.smoke),h=t.throttle?1:0,u=t.boost?1:0,d=Ci(t.shift*12),m=[0,482,295,212,163,132,108][t.gear]||108,v=Math.min(7360,Math.hypot(900,o*m)+t.rev*632+h*278+c*570+u*180),M=Ci((v-1150)/5800),p=(.23+.77*h)*(1-d*.72);for(let R of this.rpm)a(R,v/120,r?.012:d?.032:.052);a(this.engine,(.132+.17*p+.055*M)*(1-.51*d),d?.012:.037),a(this.exhaust,210+M*355+p*300),a(this.open,.34+p*.8+M*.18),a(this.intake,410+M*470+p*185),a(this.wind.vol,.215*l*l,.13),a(this.wind.hz,270+370*l),a(this.road.vol,.18*l),a(this.road.hz,92+97*l);let f=Math.max(c,t.brake?Ci(o/23)*.17:0),L=58*Math.sin(s*21)+32*Math.sin(s*47)+11*Math.sin(s*79);a(this.scrub.vol,f*.24,.052),a(this.tyres[0].vol,f*.59,.037),a(this.tyres[1].vol,f*.66,.035),a(this.squeal.vol,f*f*1.16,.042),a(this.squeal.hz,651+l*320+f*161+18*Math.sin(38*s)+81*Math.sin(6*s),.032),a(this.tyres[0].hz,680+l*290+f*185+L*1.35,.018),a(this.tyres[1].hz,1020+l*360+f*203-L*1.26,.018),a(this.jet.vol,u*.4,.068),a(this.jet.hz,420+M*400),a(this.turbo.vol,.047*p*M+u*.28,.093),a(this.turbo.hz,1350+M*1180+u*380,.12),t.gear!==this.gear&&(this.fire(this.shift,.088+.074*h,t.gear>this.gear?1:1.31),h&&t.gear>this.gear&&this.fire(this.vent,.095,1.65)),t.boost!==this.boost&&s-this.lastVent>.18&&(this.fire(this.vent,t.boost?.28:.35,t.boost?.67:1.18),this.lastVent=s),t.impact>this.prevHit+.045&&this.fire(this.knock,.16+.33*Ci(t.impact),1.1-.26*Ci(t.impact)),this.gear=t.gear,this.boost=!!t.boost,this.prevHit=t.impact}};var eo=[{name:"\u6674\u6D77\u5927\u6865",en:"AZURE BAY",tag:"\u6D77\u5CB8",half:8,points:[[0,0,0],[0,0,-105],[0,0,-205],[0,0,-285],[8,0,-343],[48,1,-397],[117,3,-417],[180,5,-392],[229,7,-325],[288,9,-285],[362,11,-296],[463,12,-376],[540,12,-393],[601,11,-361],[617,10,-299],[581,9,-244],[478,7,-180],[442,6,-139],[447,5,-81],[496,5,-37],[559,5,-20],[607,4,24],[610,3,88],[555,2,146],[444,1,160],[313,0,128],[230,0,137],[156,0,181],[83,0,185],[20,0,146],[0,0,75]]},{name:"\u67AB\u5CAD\u5341\u516B\u5F2F",en:"MAPLE PASS",tag:"\u5C71\u9053",half:7.6,points:[[0,0,0],[0,3,-83],[-36,7,-152],[-31,11,-212],[19,15,-249],[93,19,-261],[134,23,-304],[127,26,-359],[78,28,-401],[18,29,-427],[-4,30,-475],[25,31,-523],[89,32,-547],[153,33,-534],[235,33,-457],[306,32,-423],[380,29,-445],[429,26,-425],[444,24,-383],[430,22,-340],[367,19,-312],[265,16,-314],[220,14,-284],[219,13,-239],[257,12,-200],[348,10,-166],[449,9,-148],[498,8,-97],[473,7,-36],[409,6,-23],[342,4,-63],[269,3,-81],[227,2,-39],[219,1,41],[179,0,104],[94,0,128],[23,-1,95]]},{name:"\u9713\u8679\u6E7E\u533A",en:"NEON DISTRICT",tag:"\u90FD\u5E02",half:8,points:[[0,0,0],[0,0,-88],[0,0,-174],[15,0,-242],[74,0,-274],[200,1,-274],[245,2,-313],[247,2,-375],[210,3,-420],[91,4,-463],[69,5,-526],[112,6,-577],[209,6,-581],[416,5,-581],[504,4,-568],[532,3,-517],[532,3,-414],[516,2,-359],[451,2,-318],[379,1,-313],[343,0,-269],[365,0,-211],[440,0,-195],[585,0,-195],[638,0,-170],[655,0,-99],[642,0,-21],[590,1,4],[462,3,7],[399,4,32],[340,4,105],[280,3,132],[120,1,132],[36,0,113],[3,0,65]]},
+  }menu(t=0){let e=this.c,n=this.cam,s=this.cars[0],r=this.ratio<=1;this.clock+=t;for(let v=1;v<this.cars.length;v++)this.cars[v].pivot.visible=!1;let a={s:e.gridS,x:1.25,a:0,travel:0};Dl(s,e,a,!0);let o=s.pivot.position,l=e.sample(a.s),c=(e.id===0?28:-30)+Math.sin(this.clock*.32)*3.5,h=r?e.id===0?.046:-.045:e.id===0?.232:.137,u=(r?7.1:7.04)*Math.max(1,carSpecs[oe.car].length*.975),d=r?.8:.82,m=l.yaw+c*Ll;n.position.set(o.x+Math.sin(m)*u,o.y+(r?2.06:1.58)+Math.sin(this.clock*.42)*.11,o.z+Math.cos(m)*u),n.clearViewOffset(),n.fov=2*Math.atan(r?Math.max(.36/this.ratio,.68):Math.max(.598/this.ratio,.276))/Ll,r&&(n.fov=Math.min(102,n.fov)),n.lookAt(o.x,o.y+d,o.z),n.setViewOffset(this.w,this.h,-this.w*h,-this.h*(r?-.133:.028),this.w,this.h),n.updateProjectionMatrix(),this.render()}chase(t,e,n,s=!1){let r=this.c,a=this.cam,o=r.sample(t.s),l=this.cars[0];Dl(l,r,t);for(let K=0;K<this.cars.length-1;K++){let G=e[K],tt=this.cars[K+1];tt.pivot.visible=!!G&&!G.out&&G.s<r.length+190&&G.s-t.s<295&&G.s>t.s-18,tt.pivot.visible&&Dl(tt,r,G)}n>0&&this.trails.update(r,t,n);let c=this.ratio<=1,h=this.view===1,u=o.yaw-.62*t.a-.14*t.slip,d=h?9.6:7.62,m=h?4.67:3.11;c&&(d+=1.65,m+=1.28);let v=l.pivot.position,M=t.impact,p=t.v/51,f=Math.sin(t.elapsed*61)*M,L=u+.014*f;(s||this.angle===void 0)&&(this.angle=L),this.angle+=Math.atan2(Math.sin(L-this.angle),Math.cos(L-this.angle))*(1-Math.exp(-n*12));let R=r.sample(t.s-d),w=v.x+Math.sin(this.angle)*d,U=v.z+Math.cos(this.angle)*d,k=Me((w-R.x)*R.rx+(U-R.z)*R.rz,-r.half+.77,r.half-.77),F=Ut(R,k,m+p*.23+f*.13);a.position.set(...F);let B=r.sample(t.s+8),A=Ut(B,t.x*.87+Math.sin(t.a)*4,1.03+(h?.15:0));a.lookAt(...A),a.rotateZ(t.turn*.023+f*.017);let D=(c?Math.max(68,2*Math.atan(.32/this.ratio)/Ll):h?58:55)+p*4+(t.boost?9:0);a.clearViewOffset(),a.fov=s?D:bn(a.fov,D,7,n),a.aspect=this.ratio,a.setViewOffset(this.w,this.h,0,this.h*(c?.083:h?.064:.023),this.w,this.h),a.updateProjectionMatrix(),this.render()}};var Ci=i=>Math.max(0,Math.min(1,i)),Kh=Math.PI*2,to=class{constructor(){this.ctx=null,this.muted=!1,this.playing=!1,this.prevHit=0,this.gear=1,this.boost=!1,this.lastVent=-1}unlock(){if(!this.ctx){let t=window.AudioContext||window.webkitAudioContext;if(!t)return;try{this.ctx=new t({latencyHint:"interactive"}),this.build()}catch{this.ctx?.close().catch(()=>{}),this.ctx=null;return}}this.ctx.state!=="running"&&this.ctx.resume().catch(()=>{})}mute(t){this.muted!==!!t&&(this.muted=!!t,t&&(this.playing=!1),this.ctx&&t&&this.gate.gain.setTargetAtTime(0,this.ctx.currentTime,.015))}build(){let t=this.ctx,e=t.sampleRate,n=625321,s=()=>(n=Math.imul(n,1664525)+1013904223>>>0)/2147483648-1,r=(A,T)=>{let D=t.createGain();return D.gain.value=A,D.connect(T),D},a=(A,T,D,K)=>{let G=t.createBiquadFilter();return G.type=A,G.frequency.value=T,G.Q.value=D,G.connect(K),G},o=(A,T)=>{let D=t.createBuffer(1,Math.ceil(e*A),e),K=D.getChannelData(0);for(let G=0;G<K.length;G++)K[G]=T(G/e);return D};this.gate=r(0,t.destination);let l=t.createWaveShaper();l.curve=Float32Array.from({length:1025},(A,T)=>.55*Math.tanh((T-512)/272)),l.connect(this.gate),this.bus=a("highpass",33,-2,l);let c=t.createBufferSource();c.buffer=o(3.42,s),c.loop=!0,c.start();let h=(A,T,D=0)=>{let K=this.bus;D&&t.createStereoPanner&&(K=t.createStereoPanner(),K.pan.value=D,K.connect(this.bus));let G=r(0,K),tt=a("bandpass",A,T,G);return c.connect(tt),{vol:G.gain,hz:tt.frequency}},u=(A,T)=>{let D=new Float32Array(73),K=new Float32Array(73);for(let tt=1;tt<D.length;tt++){let it=1/(1+Math.pow(tt/T,1.8));A.forEach(([at,xt])=>{let st=at*tt*Kh;D[tt]+=Math.cos(st)*xt*it,K[tt]+=Math.sin(st)*xt*it})}let G=t.createOscillator();return G.setPeriodicWave(t.createPeriodicWave(D,K)),G.frequency.value=9,G.start(),G},d=u([[0,1],[.224,.57],[.49,.93],[.711,.49]],9.4),m=u([[.021,.56],[.272,.84],[.503,.45],[.794,.81]],22.5),v=r(1,this.bus),M=r(0,v);this.engine=M.gain,c.connect(a("bandpass",21,.8,r(5.75,v.gain)));let p=a("peaking",125,.9,M);p.gain.value=3.5;let f=a("lowpass",410,1.4,p);d.connect(f),this.exhaust=f.frequency;let L=r(0,M),R=a("bandpass",620,.85,L);m.connect(R),this.intake=R.frequency,this.open=L.gain,this.rpm=[d.frequency,m.frequency];let w=a("lowpass",27,0,r(970,d.detune));c.connect(w),w.connect(r(1670,m.detune));let U=a("bandpass",483,1,M),k=r(.24,U);m.connect(r(1.07,k.gain)),c.connect(k),this.wind=h(430,.66,-.22),this.road=h(129,.9,.17),this.scrub=h(610,.8),this.tyres=[h(850,8,-.35),h(1040,17,.35)],this.squeal=h(788,46,.13),this.turbo=h(2110,2.4,.18),this.jet=h(630,.85,-.13);let F=0,B=0;this.knock=o(.46,A=>{let T=s();return F+=.038*(T-F),B+=.24*(T-B),Math.min(1,A*850)*(.71*Math.exp(-19*A)*Math.sin(Kh*(118*A-320*A*A))+.85*B*Math.exp(-21*A)+3.9*F*Math.exp(-11*A)+.21*(T-B)*Math.exp(-43*A)+.23*Math.sin(1394*A)*Math.exp(-36*A)+(A>.067?B*.52*Math.exp(-16*(A-.067)):0))}),this.shift=o(.13,A=>(B+=.084*(s()-B),Math.min(1,A*820)*Math.exp(-43*A)*(.84*Math.sin(530*A)+1.12*B))),this.vent=o(.47,A=>{let T=s();return F+=.091*(T-F),B+=.48*(T-B),(B-F)*Math.min(1,70*A)*Math.exp(-8*A)*(.82+.18*Math.cos(77*A))})}fire(t,e,n=1){let s=this.ctx,r=s.createBufferSource(),a=s.createGain();r.buffer=t,r.playbackRate.value=n,a.gain.value=e,r.connect(a),a.connect(this.bus),r.start(s.currentTime)}update(t,e){let n=this.ctx;if(!n||this.muted||!t)return;let s=n.currentTime,r=!this.playing;r&&(this.gate.gain.setTargetAtTime(.545,s,.038),this.playing=!0,this.gear=t.gear,this.boost=!!t.boost,this.prevHit=0);let a=(R,w,U=.044)=>R.setTargetAtTime(w,s,U),o=Math.max(0,t.v),l=Ci(o/58),c=Ci(t.smoke),h=t.throttle?1:0,u=t.boost?1:0,d=Ci(t.shift*12),m=[0,482,295,212,163,132,108][t.gear]||108,v=Math.min(7360,Math.hypot(900,o*m)+t.rev*632+h*278+c*570+u*180),M=Ci((v-1150)/5800),p=(.23+.77*h)*(1-d*.72);for(let R of this.rpm)a(R,v/120,r?.012:d?.032:.052);a(this.engine,(.132+.17*p+.055*M)*(1-.51*d),d?.012:.037),a(this.exhaust,210+M*355+p*300),a(this.open,.34+p*.8+M*.18),a(this.intake,410+M*470+p*185),a(this.wind.vol,.215*l*l,.13),a(this.wind.hz,270+370*l),a(this.road.vol,.18*l),a(this.road.hz,92+97*l);let f=Math.max(c,t.brake?Ci(o/23)*.17:0),L=58*Math.sin(s*21)+32*Math.sin(s*47)+11*Math.sin(s*79);a(this.scrub.vol,f*.24,.052),a(this.tyres[0].vol,f*.59,.037),a(this.tyres[1].vol,f*.66,.035),a(this.squeal.vol,f*f*1.16,.042),a(this.squeal.hz,651+l*320+f*161+18*Math.sin(38*s)+81*Math.sin(6*s),.032),a(this.tyres[0].hz,680+l*290+f*185+L*1.35,.018),a(this.tyres[1].hz,1020+l*360+f*203-L*1.26,.018),a(this.jet.vol,u*.4,.068),a(this.jet.hz,420+M*400),a(this.turbo.vol,.047*p*M+u*.28,.093),a(this.turbo.hz,1350+M*1180+u*380,.12),t.gear!==this.gear&&(this.fire(this.shift,.088+.074*h,t.gear>this.gear?1:1.31),h&&t.gear>this.gear&&this.fire(this.vent,.095,1.65)),t.boost!==this.boost&&s-this.lastVent>.18&&(this.fire(this.vent,t.boost?.28:.35,t.boost?.67:1.18),this.lastVent=s),t.impact>this.prevHit+.045&&this.fire(this.knock,.16+.33*Ci(t.impact),1.1-.26*Ci(t.impact)),this.gear=t.gear,this.boost=!!t.boost,this.prevHit=t.impact}};var eo=[{name:"\u6674\u6D77\u5927\u6865",en:"AZURE BAY",tag:"\u6D77\u5CB8",half:8,points:[[0,0,0],[0,0,-105],[0,0,-205],[0,0,-285],[8,0,-343],[48,1,-397],[117,3,-417],[180,5,-392],[229,7,-325],[288,9,-285],[362,11,-296],[463,12,-376],[540,12,-393],[601,11,-361],[617,10,-299],[581,9,-244],[478,7,-180],[442,6,-139],[447,5,-81],[496,5,-37],[559,5,-20],[607,4,24],[610,3,88],[555,2,146],[444,1,160],[313,0,128],[230,0,137],[156,0,181],[83,0,185],[20,0,146],[0,0,75]]},{name:"\u67AB\u5CAD\u5341\u516B\u5F2F",en:"MAPLE PASS",tag:"\u5C71\u9053",half:7.6,points:[[0,0,0],[0,3,-83],[-36,7,-152],[-31,11,-212],[19,15,-249],[93,19,-261],[134,23,-304],[127,26,-359],[78,28,-401],[18,29,-427],[-4,30,-475],[25,31,-523],[89,32,-547],[153,33,-534],[235,33,-457],[306,32,-423],[380,29,-445],[429,26,-425],[444,24,-383],[430,22,-340],[367,19,-312],[265,16,-314],[220,14,-284],[219,13,-239],[257,12,-200],[348,10,-166],[449,9,-148],[498,8,-97],[473,7,-36],[409,6,-23],[342,4,-63],[269,3,-81],[227,2,-39],[219,1,41],[179,0,104],[94,0,128],[23,-1,95]]},{name:"\u9713\u8679\u6E7E\u533A",en:"NEON DISTRICT",tag:"\u90FD\u5E02",half:8,points:[[0,0,0],[0,0,-88],[0,0,-174],[15,0,-242],[74,0,-274],[200,1,-274],[245,2,-313],[247,2,-375],[210,3,-420],[91,4,-463],[69,5,-526],[112,6,-577],[209,6,-581],[416,5,-581],[504,4,-568],[532,3,-517],[532,3,-414],[516,2,-359],[451,2,-318],[379,1,-313],[343,0,-269],[365,0,-211],[440,0,-195],[585,0,-195],[638,0,-170],[655,0,-99],[642,0,-21],[590,1,4],[462,3,7],[399,4,32],[340,4,105],[280,3,132],[120,1,132],[36,0,113],[3,0,65]]},
   {
     name:"赤岩峡谷",en:"RED ROCK CANYON",tag:"荒漠",half:8.5,
     points:[
@@ -7431,7 +7640,7 @@ function highlight(el){
   if(ue!=="menu")el.scrollIntoView({block:"nearest"});
 }
 function menuRows(){
-  return [[Zt("model")],[Zt("track")],[Zt("start"),Zt("practice")],
+  return [[Zt("model")],[Zt("track")],[Zt("careerBtn"),Zt("start"),Zt("practice")],
     [Zt("paint")],[...Zt("tools").querySelectorAll("button:not([hidden])")]];
 }
 function resetNav(){
@@ -7454,12 +7663,14 @@ function navigate(action){
   if(action==="back"){
     if(ue==="pause")Vl();
     else if(ue==="tasks"||ue==="achievements")Zt("returnHome").click();
+    else if((ue==="result"||ue==="out")&&fe.stage)showCareer(fe.stage.id);
     else if(ue!=="menu")ir();
     else resetNav();
     return;
   }
   const dx=(action==="right")-(action==="left");
   const dy=(action==="brake")-(action==="gas");
+  if(ue==="career"){navigateCareer(dx,dy,action==="ok");return}
   if(ue==="menu"){
     const rows=menuRows();
     if(dy){navRow=(navRow+dy+rows.length)%rows.length;navCol=0}
@@ -7547,7 +7758,7 @@ function onKey(event){
     if(Vn())Fl(); else navigate("back");
     return;
   }
-  if(code==="KeyR"&&(Vn()||ue==="pause"||ue==="result")){Ri(rr);return}
+  if(code==="KeyR"&&(Vn()||ue==="pause"||ue==="result"||ue==="out")){Ri(rr);return}
   if(Vn()){
     if(code==="KeyC")eu();
     return;
@@ -7562,7 +7773,7 @@ function onKey(event){
   }
 }
 
-function hs(){Zt("sound").innerHTML=oo(oe.sound?"sound":"muted"),Zt("sound").title=oe.sound?"\u9759\u97F3 M":"\u5F00\u542F\u58F0\u97F3 M";let i=oe.sound&&Vn()&&!document.hidden;i&&(Ol.unlock(),oe.music&&Bl.play().catch(()=>{})),(!i||!oe.music)&&Bl.pause(),Ol.mute(!i)}function C0(i){oe.paint=i,nr(".paint",i),Re.repaint(er[i]),Zt("paint").querySelectorAll("button").forEach((t,e)=>t.setAttribute("aria-pressed",String(e===i)))}function R0(){let i=Array.from({length:352},(r,a)=>Ie.sample(a*Ie.length/352)),t=Math.min(...i.map(r=>r.x)),e=Math.max(...i.map(r=>r.x)),n=Math.min(...i.map(r=>r.z)),s=Math.max(...i.map(r=>r.z));su={pts:i,cx:(t+e)/2,cz:(n+s)/2,width:e-t,height:s-n}}function ou(i=!1){let t=Zt(i?"courseIcon":"hudMap"),e=t.getContext("2d"),n=t.width,s=t.height,{pts:r,cx:a,cz:o,width:l,height:c}=su,h=Math.min((n-52)/l,(s-52)/c),u=v=>[(v.x-a)*h+n/2,(v.z-o)*h+s/2];e.clearRect(0,0,n,s),e.lineCap="round",e.lineJoin="round",e.beginPath(),r.forEach(v=>e.lineTo(...u(v))),e.closePath(),i||(e.lineWidth=22,e.strokeStyle="#080f2593",e.stroke()),e.lineWidth=i?10:9,e.strokeStyle=i?"#dbff21":"#f3f5ff",e.stroke();function d(v,M,p){let[f,L]=u(v);e.beginPath(),e.arc(f,L,p,0,Math.PI*2),e.fillStyle=M,e.fill(),e.strokeStyle="#131522",e.lineWidth=4,e.stroke()}if(i){d(r[0],"#fff",12);return}ni.filter(v=>!v.done).forEach(v=>d(Ie.sample(v.s),["#40a4ff","#ffbe2e","#27efd3"][v.i],10));let m=Ie.sample(fe.s);e.save(),e.translate(...u(m)),e.rotate(-m.yaw+fe.a),e.beginPath(),e.moveTo(0,-23),e.lineTo(16,16),e.lineTo(0,9),e.lineTo(-16,16),e.closePath(),e.fillStyle="#dbff21",e.fill(),e.lineWidth=5,e.strokeStyle="#111628",e.stroke(),e.restore()}
+function hs(){Zt("sound").innerHTML=oo(oe.sound?"sound":"muted"),Zt("sound").title=oe.sound?"\u9759\u97F3 M":"\u5F00\u542F\u58F0\u97F3 M";let i=oe.sound&&Vn()&&!document.hidden;i&&(Ol.unlock(),oe.music&&Bl.play().catch(()=>{})),(!i||!oe.music)&&Bl.pause(),Ol.mute(!i)}function C0(i){oe.paint=i,nr(".paint",i),Re.repaint(er[i]),Zt("paint").querySelectorAll("button").forEach((t,e)=>t.setAttribute("aria-pressed",String(e===i)))}function R0(){let i=Array.from({length:352},(r,a)=>Ie.sample(a*Ie.length/352)),t=Math.min(...i.map(r=>r.x)),e=Math.max(...i.map(r=>r.x)),n=Math.min(...i.map(r=>r.z)),s=Math.max(...i.map(r=>r.z));su={pts:i,cx:(t+e)/2,cz:(n+s)/2,width:e-t,height:s-n}}function ou(i=!1){let t=Zt(i?"courseIcon":"hudMap"),e=t.getContext("2d"),n=t.width,s=t.height,{pts:r,cx:a,cz:o,width:l,height:c}=su,h=Math.min((n-52)/l,(s-52)/c),u=v=>[(v.x-a)*h+n/2,(v.z-o)*h+s/2];e.clearRect(0,0,n,s),e.lineCap="round",e.lineJoin="round",e.beginPath(),r.forEach(v=>e.lineTo(...u(v))),e.closePath(),i||(e.lineWidth=22,e.strokeStyle="#080f2593",e.stroke()),e.lineWidth=i?10:9,e.strokeStyle=i?"#dbff21":"#f3f5ff",e.stroke();function d(v,M,p){let[f,L]=u(v);e.beginPath(),e.arc(f,L,p,0,Math.PI*2),e.fillStyle=M,e.fill(),e.strokeStyle="#131522",e.lineWidth=4,e.stroke()}if(i){d(r[0],"#fff",12);return}ni.filter(v=>!v.done&&!v.out).forEach(v=>d(Ie.sample(v.s),v.color,10));let m=Ie.sample(fe.s);e.save(),e.translate(...u(m)),e.rotate(-m.yaw+fe.a),e.beginPath(),e.moveTo(0,-23),e.lineTo(16,16),e.lineTo(0,9),e.lineTo(-16,16),e.closePath(),e.fillStyle="#dbff21",e.fill(),e.lineWidth=5,e.strokeStyle="#111628",e.stroke(),e.restore()}
 // Persist loadout separately from the existing per-course records.
 function choice(key,options){
   const value=nu("."+key);
@@ -7643,6 +7854,7 @@ function Xl(racing){
 }
 function ir(){
   if(ue==="profile")Zt("card").replaceChildren();
+  restoreGarage();
   ue="menu";
   clearInput();
   Xl(false);
@@ -7723,7 +7935,7 @@ function renderStamina(){
     Ne("costNote",low?countdown(readyMs)+" 后可开赛":
       (ue==="pause"?"重开":"每局")+"消耗 "+raceCost+" 点");
     Zt("balance").parentElement.classList.toggle("low",low);
-    const paid=["restart","nextRace","energyStart"].map(id=>Zt(id)).filter(Boolean);
+    const paid=["restart","nextRace","energyStart","playStage"].map(id=>Zt(id)).filter(b=>b&&!b.hasAttribute("data-locked"));
     if(paid.some(button=>button.disabled!==low)){
       const selected=cardButtons()[navCol];
       for(const button of paid)button.disabled=low;
@@ -7817,6 +8029,137 @@ function renderLevelBonus(){
   Ne("levelBonus","升至 Lv."+fe.levelUp+"　+"+levelReward.coins+" 金币　+"+levelReward.power+" 体力");
   Se("levelBonus",true);
 }
+// Career stage IDs are persistent (1..60). Track and car IDs use the garage catalogue.
+// Each star requires this lap to satisfy every preceding goal as well.
+const starCoins=[10,15,25],chapterPrizes=[
+  {need:10,coins:50,power:5},{need:20,coins:100,power:10},{need:30,coins:200,power:15}
+];
+const chapters=[
+  {name:"新手车手",pace:.72,boss:{name:"疾风",car:2,pace:.80,color:"#4cd9ff"}},
+  {name:"街头竞速",pace:.77,boss:{name:"霓虹",car:19,pace:.86,color:"#ff659b"}},
+  {name:"漂移高手",pace:.81,boss:{name:"赤狐",car:7,pace:.91,color:"#ff703c"}},
+  {name:"极速挑战",pace:.85,boss:{name:"雷暴",car:14,pace:.96,color:"#9188ff"}},
+  {name:"超跑对决",pace:.89,boss:{name:"白夜",car:12,pace:.99,color:"#54efd0"}},
+  {name:"巅峰车神",pace:.92,boss:{name:"零号",car:8,pace:1.01,color:"#ffbf38"}}
+];
+const stages=(()=>{
+  const place=target=>({key:"rank",target,label:target===1?"夺得冠军":target===4?"完成比赛":"进入前 "+target+" 名"}),
+    time=target=>({key:"elapsed",target,label:target+" 秒内完赛"}),
+    drift=target=>({key:"drifts",target,label:"漂移 "+target+" 次"}),
+    boost=target=>({key:"boosts",target,label:"喷气 "+target+" 次"}),
+    speed=target=>({key:"topSpeed",target,label:"达到 "+target+" km/h"}),
+    clean=target=>({key:"hits",target,label:target?"撞墙不超过 "+target+" 次":"全程不撞墙"});
+  const finish=place(4),podium=place(3),silver=place(2),win=place(1);
+  const duel={key:"rank",target:1,label:"击败 BOSS"};
+  return [
+    // Chapter 1: learn a single skill at a time.
+    [0,"初次发车",finish,podium,win],
+    [6,"海风加速",finish,speed(140),speed(175)],
+    [1,"入弯练习",finish,drift(1),drift(3)],
+    [7,"点燃氮气",finish,boost(1),boost(2)],
+    [5,"花田计时",finish,time(96),time(84)],
+    [8,"平稳过弯",finish,clean(6),clean(2)],
+    [0,"电驱初体验",podium,silver,win,{car:6}],
+    [2,"海湾冲刺",finish,silver,{...drift(5),win:true,label:"夺冠并漂移 5 次"}],
+    [9,"灯港追逐",podium,silver,win,{gap:18}],
+    [1,"山道试炼",duel,time(95),drift(4)],
+    // Chapter 2: street sprints, handicap starts and knockouts.
+    [9,"港口热身",podium,silver,win],
+    [2,"午夜快线",time(104),time(92),time(84)],
+    [3,"红岩飞驰",speed(150),speed(178),clean(2)],
+    [13,"码头反击",podium,silver,win,{gap:34}],
+    [10,"林中穿梭",finish,clean(4),clean(0)],
+    [14,"落日试驾",podium,boost(2),win,{car:20}],
+    [15,"古城捷径",time(98),drift(3),time(81)],
+    [11,"跑道竞速",speed(160),boost(2),win],
+    [2,"霓虹淘汰赛",finish,win,clean(5),{knockout:true}],
+    [13,"封锁码头",duel,boost(2),time(81)],
+    // Chapter 3: link drifts and boosts.
+    [5,"风车回旋",drift(2),drift(4),drift(6)],
+    [8,"樱花侧滑",drift(1),boost(2),silver],
+    [1,"连弯训练",drift(3),drift(5),clean(4)],
+    [10,"竹影穿行",drift(2),clean(3),time(67)],
+    [4,"雪线控制",drift(3),drift(5),drift(8),{car:5}],
+    [12,"庄园舞步",drift(3),boost(3),win],
+    [16,"冰湾追击",podium,drift(4),win,{gap:30}],
+    [18,"雾林钟摆",drift(4),clean(5),time(88)],
+    [17,"钢厂突围",finish,drift(5),win,{knockout:true}],
+    [4,"冰雪之王",duel,drift(5),clean(4)],
+    // Chapter 4: speed and precision.
+    [6,"海岸测速",speed(160),speed(180),speed(188)],
+    [11,"起飞时刻",boost(2),speed(185),time(85)],
+    [7,"穿越麦浪",time(80),time(72),time(67)],
+    [3,"峡谷破风",speed(175),speed(195),speed(210),{car:13}],
+    [0,"大桥冲线",silver,boost(3),win,{gap:46}],
+    [17,"熔炉热圈",time(92),speed(185),clean(1)],
+    [14,"日落倒计时",time(86),time(78),time(73)],
+    [19,"云端超车",podium,boost(3),win,{car:15}],
+    [20,"火线逃生",finish,speed(185),win,{knockout:true}],
+    [11,"陆地飞行",duel,speed(185),time(83)],
+    // Chapter 5: specified test cars are available even without a purchase.
+    [12,"紫藤巡游",podium,speed(185),win,{car:16}],
+    [15,"古城猎影",silver,clean(3),win,{car:7}],
+    [9,"灯塔闪电",time(82),speed(192),time(68),{car:14}],
+    [1,"山路之舞",drift(4),silver,clean(2),{car:9}],
+    [19,"云顶追风",podium,silver,win,{car:10,gap:58}],
+    [16,"冰面回响",boost(3),speed(186),win,{car:11}],
+    [3,"赤色地平线",speed(185),time(82),clean(0),{car:18}],
+    [21,"零重力",silver,drift(5),win,{car:17}],
+    [20,"熔岩淘汰赛",finish,boost(4),win,{car:12,knockout:true}],
+    [19,"云上决战",duel,clean(4),time(81)],
+    // Chapter 6: combine the skills from earlier chapters.
+    [18,"松林破晓",silver,drift(5),win],
+    [5,"风中掠影",time(90),boost(4),time(78)],
+    [15,"无痕穿城",clean(5),silver,clean(0)],
+    [20,"烈焰回旋",drift(4),drift(7),win],
+    [21,"月面逆袭",podium,silver,win,{gap:64}],
+    [2,"重返湾区",silver,boost(4),win],
+    [4,"雪峰极限",time(108),drift(6),time(93)],
+    [22,"星环极速",speed(185),speed(205),win,{car:8}],
+    [21,"最后幸存者",finish,win,clean(3),{knockout:true}],
+    [22,"红线之巅",duel,boost(4),time(87)]
+  ].map(([track,name,first,second,third,options],i)=>{
+    const chapter=Math.floor(i/10);
+    return {id:i+1,chapter,track,name,goals:[first,second,third],...options,
+      boss:i%10===9?chapters[chapter].boss:null};
+  });
+})();
+function stageStars(stage,race){
+  let stars=0;
+  for(const {key,target,win} of stage.goals){
+    const value=race[key];
+    if(!Number.isFinite(value)||win&&race.rank!==1)break;
+    if(["rank","elapsed","hits"].includes(key)?value>target:value<target)break;
+    stars++;
+  }
+  return stars;
+}
+function sumStars(stars){return stars.reduce((sum,n)=>sum+n,0)}
+function chapterStars(progress,chapter){return sumStars(progress.stars.slice(chapter*10,chapter*10+10))}
+function readCareer(saved){
+  // Keep only the contiguous cleared path and claims earned along that path.
+  let open=true;
+  const stars=stages.map((_,i)=>{
+    const value=saved?.stars?.[i];
+    if(!open||!Number.isInteger(value)||value<1||value>3){open=false;return 0}
+    return value;
+  });
+  const chests=chapters.map((_,i)=>{
+    const mask=saved?.chests?.[i],total=chapterStars({stars},i);
+    return Number.isInteger(mask)&&mask>=0&&mask<=7?mask&((1<<Math.floor(total/10))-1):0;
+  });
+  return {stars,chests};
+}
+function stageOpen(stage,progress){return stage.id===1||progress.stars[stage.id-2]>0}
+function settleStage(driver,race,progress){
+  const stage=driver.stage,previous=progress.stars[stage.id-1];
+  const stars=race.stars;
+  const bonus=starCoins.slice(previous,stars).reduce((total,coins)=>total+coins,0);
+  progress.stars[stage.id-1]=Math.max(previous,stars);
+  race.bonus=bonus;
+  driver.stageBonus=bonus;
+}
+
 function readWallet(){
   const saved=raceData(walletKey);
   const wallet={coins:Number.isSafeInteger(saved?.coins)&&saved.coins>=0?saved.coins:0};
@@ -7850,6 +8193,7 @@ function readWallet(){
     }
   }
   wallet.achievements={};
+  wallet.career=readCareer(saved?.career);
   for(const {id,goals} of achievements){
     const count=saved?.achievements?.[id];
     wallet.achievements[id]=Number.isSafeInteger(count)?Me(count,0,goals.length):0;
@@ -7892,10 +8236,12 @@ function renderWallet(){
     syncGarage(wallet);
   }
   if(ue==="shop")renderShop(wallet);
+  if(ue==="career")renderCareer(wallet);
   if(ue==="upgrade")renderUpgrade(wallet);
   if(ue==="result"&&Zt("finishCoins")){
     Ne("finishCoins",wallet.coins);
     renderLevelBonus();
+    renderStageBonus();
   }
   if(ue==="profile")renderProfileStats();
   if(ue==="menu"||ue==="achievements"||ue==="result"){
@@ -7908,7 +8254,11 @@ function renderWallet(){
 function recordFinish(rank){
   if(rr||!fe.done||fe.settled)return;
   fe.settled=true;
-  const race={at:Date.now(),track:je,car:oe.car,rank,elapsed:fe.elapsed,points:fe.points,drifts:fe.drifts||0,reward:prizeCoins[rank-1]};
+  const race={at:Date.now(),track:Ie.id,car:fe.car??oe.car,rank,elapsed:fe.elapsed,points:fe.points,drifts:fe.drifts||0,reward:prizeCoins[rank-1]};
+  if(fe.stage){
+    Object.assign(race,{stage:fe.stage.id,boosts:fe.boosts,hits:fe.hits,topSpeed:fe.topSpeed});
+    race.stars=fe.stars=stageStars(fe.stage,race);
+  }
   const day=localDay(race.at),driver=fe;
   withRaceLock(()=>{
     // Only a new finish can earn a bonus. Reopening results never pays again.
@@ -7922,8 +8272,9 @@ function recordFinish(rank){
       for(const {id,goal} of tasks)progress[id]=Math.min(goal,progress[id]+earned[id]);
       wallet.missions=progress;
     }
+    if(driver.stage)settleStage(driver,race,wallet.career);
     saveRaceData(racesKey,[race,...races]);
-    grantReward(wallet,{coins:race.reward+gained*levelReward.coins,power:gained*levelReward.power},Date.now());
+    grantReward(wallet,{coins:race.reward+(race.bonus||0)+gained*levelReward.coins,power:gained*levelReward.power},Date.now());
     if(ue==="history")showHistory(0);
   });
 }
@@ -7942,13 +8293,16 @@ function courseShape(id){
   return courseShapes.get(id);
 }
 function historyRow(r){
+  const stage=Number.isInteger(r.stage)&&stages[r.stage-1];
+  const badge=stage&&Number.isInteger(r.stars)&&r.stars>=0&&r.stars<=3?
+    '<div class="stageLog">第 '+Nl(stage.id)+' 关 · '+stage.name+'　'+starIcons(r.stars)+'</div>':"";
   const dt=new Date(r.at);
   const date=dt.getFullYear()+"."+Nl(dt.getMonth()+1)+"."+Nl(dt.getDate())+" "+Nl(dt.getHours())+":"+Nl(dt.getMinutes());
   return '<li class="logRow'+(r.rank===1?' victory':'')+'">'+
     '<strong class="finishPlace" aria-label="第 '+r.rank+' 名">'+Nl(r.rank)+'</strong>'+
-    courseShape(r.track)+'<div class="logCourse"><strong>'+eo[r.track].name+'</strong><span>'+carSpecs[r.car].name+'</span>'+
+    courseShape(r.track)+'<div class="logCourse">'+badge+'<strong>'+eo[r.track].name+'</strong><span>'+carSpecs[r.car].name+'</span>'+
     '<time>'+date+'</time></div><div class="logScore"><strong>'+io(r.elapsed)+'</strong><small>漂移 '+r.points+' 分'+
-    (r.reward===prizeCoins[r.rank-1]?'<span class="logPrize">+'+r.reward+' 金币</span>':'')+'</small></div></li>';
+    (r.reward===prizeCoins[r.rank-1]?'<span class="logPrize">+'+(r.reward+(badge&&Number.isSafeInteger(r.bonus)?r.bonus:0))+' 金币</span>':'')+'</small></div></li>';
 }
 function showHistory(page=0,focus="closeLog"){
   const races=readRaces(),pages=Math.ceil(races.length/pageSize);
@@ -8523,7 +8877,7 @@ function setupRacingData(){
   Zt("historyBtn").onclick=()=>showHistory();
   Zt("stamina").onclick=showEnergy;
   renderStamina();
-  setInterval(()=>{if(!document.hidden&&["menu","pause","result","energy","daily","tasks"].includes(ue))renderStamina()},1000);
+  setInterval(()=>{if(!document.hidden&&["menu","pause","result","energy","daily","tasks","career","out"].includes(ue))renderStamina()},1000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderStamina()});
   window.addEventListener("pageshow",()=>{renderStamina();renderWallet()});
   window.addEventListener("storage",event=>{
@@ -8675,14 +9029,14 @@ const slots=[
   {number:"09",color:"#27efd3",names:["小满","追影","青柠"]}
 ];
 let grid=[],matchTimer=0;
-function matchDriver(index){
+function matchDriver(index,carId=oe.car){
   const slot=slots[index],level=Math.floor(Math.random()*slot.names.length);
   const target=oe.bests[je]?.time;
   // Approximate AI lap times at normal speed, in seconds.
   const pace=target?Me(Ie.lapTime/target,.85,1.06):.96;
   // Stable number and livery per model so the same 3D car can be reused across races.
   const choices=[];
-  for(let id=index;id<carSpecs.length;id+=slots.length)if(id!==oe.car)choices.push(id);
+  for(let id=index;id<carSpecs.length;id+=slots.length)if(id!==carId)choices.push(id);
   const car=choices[Math.floor(Math.random()*choices.length)];
   return {...slot,name:slot.names[level],car,model:carSpecs[car].name,
     pace:pace+(level-1)*.025,launch:.94+level*.055};
@@ -8691,11 +9045,235 @@ function entrant(driver,rank,metric){
   const you=!driver;
   const color=you?"var(--acid)":driver.color;
   const title=you?'<img class="driverPhoto" alt=""><span class="driverLabel" dir="auto"></span>':driver.name;
-  const car=you?carSpecs[oe.car].name:driver.model;
+  const playerCar=rank&&fe.car!=null?fe.car:oe.car;
+  const car=you?carSpecs[playerCar].name:driver.model;
   const first=rank?"0"+rank:"#"+(you?carSpecs[oe.car].code.slice(-2):driver.number);
   return '<div class="entry'+(you?' player':'')+'" style="--stripe:'+color+'"><em>'+first+'</em><strong>'+
-    title+(you?"":" <small>AI</small>")+'</strong><span>'+car+'</span><b>'+metric+'</b></div>';
+    title+(you?"":driver.boss?" <small>BOSS</small>":" <small>AI</small>")+'</strong><span>'+car+'</span><b>'+metric+'</b></div>';
 }
+// The selected preview and the running race are separate. Neither grants a shop item.
+let selectedStage,garageCourse;
+function restoreGarage(){
+  if(!garageCourse)return;
+  Ie=garageCourse;
+  garageCourse=null;
+  if(Re.c.id!==Ie.id)Re.load(Ie);
+  Re.selectCar(oe.car,er[oe.paint]);
+  R0();
+}
+function prepareStage(stage){
+  garageCourse??=Ie;
+  if(Re.c.id!==stage.track)Re.load(jh(stage.track));
+  Ie=Re.c;
+  R0();
+  Re.selectCar(fe.car,er[oe.paint]);
+  if(stage.gap)fe.s-=stage.gap;
+  const {boss,chapter}=stage;
+  grid=boss?[{...boss,boss:true,launch:1,number:Nl(chapter+1),model:carSpecs[boss.car].name}]:
+    slots.map((_,i)=>({...matchDriver(i,fe.car),pace:chapters[chapter].pace,launch:1}));
+  if(stage.knockout)fe.gate=1;
+}
+function starIcons(count){
+  return '<span class="starGrade" role="img" aria-label="'+count+' 星">'+
+    [1,2,3].map(n=>'<i class="star'+(n<=count?' lit':'')+'"></i>').join("")+'</span>';
+}
+function stageType(stage){
+  if(stage.boss)return "BOSS 对决";
+  if(stage.knockout)return "淘汰赛";
+  if(stage.gap)return "追逐赛";
+  if(stage.car!=null)return "指定车型";
+  const key=stage.goals.find(g=>g.key!=="rank")?.key;
+  return ({elapsed:"限时赛",drifts:"漂移赛",boosts:"喷气挑战",hits:"精准驾驶",topSpeed:"极速挑战"})[key]||"竞速赛";
+}
+function stageRule(stage){
+  if(stage.knockout)return "赛程 1/3、2/3 处各淘汰末位车手";
+  if(stage.gap)return "从常规起点后方 "+stage.gap+" 米起步";
+  if(stage.boss)return "单挑 "+stage.boss.name+" · "+carSpecs[stage.boss.car].name;
+  if(stage.goals.some(g=>g.key==="topSpeed"))return "在长直道接近极速时喷气";
+  if(stage.goals.some(g=>g.key==="boosts"))return "持续喷气 0.15 秒计一次，松开可再喷";
+  if(stage.goals.some(g=>g.key==="drifts"))return "单次计分漂移满 3 米计一次";
+  return "赢得至少 1 星，解锁下一关";
+}
+function goalList(stage,stars,driver=null,rank=0){
+  const values=driver?{rank:"第 "+rank+" 名",elapsed:io(driver.elapsed),hits:driver.hits+" 次",
+    topSpeed:driver.topSpeed+" km/h",boosts:driver.boosts+" 次",drifts:driver.drifts+" 次"}:null;
+  return '<div class="stageGoals">'+stage.goals.map(({key,label},i)=>
+    '<div class="'+(stars>i?'met':'')+'"><i class="star"></i>'+label+'<strong>'+
+    (values?values[key]:stars>i?"已获得":'<i class="coin"></i> +'+starCoins[i])+'</strong></div>').join("")+'</div>';
+}
+function chestIcon(){
+  return '<svg aria-hidden="true" viewBox="0 0 42 36" class="chestArt">'+
+    '<path fill="#131c30" d="M3 16V9L9 3H33L39 9V16ZM4 19H38V32H4Z"/>'+
+    '<path fill="currentColor" stroke="none" d="M9 4h5v12H9ZM28 4h5v12H28ZM9 19h5v12H9ZM28 19h5v12H28Z"/>'+
+    '<path fill="#131c30" d="M17 14h8v9h-8Z"/><path d="M21 17v3M6 10h30" stroke-width="1.5"/></svg>';
+}
+function showCareer(id){
+  const progress=readWallet().career;
+  const cleared=progress.stars.filter(Boolean).length;
+  selectedStage=stages[id-1]||stages[Math.min(cleared,stages.length-1)];
+  ue="career";clearInput();hs();
+  Se("race",false);
+  Zt("garage").inert=true;
+  Re.menu();
+  const route='<div class="tourMap">'+
+    '<div class="chapterHeading"><button id="prevChapter" aria-label="上一章">'+oo("left")+'</button>'+
+    '<strong id="chapterTitle"></strong><span id="chapterGrade"></span>'+
+    '<button id="nextChapter" aria-label="下一章">'+oo("right")+'</button></div>'+
+    '<div id="chapterTabs"></div><div id="stageGrid"></div>'+
+    '<div class="lootTitle">章节宝箱<span id="chestNote" role="status"></span></div>'+
+    '<div id="chestRow">'+chapterPrizes.map(({need,coins,power},i)=>
+      '<button id="chest'+i+'" aria-label="'+need+' 星宝箱，'+coins+' 金币和 '+power+' 体力">'+chestIcon()+
+      '<span><strong>'+need+' 星</strong><span class="loot"><span class="dayCoins"><i class="coin"></i>'+coins+
+      '</span><span class="dayPower"><i></i>'+power+'</span></span></span></button>').join("")+'</div></div>';
+  const body='<div id="tourTotal"></div>'+route+'<div id="stageDetail"></div>'+staminaLine();
+  Yl("CAREER　//　60", "生涯模式",body,sr("playStage","开始挑战")+sr("returnHome","返回首页",true));
+  Zt("prevChapter").onclick=()=>switchChapter(-1);
+  Zt("nextChapter").onclick=()=>switchChapter(1);
+  for(const [i] of chapterPrizes.entries())Zt("chest"+i).onclick=()=>claimChest(i);
+  Zt("playStage").onclick=()=>{
+    if(ue==="career"&&stageOpen(selectedStage,readWallet().career))Ri(false,selectedStage);
+  };
+  renderCareer(readWallet());
+  selectCardAction();
+  const map=Zt("stageGrid");
+  let swipe;
+  map.ontouchstart=e=>{swipe=e.touches.length===1?e.touches[0]:null};
+  map.ontouchend=e=>{
+    if(!swipe)return;
+    const dx=e.changedTouches[0].clientX-swipe.clientX,dy=e.changedTouches[0].clientY-swipe.clientY;
+    if(Math.abs(dx)>48&&Math.abs(dx)>1.6*Math.abs(dy)){
+      if(e.cancelable)e.preventDefault();
+      switchChapter(dx<0?1:-1);
+    }
+    swipe=null;
+  };
+}
+function switchChapter(step){
+  const chapter=(selectedStage.chapter+step+chapters.length)%chapters.length;
+  const progress=readWallet().career,first=chapter*10;
+  const next=stages.slice(first,first+10).find(s=>!progress.stars[s.id-1]);
+  chooseStage(next||stages[first+9]);
+}
+function chooseStage(stage){
+  selectedStage=stage;
+  renderCareer(readWallet());
+  selectCardAction();
+}
+function navigateCareer(dx,dy,confirm){
+  const buttons=cardButtons(),current=buttons[navCol];
+  if(!current){selectCardAction();return}
+  if(confirm){
+    if(current.dataset.stage)Zt("playStage").click();
+    else current.click();
+    return;
+  }
+  // Move in screen space along the two rows of the winding route.
+  const levels=[...Zt("stageGrid").querySelectorAll("button")];
+  const rows=[[Zt("prevChapter"),Zt("nextChapter")],levels.slice(0,5),levels.slice(5).reverse(),
+    buttons.filter(b=>b.closest("#chestRow")),buttons.filter(b=>b.closest(".actions"))].filter(row=>row.length);
+  const r=rows.findIndex(row=>row.includes(current)),row=rows[(r+dy+rows.length)%rows.length];
+  const x=rows[r]?.indexOf(current)??0;
+  const target=row[dx?(x+dx+row.length)%row.length:Math.min(x,row.length-1)];
+  if(target.dataset.stage)chooseStage(stages[+target.dataset.stage-1]);
+  const active=Zt(target.id);
+  navCol=cardButtons().indexOf(active);
+  highlight(active);
+}
+function renderCareer(wallet){
+  const progress=wallet.career,stage=selectedStage,c=stage.chapter,chapter=chapters[c];
+  const stars=progress.stars,total=chapterStars(progress,c),open=stageOpen(stage,progress);
+  const next=stars.indexOf(0),earned=stars[stage.id-1],car=stage.car??oe.car;
+  const previous=cardButtons()[navCol]?.id,focused=Zt("card").querySelector(".navFocus")?.id;
+  Ne("chapterTitle",Nl(c+1)+"　"+chapter.name);
+  Zt("chapterGrade").innerHTML='<i class="star lit"></i>'+total+' / 30';
+  Zt("tourTotal").innerHTML='<span>'+(next===-1?"全部通关":next+" / 60 关")+'</span><i class="star lit"></i>'+sumStars(stars)+' / 180';
+  Zt("chapterTabs").innerHTML=chapters.map(({name},i)=>{
+    const pending=chapterPrizes.some(({need},j)=>chapterStars(progress,i)>=need&&!(progress.chests[i]&(1<<j)));
+    return '<button id="chapter'+i+'" title="'+name+'" aria-label="第 '+(i+1)+' 章 '+name+(pending?'，有宝箱可领取':'')+
+      '" aria-pressed="'+(i===c)+'" class="'+(pending?'pending':'')+'"></button>';
+  }).join("");
+  chapters.forEach((_,i)=>Zt("chapter"+i).onclick=()=>switchChapter(i-c));
+  const path=['M10 25','H30','H50','H70','H90','V75','H70','H50','H30','H10'];
+  const reached=Me((next===-1?stages.length:next)-c*10,0,9);
+  Zt("stageGrid").innerHTML='<svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+
+    '<path d="'+path.join("")+'"/><path d="'+path.slice(0,reached+1).join("")+'"/></svg>'+
+    stages.slice(c*10,c*10+10).map((s,i)=>{
+      const locked=!stageOpen(s,progress),n=stars[s.id-1];
+      return '<button id="level'+s.id+'" data-stage="'+s.id+'" aria-pressed="'+(s===stage)+
+        '" aria-label="第 '+s.id+' 关 '+s.name+'，'+(locked?'未解锁':n+' 星')+'" class="'+
+        (locked?'locked ':n?'cleared ':'current ')+(s.boss?'duel':'')+'" style="grid-area:'+
+        (i<5?'1 / '+(i+1):'2 / '+(10-i))+'"><em>'+Nl(s.id)+(locked?'<i class="tinyLock"></i>':'')+
+        '</em>'+(s.boss?'<small>BOSS</small>':'')+starIcons(n)+'</button>';
+    }).join("");
+  for(const btn of Zt("stageGrid").querySelectorAll("button"))btn.onclick=()=>chooseStage(stages[+btn.dataset.stage-1]);
+  let count=0;
+  for(const [i,{need}] of chapterPrizes.entries()){
+    const chest=Zt("chest"+i),claimed=!!(progress.chests[c]&(1<<i)),ready=!claimed&&total>=need;
+    chest.disabled=!ready;
+    chest.className=claimed?"claimed":ready?"ready":"";
+    chest.querySelector("strong").textContent=claimed?"已领取":ready?"领取":need+" 星";
+    if(ready)count++;
+  }
+  Ne("chestNote",count?count+" 个可领取":"每章累计 10 / 20 / 30 星领取");
+  const poster=stage.boss?'<img alt="" src="'+helmetIcons[c]+'">':courseShape(stage.track);
+  const carLabel=(stage.car==null?"出战":ownedIds("cars",wallet).includes(car)?"指定":"借用")+" · "+carSpecs[car].name;
+  Zt("stageDetail").innerHTML='<div class="stageBanner'+(stage.boss?' showdown':'')+'"><div><span>'+
+    Nl(stage.id)+'　/　'+stageType(stage)+'</span><strong>'+stage.name+'</strong>'+starIcons(earned)+'</div>'+poster+'</div>'+
+    '<div class="tourSpec"><strong>'+eo[stage.track].name+'</strong><span>'+carLabel+'</span></div>'+
+    '<div class="stageTip">'+stageRule(stage)+'</div><div class="goalTitle">同一场逐星达成<span>首次得星奖励</span></div>'+
+    goalList(stage,earned);
+  const play=Zt("playStage");
+  play.toggleAttribute("data-locked",!open);
+  play.disabled=!open||getStamina().points<raceCost;
+  Ne("playStage",open?(earned?"再次挑战":stage.boss?"挑战 BOSS":"开始挑战"):"先过第 "+(stage.id-1)+" 关");
+  renderStamina();
+  if(previous&&Zt(previous)&&!Zt(previous).disabled){
+    navCol=cardButtons().indexOf(Zt(previous));
+    if(focused)highlight(Zt(previous));
+  }else selectCardAction();
+}
+function claimChest(i){
+  const chapter=selectedStage.chapter,prize=chapterPrizes[i];
+  withRaceLock(()=>{
+    if(ue!=="career"||selectedStage.chapter!==chapter)return;
+    const wallet=readWallet(),progress=wallet.career,flag=1<<i;
+    if((progress.chests[chapter]&flag)||chapterStars(progress,chapter)<prize.need)return;
+    progress.chests[chapter]|=flag;
+    grantReward(wallet,prize,Date.now());
+    Ne("chestNote","已领取 "+prize.coins+" 金币和 "+prize.power+" 点体力");
+  });
+}
+function renderStageBonus(){
+  if(!fe.stage||!Zt("stagePayout"))return;
+  Ne("stagePayout",fe.stageBonus==null?"结算中…":fe.stageBonus?"新星奖励 +"+fe.stageBonus+" 金币":
+    fe.stars?"本场未新增星级":"未达成一星目标");
+}
+function updateStageHud(){
+  const stage=fe.stage;
+  const stats={rank:cu(),elapsed:fe.elapsed,drifts:fe.drifts,hits:fe.hits,boosts:fe.boosts,topSpeed:fe.topSpeed};
+  const stars=stageStars(stage,stats);
+  const {key,target,label}=stage.goals[Math.min(stars,2)];
+  const meter=({drifts:"漂移",boosts:"喷气",hits:"撞墙",topSpeed:"极速"})[key];
+  const gate=fe.gate&&fe.gate<3?"淘汰点 "+fe.gate+"/3 · ":"";
+  const hint=meter?meter+" "+stats[key]+"/"+target:label;
+  Ne("stageHud",gate+"★".repeat(stars)+" "+hint);
+}
+function checkKnockout(){
+  if(!fe.gate||fe.gate>2)return;
+  const gate=Ie.length*fe.gate/3;
+  const active=[fe,...ni.filter(r=>!r.out)];
+  if(active.filter(r=>r.s>=gate).length<active.length-1)return;
+  const last=active.reduce((a,b)=>a.s<b.s?a:b);
+  last.out=fe.gate++;
+  Ne("rankSmall"," / "+(active.length-1));
+  if(last!==fe)return;
+  ue="out";clearInput();hs();Se("race",false);
+  Yl("KNOCKOUT　/　"+Nl(fe.stage.id),"本场被淘汰",
+    "<p>你在第 "+fe.out+" 个淘汰点排名末位。提前进入前 "+(active.length-1)+" 名即可继续比赛。本场未完赛，不计入历史和奖励。</p>"+
+    staminaLine(),sr("restart","重新挑战")+sr("stageMap","返回关卡",true),returnButton);
+  Zt("stageMap").onclick=()=>showCareer(fe.stage.id);
+}
+
 function startMatch(){
   if(ue==="match"||launchPending)return;
   if(getStamina().points<raceCost){insufficientPower();return}
@@ -8726,10 +9304,14 @@ function tickMatch(dt){
   if(matchTimer>=2.25&&grid.length===3)Ri(false);
 }
 let launchPending=false;
-async function Ri(practice=false){
+async function Ri(practice=false,stage=null){
   if(launchPending||ue==="shop")return;
+  if(!practice&&(Vn()||["pause","result","out"].includes(ue)))stage=fe.stage;
+  if(practice)stage=null;
+  const selected=ue==="career"?selectedStage:null,button=selected&&Zt("playStage");
   const available=wallet=>
-    ownedIds("cars",wallet).includes(oe.car)&&ownedIds("tracks",wallet).includes(je);
+    stage?stageOpen(stage,wallet.career)&&(stage.car!=null||ownedIds("cars",wallet).includes(oe.car)):
+      ownedIds("cars",wallet).includes(oe.car)&&ownedIds("tracks",wallet).includes(je);
   if(practice){
     const wallet=readWallet();
     if(!available(wallet)){ir();return}
@@ -8739,7 +9321,7 @@ async function Ri(practice=false){
   launchPending=true;
   try{
     await withRaceLock(()=>{
-      if(ue!==from||field!==grid)return;
+      if(ue!==from||field!==grid||selected&&(selected!==selectedStage||button!==Zt("playStage")))return;
       const wallet=readWallet();
       if(!available(wallet)){ir();return}
       const now=Date.now(),balance=getStamina(now);
@@ -8750,26 +9332,31 @@ async function Ri(practice=false){
         saveRaceData(walletKey,wallet);
       }
       saveRaceData(fullKey,now+balance.fullMs+(raceCost-refill)*rechargeMs);
-      launchRace(false,wallet);
+      launchRace(false,wallet,stage);
     });
   }finally{launchPending=false}
 }
-function launchRace(practice,wallet){
+function launchRace(practice,wallet,stage=null){
   if(ue!=="match")clearInput();
   rr=practice;
   fe=Yh();
+  fe.stage=stage;
+  fe.car=stage?.car??oe.car;
+  if(stage)prepareStage(stage);
   // Freeze the player's setup for the lap, even if a second tab buys an upgrade.
-  fe.spec=tunedCar(oe.car,wallet);
+  fe.spec=tunedCar(fe.car,wallet);
   fe.drifts=fe.driftMeters=fe.driftGap=0;
   if(!practice)Re.selectRivals(grid);
-  ni=practice?[]:Jh(Ie).map((r,i)=>Object.assign(r,grid[i]));
+  ni=practice?[]:Jh(Ie,grid.length).map((r,i)=>Object.assign(r,grid[i]));
   if(practice)fe.s=6;
   zl=1;so=false;Ii=practice?0:3;
   ue=practice?"race":"count";
   Xl(true);
   Se("rank",!practice);
   Se("mode",practice);
-  Ne("trackTitle",Ie.name+" · "+(practice?"第 1 圈":"1 圈"));
+  Ne("rankSmall"," / "+(ni.length+1));
+  Se("stageHud",!!stage);
+  Ne("trackTitle",stage?Nl(stage.id)+" · "+(stage.boss?"对决 "+stage.boss.name:Ie.name):Ie.name+" · "+(practice?"第 1 圈":"1 圈"));
   Re.trails.clear();
   Re.chase(fe,ni,0,true);
   hs();ql();Zl();
@@ -8814,6 +9401,7 @@ function P0(){
     "<p>触屏斜推可同时加速和转向。车速超过 <b>33 km/h</b> 后，转向并按住漂移蓄能。出弯时松开漂移，再按喷气加速。喷气需要车速超过 15 km/h。</p>"+
     "<p>正式发车和重开各消耗 5 点体力，体力上限 30 点，每 5 分钟恢复 1 点。自由练习免费，历史对局只记录正式完赛成绩。</p>"+
     "<p>正式完赛第 1 至 4 名依次奖励 "+prizeCoins.join("、")+" 金币，可在商城购买赛车和赛道。自由练习不发放金币。</p>"+
+    "<p>生涯模式每关获得 1 星即可继续，想拿 3 星需在同一场完成全部目标。每章累计 10、20、30 星可各领一个宝箱。指定车辆和赛道无需购买。</p>"+
     "<p>比赛按冲线顺序排名，自由练习不限圈数。菜单用上下选择、左右切换，按 Enter 或手柄 A 确认。</p>"+lu(),sr("got","知道了"));
   Zt("got").onclick=ir;
 }
@@ -8821,47 +9409,66 @@ function Fl(){
   if(!Vn())return;
   iu=ue;ue="pause";clearInput();hs();
   const hint=driveHints[device];
-  Yl("PAUSE　/　"+Ie.en,rr?"练习暂停":"比赛暂停",lu()+
-    '<p>'+hint[0]+'<br>'+hint[1]+'　'+hint[2]+'</p>'+(rr?"":staminaLine()),sr("resume","继续驾驶")+sr("restart","重新开始",true),returnButton);
+  const stage=fe.stage;
+  Yl("PAUSE　/　"+Ie.en,stage?Nl(stage.id)+" · "+stage.name:rr?"练习暂停":"比赛暂停",lu()+
+    (stage?goalList(stage,0,fe,cu()):"")+
+    '<p>'+hint[0]+'<br>'+hint[1]+'　'+hint[2]+'</p>'+(rr?"":staminaLine()),sr("resume","继续驾驶")+sr("restart","重新开始",true),
+    stage?'<div class="resultLinks"><button id="stageMap">返回关卡</button>'+returnButton+'</div>':returnButton);
+  if(stage)Zt("stageMap").onclick=()=>showCareer(stage.id);
   Zt("resume").onclick=Vl;
 }
 function Vl(){
   if(ue!=="pause")return;
   ue=iu;Xl(true);clearInput();hs();ql();Zl();
 }
-function cu(){return 1+ni.filter(ai=>ai.done||ai.s>fe.s).length}
+function cu(){return 1+ni.filter(ai=>!ai.out&&(ai.done||ai.s>fe.s)).length}
 function L0(){
-  ue="result";clearInput();hs();Se("race",false);Gl(je);
+  const track=Ie.id;
+  ue="result";clearInput();hs();Se("race",false);Gl(track);
   const {elapsed,points}=fe;
-  const best=oe.bests[je],record=!best||elapsed<best.time;
-  oe.bests[je]={time:record?elapsed:best.time,pts:Math.max(points,best?.pts||0)};
-  nr(".result."+je,oe.bests[je]);
-  const order=[fe,...ni].sort((a,b)=>a.done&&b.done?(a.elapsed-b.elapsed||Number(a===fe)-Number(b===fe)):b.s-a.s);
+  const best=oe.bests[track],record=!best||elapsed<best.time;
+  oe.bests[track]={time:record?elapsed:best.time,pts:Math.max(points,best?.pts||0)};
+  nr(".result."+track,oe.bests[track]);
+  const order=[fe,...ni].sort((a,b)=>{
+    if(a.out||b.out)return (b.out||3)-(a.out||3);
+    return a.done&&b.done?(a.elapsed-b.elapsed||Number(a===fe)-Number(b===fe)):b.s-a.s;
+  });
   const rank=order.indexOf(fe)+1;
   recordFinish(rank);
   showResult(order,rank,record);
 }
 function showResult(order,rank,record){
   ue="result";
-  const {points,maxChain,slideDist,drifts}=fe;
+  const {points,maxChain,slideDist,drifts,stage,stars}=fe;
   const results=order.map((r,i)=>entrant(r===fe?null:r,i+1,
-    r.done?io(r.elapsed):"剩 "+Math.ceil(Ie.length-r.s)+" m")).join("");
+    r.out?"已淘汰":r.done?io(r.elapsed):"剩 "+Math.ceil(Ie.length-r.s)+" m")).join("");
   const reward='<div class="finishPrize"><span><i class="coin" aria-hidden="true"></i>完赛奖励 <strong>+'+prizeCoins[rank-1]+' 金币</strong>'+
     '<strong id="finishXP">+'+rankXP[rank-1]+' XP</strong></span>'+
     '<span>余额 <strong id="finishCoins">'+readWallet().coins+'</strong></span>'+
     '<strong id="levelBonus" role="status" hidden></strong></div>';
-  const details='<div class="eventMeta">'+Ie.name+' · 1 圈<span>'+(record?"刷新个人纪录":"个人最佳 "+io(oe.bests[je].time))+'</span></div>'+
-    '<div class="gridList">'+results+'</div><div class="times"><div>漂移积分<b>'+points+'</b></div><div>连击得分<b>'+
-    maxChain+'</b></div><div>漂移距离<b>'+Math.round(slideDist)+' m</b></div></div>';
+  const details='<div class="eventMeta">'+Ie.name+' · 1 圈<span>'+(record?"刷新个人纪录":"个人最佳 "+io(oe.bests[Ie.id].time))+'</span></div>'+
+    '<div class="gridList">'+results+'</div>'+(stage?
+    '<div class="tourResult"><div>'+starIcons(stars)+'<strong id="stagePayout" role="status"></strong></div>'+goalList(stage,stars,fe,rank)+'</div>':
+    '<div class="times"><div>漂移积分<b>'+points+'</b></div><div>连击得分<b>'+
+    maxChain+'</b></div><div>漂移距离<b>'+Math.round(slideDist)+' m</b></div></div>');
   const taskLink='<button id="finishTasks"><span>本场漂移 '+drifts+' 次</span><span>每日任务 · <strong id="finishTaskStatus"></strong>  ›</span></button>';
-  Yl("FINISH　/　"+Ie.en,"比赛结算 · "+(rank===1?"冠军！":"第 "+rank+" 名"),details+reward+taskLink+staminaLine(),
-    sr("restart","再跑一次")+sr("nextRace","下一赛道",true),
-    '<div class="resultLinks">'+returnButton+'<button id="finishAchievements"></button></div>');
+  const next=stage&&stars>0&&stage.id<stages.length;
+  const actions=stage?(next?sr("nextStage",stage.boss?"下一章":"下一关")+sr("restart","再次挑战",true):
+    sr("restart","再次挑战")+sr("stageMap","返回关卡",true)):sr("restart","再跑一次")+sr("nextRace","下一赛道",true);
+  const outcome=stage?(stars?stage.id===60?"生涯通关！":"挑战成功":"挑战失败"):"比赛结算";
+  Yl(stage?"STAGE "+Nl(stage.id)+"　/　"+stage.name:"FINISH　/　"+Ie.en,outcome+" · "+(rank===1?"冠军！":"第 "+rank+" 名"),details+reward+taskLink+staminaLine(),
+    actions,'<div class="resultLinks">'+returnButton+(next?'<button id="stageMap">返回关卡</button>':'')+'<button id="finishAchievements"></button></div>');
   const back=()=>showResult(order,rank,record);
   renderLevelBonus();
   Zt("finishTasks").onclick=()=>showTasks(back);
   Zt("finishAchievements").onclick=()=>showAchievements(back);
   renderAchievements(readWallet());
+  if(stage){
+    renderStageBonus();
+    Zt("stageMap").onclick=()=>showCareer(stage.id);
+    if(next)Zt("nextStage").onclick=()=>showCareer(stage.id+1);
+    return;
+  }
   Zt("nextRace").onclick=()=>{
     if(getStamina().points<raceCost){insufficientPower();return}
     stepTrack(1);startMatch();
@@ -8887,6 +9494,7 @@ function D0(){
   Zt("next").onclick=()=>stepTrack(1);
   Zt("prev").onclick=()=>stepTrack(-1);
   Zt("practice").onclick=()=>Ri(true);
+  Zt("careerBtn").onclick=()=>showCareer();
   Zt("start").onclick=startMatch;
   Zt("help").onclick=P0;
   Zt("pause").onclick=Fl;
@@ -8914,7 +9522,7 @@ function D0(){
   window.addEventListener("resize",()=>{
     Re.resize();
     if(ue==="shop")previewShop(0);
-    else if(["menu","guide","match","energy","history","profile","daily","tasks","achievements","upgrade"].includes(ue))Re.menu();
+    else if(["menu","guide","match","energy","history","profile","daily","tasks","achievements","upgrade","career"].includes(ue))Re.menu();
     else Re.chase(fe,ni,0,true);
     Se("full",!!document.fullscreenEnabled&&(ue==="menu"||innerWidth>740));
   });
@@ -8936,6 +9544,7 @@ function updateBoostGauge(fuel){
 }
 function U0(){let i=-1,t=0;for(let n=0;n<=100;n+=6){let s=Ie.sample(fe.s+n).k;if(Math.abs(s)>.008){i=n,t=s;break}}let e=i===-1?"straight":t>0?"turnL":"turnR";return Zt("routeInfo").dataset.sign!==e&&(Zt("routeInfo").dataset.sign=e,Zt("routeInfo").innerHTML=oo(e)+'<span id="routeText"></span>'),Ne("routeText",i===-1?Ie.length-fe.s<140?"\u7EC8\u70B9":"\u76F4\u9053":i<12?t>0?"\u5DE6\u5F2F":"\u53F3\u5F2F":i+" m"),i}function Zl(){let i=fe,t=Math.round(i.v*3.6);Ne("pos",cu()),Ne("stopwatch",io(fe.elapsed)),Ne("gear",i.gear),Ne("velocity",String(t).padStart(3,"0")),updateBoostGauge(i.fuel),Zt("progress").style.width=100*Me(i.s/Ie.length,0,1)+"%",Ne("notify",Ii>0?Math.ceil(Ii):fe.elapsed<.77&&!rr?"GO!":""),Ne("banked","\u6F02\u79FB\u79EF\u5206  "+i.points);let e=i.chain>1;Ne("slideLabel",e?"DRIFT  \xD7"+i.combo:i.scoreLife>0?"\u8FDE\u51FB\u7ED3\u7B97":""),Ne("points",e?Math.floor(i.chain):i.scoreLife>0?"+"+i.banked:"");  const distance=U0();
   ou();
+  if(fe.stage)updateStageHud();
   const hints=driveHints[device];
   let hint="";
   if(i.v<1||Ii>0)hint=hints[0];
@@ -8967,7 +9576,11 @@ function N0(dt){
     fe.driftGap+=dt;
     if(fe.driftGap+1e-9>=.2)fe.driftMeters=0;
   }
-  for(const driver of ni)$h(driver,Ie,fe,dt);
+  for(const driver of ni)if(!driver.out)$h(driver,Ie,fe,dt);
+  if(fe.gate){
+    checkKnockout();
+    if(fe.out)return;
+  }
   if(!fe.done)return;
   if(!rr){L0();return}
   zl++;fe.s-=Ie.length;fe.done=false;fe.elapsed=0;
