@@ -1,0 +1,89 @@
+// Run with node --test tests/career.test.mjs. The game ships as one self-contained HTML file.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const start=html.indexOf('const chapterSize=');
+const end=html.indexOf('function readWallet()',start);
+assert.ok(start>0&&end>start);
+const {stages,readCareer,currentStage,stageOpen,stageStars,settleStage,stageCost,canEase,updateChallenge}=
+  runInNewContext(html.slice(start,end)+
+    '\n({stages,readCareer,currentStage,stageOpen,stageStars,settleStage,stageCost,canEase,updateChallenge})',
+    {raceCost:5,driftTarget:3,Me:(n,min,max)=>Math.min(max,Math.max(min,n))});
+
+test('six uninterrupted chapters, original duels, two elite races each and all 50 circuits',()=>{
+  assert.equal(stages.length,180);
+  assert.equal(new Set(stages.map(t=>t.track)).size,50);
+  assert.deepEqual(Array.from(stages.filter(t=>t.boss),t=>t.track),[1,13,4,11,19,22]);
+  for(const [i,t] of stages.entries()){
+    assert.equal(t.id,i+1);
+    assert.equal(t.chapter,Math.floor(i/30));
+    assert.equal(!!t.boss,i%30===29);
+    assert.equal(t.elite,[9,19].includes(i%30));
+    assert.ok(t.track>=0&&t.track<50&&t.pace>0);
+    assert.equal(t.goals.length,3);
+    const ideal={rank:1,elapsed:1,hits:0,points:1000,drifts:20,apex:3,splits:3,
+      maxChain:500,passes:3,streak:3,topSpeed:250,boosts:t.goals.some(g=>g.max)?0:10};
+    assert.equal(stageStars(t,ideal),3,t.name);
+    assert.equal(stageStars(t,{...ideal,easy:true}),1);
+    assert.equal(stageStars(t,{...ideal,out:1}),0);
+  }
+});
+
+test('60-slot saves keep inherited chests, wins and gaps after a second read',()=>{
+  const p=readCareer(readCareer({stars:Array(60).fill(3),chests:Array(6).fill(7)}));
+  assert.equal(currentStage(p).id,10);
+  assert.equal(p.stars.reduce((a,b)=>a+b),180);
+  assert.ok(p.chests.every(mask=>mask===7));
+  assert.ok(stageOpen(stages[29],p));
+  assert.ok(!stageOpen(stages[10],p));
+});
+
+test('retries are stage-bound, run out, survive reload and clear on success',()=>{
+  for(const [id,free] of [[1,1],[10,2],[30,3]]){
+    const stage=stages[id-1];
+    let p=readCareer({version:2,stars:Array(id-1).fill(3)});
+    for(let attempt=0;attempt<5;attempt++){
+      const cost=stageCost(stage,p);
+      assert.equal(cost,attempt%(free+1)===0?5:0);
+      if(!cost)p.retry.free--;
+      settleStage({stage,cost},{stars:0},p);
+      p=readCareer(p);
+      assert.equal(canEase(stage,p),attempt===4);
+      assert.equal(stageCost(stages[id],p),5);
+    }
+    const race={stars:1};
+    settleStage({stage,cost:stageCost(stage,p)},race,p);
+    assert.equal(race.bonus,10);
+    assert.equal(p.retry,undefined);
+    assert.equal(stageCost(stage,p),2);
+    assert.equal(currentStage(p).id,id+1);
+    for(const [stars,bonus] of [[3,40],[1,0],[0,0]]){
+      const replay={stars};
+      settleStage({stage,cost:2},replay,p);
+      assert.equal(replay.bonus,bonus);
+      assert.equal(p.stars[id-1],3);
+      assert.equal(p.retry,undefined);
+    }
+  }
+});
+
+test('passes require clearance, a repass cannot score twice and each drift zone counts once',()=>{
+  const d={s:0,run:0,passes:0,streak:0,checked:0,corners:[{center:40,meters:0}],apex:0};
+  const field=[{s:3,ahead:true},{s:18,ahead:true}];
+  const tick=(s,slide=0)=>{d.s=s;updateChallenge(d,{length:1000},field,slide,false)};
+  tick(5);assert.equal(d.passes,0);
+  tick(8);tick(-2);tick(10);tick(23,2);
+  assert.equal(d.passes,2);assert.equal(d.streak,1);assert.equal(d.apex,0);
+  tick(35,1);tick(40,5);assert.equal(d.apex,1);
+});
+
+test('the final duel requires victory, then at most two wall hits, then a clean timed win',()=>{
+  const duel=stages[179];
+  for(const [rank,hits,elapsed,stars] of [[2,0,79,0],[1,3,79,1],[1,2,79,2],[1,0,80.01,2],[1,0,80,3]]){
+    assert.equal(stageStars(duel,{rank,hits,elapsed}),stars);
+  }
+  assert.equal(stageStars(duel,{rank:2,easy:true}),0);
+});
