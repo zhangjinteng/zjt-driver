@@ -245,97 +245,15 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 .levelTrack{display:block;grid-column:1/-1;background:#42526b;transform:skewX(-18deg)}
 .levelTrack i{display:block;height:100%;background:var(--xp)}
 #homeLevel .levelTrack{height:3px}
-.driverProgress{margin-top:1.2em;padding:1em 1.1em;background:linear-gradient(105deg,#1c3950,#16273d);border-left:3px solid #68edff}
-#profileLevel{gap:.54em}
-#profileLevel .levelNum{font-size:1.45em}
-#profileLevel .levelNum::before{content:"车手等级";font-size:.64em;font-style:normal;color:#f4f9ff;margin-right:.65em}
-#profileLevel .levelTrack{height:6px;background:#08172b}
-.levelRules{display:grid;gap:.28em;margin-top:.78em;color:#c6d7ec;font-size:.88em}
-#upgradeRule{color:#ffda82;font-weight:750}
 #driverName,.entry .driverLabel{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #driverName{max-width:9em;font-weight:900}
 .entry.player strong{display:flex;align-items:center;gap:.5em;min-width:0;padding-right:.45em}
 .entry .driverLabel{font-size:1em;color:inherit}
 .entry .driverPhoto{width:1.87em}
-#card[data-mode=profile]{width:min(510px,92vw);max-height:96vh}
-.identity,.nameField label,#helmets{display:flex;align-items:center;justify-content:space-between}
-.identity{gap:1.4em}
-#portrait{width:clamp(76px,7.5vw,100px);flex:none;padding:3px;border-radius:50%;border:2px solid var(--acid)}
-#portrait img{width:100%}
-.nameField{flex:1;min-width:0}
-#nameCount{font-variant-numeric:tabular-nums;color:#b3c2d9;font-weight:600}
-#nameCount.invalid,#profileHint.invalid{color:#ffb27a}
-#card #profileName{
- display:block;width:100%;padding:.68em .85em;margin-top:.48em;border:1px solid #4b5971;border-radius:4px;
- color:white;background:#0a1120;font:inherit;font-weight:800;font-size:max(16px,1.05em);caret-color:var(--acid);
- user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;touch-action:manipulation;
-}
-#profileName:focus{outline:2px solid var(--acid);outline-offset:0}
-#card #profileName[aria-invalid=true]{border-color:#ffb27a}
-#avatarLabel{margin:1.3em 0 .7em}
-#helmets button{width:14.2%;padding:2px;border:2px solid transparent;border-radius:50%}
-#helmets img{width:100%}
-#helmets button[aria-pressed=true]{border-color:var(--acid);background:#283122}
-#helmets button:hover{filter:brightness(1.18)}
-#helmets button.navFocus{outline:2px solid white;outline-offset:2px}
-#profileStats{margin:.45em 0 1em;padding:1em 0;display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(105deg,#26334a,#1a2539);border-left:3px solid var(--acid)}
-#profileStats div{text-align:center;font-size:.86em;color:#c4cee0}
-#profileStats div+div{border-left:1px solid #455069}
-#profileStats b{display:block;font-style:italic;font-weight:950;font-size:1.7em;line-height:1.15;margin-top:.22em;color:white}
-#profileStats #wins{color:var(--acid)}
-#profileHint{color:#afbfda;font-size:.88em;line-height:1.5}
-@media(max-height:600px) and (min-aspect-ratio:1/1){
- #card[data-mode=profile] .cap{float:right}
- #portrait{width:58px;padding:2px}
- #card #profileName{margin-top:.22em;padding:.32em .6em}
- #card[data-mode=profile] .identity{gap:.96em}
- #card[data-mode=profile]{padding:10px 23px;width:min(462px,93vw)}
- #avatarLabel{margin:.56em 0 .4em}
- #helmets button{width:12%}
- #profileStats{margin:.6em 0;padding:.62em 0}
- #profileStats b{display:inline;font-size:1.3em;margin-left:.5em}
-}
-@media(max-width:420px){
- #portrait{width:72px}
- .identity{gap:1em}
- #helmets button{padding:1px}
-}
 @media(max-width:505px){
  .entry{grid-template-columns:15% 37% 14% 34%}
  .entry.player strong{gap:.32em;padding-right:.22em}
  .entry .driverPhoto{width:1.6em;flex-shrink:0}
-}
-@media(max-height:355px) and (min-aspect-ratio:1/1){
- #card[data-mode=profile] .actions{margin-bottom:0}
-}
-@media(max-width:530px) and (orientation:portrait),(max-height:800px){
- #card[data-mode=profile]{font-size:clamp(12px,2vh,15px);padding-block:1em}
- .driverProgress{padding:.64em .85em;margin-top:.82em}
- .levelRules{margin-top:.54em}
- #profileStats{padding:.68em 0;margin-bottom:.6em}
-}
-@media(min-width:440px) and (max-height:490px) and (orientation:landscape){
- #card[data-mode=profile]{display:grid;grid-template-columns:1fr 1fr;gap:.6em 1.5em;width:min(94vw,780px);padding:1em 1.4em}
- #card[data-mode=profile] .cap{grid-area:1/2;text-align:right;margin:0;align-self:center}
- #card[data-mode=profile] h2{grid-area:1/1;font-size:1.65em;margin:0}
- .identity{grid-area:2/1}
- #avatarLabel{grid-area:3/1;margin:0}
- #helmets{grid-area:4/1}
- #helmets button{width:15%}
- .driverProgress{grid-area:2/2/4/3;margin:0}
- #profileStats{grid-area:4/2;margin:0;align-items:center}
- #profileStats b{display:block;margin:.2em 0 0}
- #profileHint{grid-area:5/1;align-self:center}
- #card[data-mode=profile] .actions{grid-area:5/2;margin:0}
- #card[data-mode=profile] #storageNote{grid-column:1/-1}
-}
-@media(min-width:440px) and (max-width:539px) and (max-height:490px) and (orientation:landscape){
- #card[data-mode=profile]{padding-inline:10px;column-gap:.8em}
- .driverProgress{padding:.52em}
- #profileLevel{font-size:11px}
- .levelRules{font-size:10px}
- #portrait{width:45px}
- #card[data-mode=profile] .actions button{padding:0 .42em}
 }
 /* Wallet and finish screen */
 .coin{
@@ -754,14 +672,14 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #tierReward>span:first-child{margin-right:auto;font-size:.86em;color:var(--soft)}
 #tierReward .dayCoins,#tierReward .dayPower{font-size:1.1em}
 .trophyBoard{display:flex;flex-direction:column;gap:.62em;min-width:0;min-height:0}
-:is(#achievementTabs,#logFilters){display:flex;gap:.48em}
-:is(#achievementTabs,#logFilters) button{
+:is(#achievementTabs,#logFilters,#profileTabs){display:flex;gap:.48em}
+:is(#achievementTabs,#logFilters,#profileTabs) button{
  flex:1;min-width:0;background:#202e44;color:#cfdbef;border-bottom:2px solid #435674;gap:.65em;
  height:3.08em;font-weight:900;clip-path:var(--slant);font-size:1.03em;
 }
-:is(#achievementTabs,#logFilters) button[aria-pressed=true]{background:linear-gradient(100deg,#694624,#473427);color:#ffdc7a;border-color:var(--gold)}
-:is(#achievementTabs,#logFilters) small{font-style:italic;font-weight:850;font-size:.92em}
-:is(#achievementTabs,#logFilters) em{background:#ffd163;color:#211a0a;font-size:.77em;font-weight:850;font-style:normal;padding:.25em .58em;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+:is(#achievementTabs,#logFilters,#profileTabs) button[aria-pressed=true]{background:linear-gradient(100deg,#694624,#473427);color:#ffdc7a;border-color:var(--gold)}
+:is(#achievementTabs,#logFilters,#profileTabs) small{font-style:italic;font-weight:850;font-size:.92em}
+:is(#achievementTabs,#logFilters,#profileTabs) em{background:#ffd163;color:#211a0a;font-size:.77em;font-weight:850;font-style:normal;padding:.25em .58em;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
 #chapterStars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.34em}
 #chapterStars div,#chapterStars strong{display:flex;align-items:center;justify-content:center;gap:.5em}
 #chapterStars div{background:#1a283d;color:#b7c8e1;padding:.65em .16em;font-size:.84em;white-space:nowrap}
@@ -819,7 +737,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #card.clubPanel .tier:is(:focus-visible,.navFocus){background:#31445d;color:white;box-shadow:inset 0 0 0 2px white}
 @media(hover:hover){
  .tier:hover{filter:brightness(1.18)}
- :is(#achievementTabs,#logFilters) button:hover{color:white}
+ :is(#achievementTabs,#logFilters,#profileTabs) button:hover{color:white}
 }
 @media(prefers-reduced-motion:no-preference){
  .tierBar i,#tierMeter i,#trophyProgress i{transition:width .25s ease-out}
@@ -829,8 +747,8 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  @keyframes creditIn{from{opacity:.4;transform:translateX(.6em)}}
 }
 #card.clubPanel #returnHome.navFocus{color:#101827}
-#card.clubPanel :is(#achievementTabs,#logFilters) .navFocus{background:#304669;color:white;border-color:transparent}
-#card.clubPanel :is(#achievementTabs,#logFilters) .navFocus[aria-pressed=true]{background:#68451d;color:#ffe089}
+#card.clubPanel :is(#achievementTabs,#logFilters,#profileTabs) .navFocus{background:#304669;color:white;border-color:transparent}
+#card.clubPanel :is(#achievementTabs,#logFilters,#profileTabs) .navFocus[aria-pressed=true]{background:#68451d;color:#ffe089}
 @media (orientation:portrait),(max-width:720px) and (min-height:600px){
  #card.clubPanel{
   width:min(95vw,42em);height:min(95vh,59em);--gap:.78em;--gutter:1em;
@@ -852,7 +770,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #tierHint{line-height:1.45;min-height:2.9em;margin-top:.36em;font-size:.85em}
  #tierReward{margin-top:.52em;padding-top:.52em;font-size:.92em}
  .trophyBoard{gap:.4em}
- :is(#achievementTabs,#logFilters) button{height:3.18em;gap:.48em}
+ :is(#achievementTabs,#logFilters,#profileTabs) button{height:3.18em;gap:.48em}
  #chapterStars div{padding:.48em .1em;flex-direction:column;gap:.2em}
  .tier{padding-inline:.78em;grid-template-columns:29% minmax(0,1fr) 24%}
  .careerStat{font-size:.95em;grid-template-columns:2.27em 1fr;column-gap:.56em}
@@ -865,9 +783,9 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 }
 @media (max-width:540px) and (orientation:portrait){
  #card.clubPanel{--gutter:.76em;--notch:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
- :is(#achievementTabs,#logFilters) button{gap:.38em;font-size:.97em}
- :is(#achievementTabs,#logFilters) button.ready small{display:none}
- :is(#achievementTabs,#logFilters) em{font-size:.84em}
+ :is(#achievementTabs,#logFilters,#profileTabs) button{gap:.38em;font-size:.97em}
+ :is(#achievementTabs,#logFilters,#profileTabs) button.ready small{display:none}
+ :is(#achievementTabs,#logFilters,#profileTabs) em{font-size:.84em}
 }
 @media (max-width:720px) and (orientation:portrait){
  .tier{grid-template-columns:32% minmax(0,1fr) 18%;gap:3%;padding-inline:.66em .42em}
@@ -899,7 +817,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 @media (orientation:portrait) and (max-height:545px){
  #card.clubPanel{--gap:.38em;height:96vh}
  #card.clubPanel .actions{gap:.33em}
- :is(#achievementTabs,#logFilters) button{height:2.78em}
+ :is(#achievementTabs,#logFilters,#profileTabs) button{height:2.78em}
  .tierTrack{row-gap:.18em}
  .careerStat,.tierPayout{row-gap:.06em;line-height:1}
  .tierBar{height:.28em}
@@ -920,7 +838,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #tierHint{line-height:1.4;min-height:2.8em;font-size:.9em}
  #tierReward{margin-top:.42em;padding-top:.42em;gap:.8em}
  .trophyBoard{gap:.38em}
- :is(#achievementTabs,#logFilters) button{height:2.65em}
+ :is(#achievementTabs,#logFilters,#profileTabs) button{height:2.65em}
  #chapterStars div{padding:.42em .12em}
  :is(#achievementList,#taskList){gap:.28em}
  .tier{padding-inline:.74em;gap:3%}
@@ -937,7 +855,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #tierReward{gap:.53em;font-size:.9em}
  .tierInfo{padding-inline:.75em}
  #chapterStars div{flex-direction:column;gap:.06em}
- :is(#achievementTabs,#logFilters) button.ready small{display:none}
+ :is(#achievementTabs,#logFilters,#profileTabs) button.ready small{display:none}
  .tier{grid-template-columns:32% minmax(0,1fr) 18%;padding-inline:.6em .32em}
  .tierPayout{grid-template-columns:1fr;gap:.22em;padding-left:.78em}
  .tierPayout :is(.dayCoins,.dayPower){justify-self:start}
@@ -1895,10 +1813,7 @@ svg.rankBadge{width:4em;height:auto;fill:none;stroke:none;flex:none;overflow:vis
 #driverHonor{display:flex;gap:.22em;align-items:center;font-size:.76em}
 #driverHonor:empty{display:none}
 #driverHonor .rankBadge{width:2.25em}
-#profileBtn .driverPhoto,#portrait img{border-color:var(--ring,var(--acid));box-shadow:0 0 0 2px #071122,0 0 .52em var(--ring,#0000)}
-#leagueStats{display:flex;align-items:center;gap:.65em;padding:.52em .75em;margin:.48em 0;background:#223450;clip-path:var(--slant)}
-#leagueStats>div{display:grid;grid-template-columns:1fr 1fr;gap:.5em;flex:1;font-size:.87em;color:#becee9}
-#leagueStats b{color:#ffda80}
+#profileBtn .driverPhoto{border-color:var(--ring,var(--acid));box-shadow:0 0 0 2px #071122,0 0 .52em var(--ring,#0000)}
 #card:is([data-mode=league],[data-mode=gear]){width:min(94vw,46em);--gold:#ffcf53;--mint:#66e7c2;padding:1.48em;background:linear-gradient(120deg,#1c2c46,#0a1427);border-top:3px solid var(--gold)}
 #card:is([data-mode=league],[data-mode=gear]) h2{font-size:1.8em;margin-bottom:.42em}
 #card:is([data-mode=league],[data-mode=gear]) .actions{position:sticky;bottom:-1.5em;padding:.82em 0 .5em;background:#101c30;z-index:1;margin-top:.82em}
@@ -1948,10 +1863,6 @@ svg.rankBadge{width:4em;height:auto;fill:none;stroke:none;flex:none;overflow:vis
 @media(prefers-reduced-motion:reduce){#rankResult .leagueMeter i{animation:none}}
 :is(#achievementList,#taskList){overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;grid-auto-rows:minmax(4.1em,1fr)}
 @media(max-height:500px) and (orientation:landscape){
- #card[data-mode=profile] #leagueStats{grid-column:1/-1;grid-row:5;margin:0;padding:.27em .5em}
- #leagueStats .rankBadge{width:2.55em}
- #leagueStats>div{grid-template-columns:repeat(4,auto)}
- #card[data-mode=profile] :is(.actions,#profileHint){grid-row:6}
  #card .gridReady .rankBadge{width:2.4em}
  #rankResult{padding:.35em .8em;gap:.55em;font-size:.89em}
  #rankResult .rankBody{gap:.28em}
@@ -1962,9 +1873,6 @@ svg.rankBadge{width:4em;height:auto;fill:none;stroke:none;flex:none;overflow:vis
 }
 @media(max-width:680px){
  #driverHonor{position:absolute;top:94%;left:0;font-size:.76em;background:#111e33}
- #leagueStats{padding:.4em}
- #leagueStats .rankBadge{width:2.9em}
- #leagueStats>div{font-size:.8em}
  #card:is([data-mode=league],[data-mode=gear]){padding:1em}
  #card:is([data-mode=league],[data-mode=gear]) .actions{bottom:-1em}
  .prizeLine,.gearRow{font-size:.85em;padding:.4em;gap:.42em}
@@ -1985,6 +1893,149 @@ svg.rankBadge{width:4em;height:auto;fill:none;stroke:none;flex:none;overflow:vis
 }
 
 
+/* Driver profile shares the achievement panel's header, switcher and footer. */
+#profileLevel{grid-area:total;justify-self:end;align-self:center;width:17em;gap:.55em;--xp:var(--gold)}
+#profileLevel .levelNum{font-size:1.64em}
+#profileLevel .levelTrack{height:.5em;mask:repeating-linear-gradient(90deg,#000 0 calc(100%/15 - 2px),transparent calc(100%/15 - 2px) calc(100%/15))}
+#profileLevel .levelTrack i{background:linear-gradient(90deg,#fb9c28,#ffe781)}
+.driverSheet{grid-template-columns:34% minmax(0,1fr)}
+.driverPass{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;clip-path:var(--notch);background:#15243b;box-shadow:inset 0 0 0 1px var(--rim)}
+#portrait{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--ring) 31%,transparent),transparent 71%),linear-gradient(115deg,#283954,#101d33)}
+#portrait::before{background:repeating-linear-gradient(-23deg,#ffe8a9a6 0 2px,transparent 2px 11px);mask-image:linear-gradient(170deg,transparent 24%,#0007,transparent 78%)}
+#portrait::after{mask-image:linear-gradient(150deg,#000,transparent 42% 55%,#000)}
+#previewPhoto{height:78%;max-width:86%;min-height:0;border:3px solid var(--ring);box-shadow:0 0 0 4px #0b1324,0 0 0 6px var(--ring),0 .48em 1.4em #000a}
+#profileHonor{display:flex;align-items:center;gap:.35em;position:absolute;bottom:.5em;clip-path:var(--slant);background:#07101fee;padding:.22em 1em;font-weight:900;font-style:italic}
+#profileHonor:empty{display:none}
+#profileHonor svg{position:static;width:2em}
+.passFields{min-width:0;padding:1em 1.22em 1.18em;display:grid;gap:.52em}
+.passFields label,#avatarLabel,#helmets{display:flex;align-items:center;justify-content:space-between}
+.passFields small{color:var(--soft);font-weight:600;font-size:.88em}
+#avatarLabel{margin-top:.5em}
+#card #profileName{
+ display:block;width:100%;padding:0 .7em;height:2.5em;border:1px solid #536584;border-radius:3px;
+ color:white;background:#0c1628;font:inherit;font-size:max(16px,1.08em);font-weight:800;caret-color:var(--gold);
+ user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;touch-action:manipulation;
+}
+#profileName:focus{outline:2px solid var(--gold);outline-offset:0}
+#card #profileName[aria-invalid=true]{border-color:#ffa486}
+#card #nameCount.invalid,#card #profileHint.invalid{color:#ffac8a}
+#helmets button{width:15.4%;max-width:4.2em;padding:2px;border:2px solid transparent;border-radius:50%}
+#helmets img{width:100%;pointer-events:none}
+#helmets button[aria-pressed=true]{border-color:var(--gold);background:#0b172a}
+#card #helmets button:is(:focus-visible,.navFocus){outline:2px solid white;outline-offset:1px}
+.driverBoard{gap:.78em;justify-content:space-between}
+#leagueStats{
+ flex:1.25;display:flex;align-items:center;gap:1em;padding:.76em 1.18em;clip-path:var(--notch);
+ background:linear-gradient(106deg,color-mix(in srgb,var(--metal) 22%,#15223a),#192843 72%);border-left:4px solid var(--metal);
+}
+#leagueStats>.rankBadge{width:6.4em;max-height:100%}
+.passRank{flex:1;display:grid;gap:.64em;font-size:.86em;color:#d9e5fa;min-width:0}
+.passRank>div{display:flex;justify-content:space-between;align-items:baseline;gap:.25em;flex-wrap:wrap}
+.passRank strong{font-size:1.61em;color:white;font-style:italic;font-weight:950}
+#card .passRank b{font-size:1.2em;color:var(--metal);font-style:italic}
+.passRecords{border-left:1px solid var(--rim);padding-left:1.25em;display:grid;gap:.58em;color:var(--soft);font-size:.92em;min-width:9.3em}
+.passRecords span{display:flex;justify-content:space-between;align-items:baseline;gap:1.1em}
+#card .passRecords b{color:white;font-size:1.2em;font-style:italic}
+#profileReport{flex:3;display:grid;grid-template-rows:1.2fr 1fr 1fr;gap:.62em;min-height:0}
+#profileStats{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;background:linear-gradient(110deg,#233652,#1a2941);clip-path:var(--notch)}
+#profileStats div{text-align:center;min-width:0}
+#profileStats div+div{border-left:1px solid var(--rim)}
+#profileStats dt{color:#bfcee4;font-size:.91em}
+#profileStats dd{margin:.18em 0 0;font-size:1.68em;font-style:italic;line-height:1.14;font-weight:950;overflow-wrap:anywhere}
+#profileStats div:nth-child(2) dd{color:var(--gold)}
+.passMetric{--tone:#67e1ff;display:flex;align-items:center;gap:.92em;padding:.46em 1em;background:linear-gradient(105deg,#20324b,#18263b);clip-path:var(--notch);font-weight:850}
+.passMetric:last-child{--tone:var(--gold)}
+.passMetric svg{width:2.5em;height:2.5em;padding:.4em;clip-path:var(--notch);color:var(--tone);background:color-mix(in srgb,currentColor 13%,transparent);fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.passMetric strong{margin-left:auto;color:var(--tone);font-size:1.12em;font-style:italic}
+.passMetric small{color:#c7d4e8;font-size:.92em}
+.passTrack{flex:1;margin:0 .55em;transform:skewX(-17deg);height:.45em;background:#43516b}
+.passTrack i{display:block;height:100%;background:linear-gradient(90deg,var(--tone),#fffc)}
+#profileHint{font-weight:800}
+.passRewards{display:flex;align-items:center;gap:.72em;font-size:.88em;margin-top:.12em;color:var(--soft)}
+.passRewards>span:first-child{padding-right:.86em;border-right:1px solid var(--rim)}
+.passRewards :is(.dayCoins,.dayPower){font-size:1.12em}
+#card.clubPanel #saveProfile{flex:none;width:29%}
+#card #saveProfile:not(.navFocus){background:linear-gradient(112deg,#ffe47c,#ffbd3b);color:#121720}
+#card.clubPanel #cancelProfile{min-width:18%}
+@media (prefers-reduced-motion:no-preference){
+ #previewPhoto,#profileReport>*{animation:passReveal .24s ease-out}
+ @keyframes passReveal{from{opacity:.4;transform:translateY(.52em)}}
+}
+@media (orientation:portrait),(max-width:720px) and (min-height:600px){
+ #profileLevel{width:12em;font-size:.93em}
+ .driverSheet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .driverPass{grid-template-rows:repeat(4,auto);grid-template-columns:30% 1fr}
+ .passFields{display:contents}
+ #portrait{grid-row:1/4;grid-column:1}
+ .passFields label,#avatarLabel,#card #profileName{grid-column:2;width:91%;justify-self:center}
+ .passFields label{margin:.6em 0 .32em}
+ #avatarLabel{margin:.56em 0 .5em}
+ #helmets{grid-column:1/-1;padding:.36em .66em;background:#1d2e47}
+ #helmets button{max-width:3.55em;padding:1px}
+ #previewPhoto{height:auto;width:73%;max-height:82%}
+ #portrait:has(#profileHonor:not(:empty)) #previewPhoto{width:65%;align-self:start;margin-top:10%}
+ #profileHonor{bottom:.25em;font-size:.8em}
+ .passRewards{justify-content:center}
+ #card.clubPanel #saveProfile{width:auto;flex:1}
+ #card.clubPanel #cancelProfile{min-width:34%}
+}
+@media (max-width:940px),(max-height:570px){
+ .driverBoard,#profileReport{gap:.49em}
+ #leagueStats{gap:.76em;padding:.66em .8em}
+ #leagueStats>.rankBadge{width:4.5em}
+ .passRank{gap:.51em}
+ .passRecords{padding-left:.82em}
+ .passMetric{gap:.65em;padding:.34em .68em}
+ .passMetric strong{font-size:1em}
+ .passMetric svg{width:2.1em;height:2.1em}
+ .passTrack{margin:0}
+ #profileStats dd{font-size:1.4em}
+ #card #profileName{height:2.16em}
+}
+@media (max-width:700px),(orientation:portrait){
+ #leagueStats{display:grid;grid-template-columns:4.6em 1fr;grid-template-rows:1fr auto;gap:.52em .8em}
+ .passRecords{grid-column:1/-1;display:flex;justify-content:space-around;gap:.8em;border-left:0;border-top:1px solid var(--rim);padding:.48em 0 0}
+ .passRecords span{gap:.7em}
+ .passRank strong{font-size:1.42em}
+ .passRank b{white-space:nowrap}
+ .passMetric strong{font-size:.95em}
+ .passRewards{gap:.45em}
+ .passRewards>span:first-child{padding-right:.5em}
+}
+@media (orientation:landscape) and (max-height:500px),(max-width:740px) and (orientation:landscape){
+ .passFields{padding:.4em .7em .6em;gap:.22em}
+ .passFields #avatarLabel{margin-top:.22em}
+ #helmets button{padding:1px}
+ #profileLevel{width:17em;gap:.24em}
+ #profileLevel .levelNum{font-size:1.4em}
+ #previewPhoto{height:74%}
+ #profileStats dt{font-size:.86em}
+ .passMetric svg{width:1.95em;height:1.95em}
+ .passRewards>span:first-child{display:none}
+}
+@media (max-width:700px) and (orientation:landscape),(max-height:610px) and (orientation:portrait){
+ #leagueStats{padding:.32em .55em;gap:.36em .6em;grid-template-columns:3.6em 1fr}
+ #leagueStats>.rankBadge{width:3.6em}
+ .passRecords{padding-top:.25em}
+ .passFields{padding:.5em;gap:.18em}
+ #profileStats dd{font-size:1.25em}
+ .passRank{gap:.35em}
+ .passRewards{display:none}
+ #card #profileName{height:1.9em}
+ .passMetric{padding:.2em .52em}
+}
+@media (max-width:388px) and (orientation:portrait){
+ #card #profileName:not(:focus){font-size:clamp(12px,4.08vw,16px);padding-inline:.44em}
+ #profileHonor{font-size:.74em}
+}
+@media (max-width:780px) and (orientation:landscape){
+ #card #profileName:not(:focus){font-size:clamp(11px,2.12vw,16px);padding-inline:.4em}
+}
+@media (max-height:310px),(orientation:portrait) and (max-height:520px){
+ #card[data-mode=profile]{height:auto;grid-template-rows:auto auto min-content auto auto}
+ #card[data-mode=profile] .driverBoard{min-height:20em}
+ #card[data-mode=profile] :is(.driverSheet,.driverBoard,.passMetric,#profileStats,#leagueStats){touch-action:pan-y}
+}
 </style>
 </head><body>
 <div id="loading">
@@ -2233,27 +2284,30 @@ svg.rankBadge{width:4em;height:auto;fill:none;stroke:none;flex:none;overflow:vis
 </div>
 </nav>
 <template id="profilePanel">
- <div class="identity">
-  <div id="portrait"><img id="previewPhoto" alt="头像预览"></div>
-  <div class="nameField">
-   <label for="profileName">用户名 <small id="nameCount"></small></label>
-   <input id="profileName" type="text" placeholder="输入车手名称" dir="auto" autocomplete="off" maxlength="48" enterkeyhint="done" spellcheck="false">
-  </div>
+ <div id="profileLevel" class="levelMeter"></div>
+ <div class="trophyBody driverSheet">
+  <section class="driverPass" aria-label="编辑车手资料">
+   <div id="portrait" class="cupSky">
+    <img id="previewPhoto" alt="头像预览">
+    <div id="profileHonor"></div>
+   </div>
+   <div class="passFields">
+    <label for="profileName">车手名称 <small id="nameCount"></small></label>
+    <input id="profileName" type="text" placeholder="输入车手名称" dir="auto" autocomplete="off" maxlength="48" enterkeyhint="done" spellcheck="false" aria-describedby="profileHint">
+    <div id="avatarLabel">车手头像 <small id="helmetName"></small></div>
+    <div id="helmets" role="group" aria-labelledby="avatarLabel"></div>
+   </div>
+  </section>
+  <section class="trophyBoard driverBoard" aria-label="车手战绩">
+   <div id="leagueStats"></div>
+   <div id="profileTabs" role="group" aria-label="战绩分类">
+    <button data-view="all" aria-pressed="true">综合战绩</button>
+    <button data-view="ranked" aria-pressed="false">赛季排位</button>
+    <button data-view="career" aria-pressed="false">生涯模式</button>
+   </div>
+   <div id="profileReport" aria-live="polite" aria-atomic="true"></div>
+  </section>
  </div>
- <div id="avatarLabel">车手头像</div>
- <div id="helmets" role="group" aria-labelledby="avatarLabel"></div>
- <div class="driverProgress">
-  <div id="profileLevel" class="levelMeter"></div>
-  <div class="levelRules">
-   <span id="rankRule"></span>
-   <span id="upgradeRule"></span>
-  </div>
- </div>
- <div id="profileStats">
-  <div>完赛<b id="totalRaces"></b></div><div>冠军<b id="wins"></b></div><div>胜率<b id="winRate"></b></div>
- </div>
- <div id="leagueStats"></div>
- <div id="profileHint" role="status">头像和用户名仅保存在当前浏览器中</div>
 </template>
 <div id="overlay" hidden><div id="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle"></div></div>
 <div id="failure" hidden><h2>当前浏览器无法启动 3D 场景</h2><p>请用支持 WebGL 2 的新版 Chrome 或 Safari 打开，<br>并启用硬件加速。</p></div>
@@ -12389,7 +12443,7 @@ function selectCardAction(){
   navCol=buttons.indexOf(initial);
   if((device==="gamepad"&&ue!=="match")||Zt("card").querySelector(".navFocus"))highlight(initial);
 }
-const clubModes=["achievements","daily","tasks","history"];
+const clubModes=["achievements","daily","tasks","history","profile"];
 function navigate(action){
   if(ue==="shop"){shopNavigate(action);return}
   if(action==="back"&&ue==="gear"){backFromGear();return}
@@ -14927,12 +14981,13 @@ function inspectTier(cell){
 }
 // Directional navigation follows the visible rows, including the rotating calendar.
 function navigateClub(dx,dy,ok){
-  const card=Zt("card"),tabs=Zt("achievementTabs")||Zt("logFilters");
+  const card=Zt("card"),tabs=Zt("achievementTabs")||Zt("logFilters")||Zt("profileTabs");
   const actions=[...card.querySelectorAll(".actions button:enabled")];
   const primary=Zt("closeLog")||actions[0];
   const focus=card.querySelector(".navFocus")||card.querySelector("button:focus")||primary;
   if(ok){focus.click();return}
   const rows=tabs?[[...tabs.children]]:[];
+  if(ue==="profile")rows.unshift([...Zt("helmets").children]);
   if(ue==="daily"){
     const grid=Zt("dailyGrid"),days=[...grid.querySelectorAll("button")];
     const columns=getComputedStyle(grid).gridTemplateColumns.split(" ").length;
@@ -14946,7 +15001,7 @@ function navigateClub(dx,dy,ok){
   const row=rows[(i+dy+rows.length)%rows.length],col=rows[i].indexOf(focus);
   let target;
   if(dx)target=row[(col+dx+row.length)%row.length];
-  else if(tabs&&row===rows[0])target=tabs.querySelector('[aria-pressed="true"]');
+  else if(row[0]?.closest("#achievementTabs,#logFilters,#profileTabs,#helmets"))target=row.find(b=>b.getAttribute("aria-pressed")==="true");
   else if(row===actions)target=primary;
   else target=row[rows[i]===actions?0:col]||row[0];
   if(document.activeElement!==target)document.activeElement?.blur();
@@ -15132,22 +15187,63 @@ function setupProfile(){
   });
 }
 
+// Every view reads the same counters as achievements and ranked settlement.
+// Refresh only the report, so changing tabs or a wallet update preserves edits.
+function profileMetric(icon,label,value,goal){
+  const art=allAchievements.find(item=>item.id===icon).icon||tasks.find(item=>item.id===icon).icon;
+  const progress=goal?'<span class="passTrack"><i style="width:'+Math.min(100,100*value/goal)+'%"></i></span>':"";
+  return '<div class="passMetric"><svg viewBox="0 0 32 32" aria-hidden="true">'+art+'</svg><span>'+label+'</span>'+
+    progress+'<strong>'+value+(goal?'<small> / '+goal+'</small>':'')+'</strong></div>';
+}
 function renderProfileStats(){
-  const races=readRaces(),wins=races.filter(r=>r.rank===1).length;
+  const wallet=readWallet(),s=wallet.league,races=readRaces();
+  const {driver,career}=careerProgress(wallet,races),totals=driver.totals;
+  const rate=(wins,count)=>count?Math.round(100*wins/count)+"%":"—";
   renderLevel("profileLevel",races);
-  Ne("totalRaces",races.length);Ne("wins",wins);
-  profileLeague(readWallet().league);
-  Ne("winRate",races.length?Math.round(100*wins/races.length)+"%":"—");
+  const tier=leagueTiers[tierAt(s.score)],rank=Zt("leagueStats");
+  rank.style.setProperty("--metal",tier.color);
+  rank.innerHTML=leagueBadge(tier.id)+'<div class="passRank">'+
+    '<div><strong>'+leagueName(s.score)+'</strong><b>'+leagueValue(s.score)+'</b></div>'+
+    leagueMeter(s.score)+'<div><span>S'+s.season+' · '+seriesText(s)+'</span><span>历史最高 '+leagueName(s.best)+'</span></div></div>'+
+    '<div class="passRecords"><span>排位胜率 <b>'+rate(s.wins,s.starts)+'</b></span><span>最高连冠 <b>'+s.record+' 场</b></span></div>';
+  const {frame,badge,title}=s.gear;
+  Zt("portrait").style.setProperty("--ring",leagueTiers[frame]?.color||"var(--gold)");
+  Zt("profileHonor").innerHTML=(badge!=null?leagueBadge(badge):"")+
+    (title!=null?'<span style="color:'+leagueTiers[title].color+'">'+ownedTitle()+'</span>':"");
+  const view=Zt("profileTabs").querySelector('[aria-pressed="true"]').dataset.view;
+  let stats,rows;
+  if(view==="career"){
+    const boxes=wallet.career.chests.reduce((sum,bits)=>sum+chapterPrizes.filter((_,i)=>bits&(1<<i)).length,0);
+    stats=[["已通关",totals.clears],["满星章节",totals.perfect],["击败 BOSS",totals.bosses],["已领宝箱",boxes]];
+    rows=profileMetric("stars","生涯星星",totals.stars,stages.length*3)+
+      profileMetric("perfect","生涯成就",career.completed,career.total);
+  }else if(view==="ranked"){
+    stats=[["本季完赛",s.played],["本季夺冠",s.victories],["当前连冠",s.streak],["保护卡",s.cards]];
+    rows=profileMetric("rankUp","本季最高",leagueName(s.peak)+" · "+s.peak+" 分")+
+      profileMetric("races","累计排位",s.finishes+" 场完赛 · "+s.wins+" 冠");
+  }else{
+    stats=[["完赛",totals.races],["冠军",totals.wins],["胜率",rate(totals.wins,totals.races)],["漂移次数",totals.drifts]];
+    rows=profileMetric("clears","生涯通关",totals.clears,stages.length)+
+      profileMetric("perfect","达成成就",driver.completed+career.completed,driver.total+career.total);
+  }
+  Zt("profileReport").innerHTML='<dl id="profileStats">'+stats.map(([label,value])=>
+    '<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join("")+'</dl>'+rows;
 }
 // Preview changes without updating the saved profile until Save.
 function showProfile(){
   ue="profile";clearInput();Zt("garage").inert=true;
+  const footer='<div class="clubMessage"><div id="profileHint" role="status">资料仅保存在当前浏览器</div>'+
+    '<div class="passRewards"><span>第 1–4 名依次获得 '+rankXP.join(" / ")+' XP</span>升级奖励 '+milestonePrize(levelReward)+'</div></div>';
   Yl("DRIVER PROFILE","个人详情",Zt("profilePanel").innerHTML,
-    sr("saveProfile","保存修改")+sr("cancelProfile","取消",true));
+    footer+sr("saveProfile","保存修改")+sr("cancelProfile","取消",true));
   const draft=readProfile();
+  const tabs=Zt("profileTabs");
+  for(const tab of tabs.children)tab.onclick=()=>{
+    if(tab.getAttribute("aria-pressed")==="true")return;
+    for(const item of tabs.children)item.setAttribute("aria-pressed",String(item===tab));
+    renderProfileStats();
+  };
   renderProfileStats();
-  Ne("rankRule","第 1–4 名依次获得 "+rankXP.join(" / ")+" XP");
-  Ne("upgradeRule","每升一级 +"+levelReward.coins+" 金币、+"+levelReward.power+" 体力");
   const input=Zt("profileName"),preview=Zt("previewPhoto");
   const save=Zt("saveProfile"),hint=Zt("profileHint"),localText=hint.textContent;
   const message=(text="",invalid=false)=>{
@@ -15177,6 +15273,7 @@ function showProfile(){
   function selectAvatar(index){
     draft.avatar=index;
     preview.src=helmetIcons[index];
+    Ne("helmetName",presets[index].firstElementChild.alt);
     presets.forEach((el,i)=>el.setAttribute("aria-pressed",String(i===index)));
   }
   selectAvatar(draft.avatar);
@@ -15613,11 +15710,6 @@ function renderLeagueHome(s){
   const photo=Zt("profileBtn").querySelector("img");
   photo.style.setProperty("--ring",frame?.color||"var(--acid)");
   Zt("driverHonor").innerHTML=(badge?leagueBadge(badge.id):"")+(title?'<span style="color:'+title.color+'">'+(title.id===8?"传奇车神":title.prize)+'</span>':"");
-}
-function profileLeague(s){
-  const pairs=[["当前段位",leagueName(s.score)],["历史最高",leagueName(s.best)],["排位胜率",s.starts?Math.round(100*s.wins/s.starts)+"%":"—"],["最高连冠",s.record+" 场"]];
-  Zt("leagueStats").innerHTML=leagueBadge(tierAt(s.score))+'<div>'+pairs.map(([k,v])=>'<span>'+k+' <b>'+v+'</b></span>').join("")+'</div>';
-  Zt("portrait").style.setProperty("--ring",leagueTiers[s.gear.frame]?.color||"var(--acid)");
 }
 function leagueHistory(r){
   const l=r.ladder;
