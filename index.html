@@ -1292,7 +1292,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 .stageGoals .met strong{color:#dfff77}
 .elite .stageTag{color:var(--gold);border-color:var(--gold)}
 .tourSpec{display:flex;justify-content:space-between;gap:.2em;font-size:.86em;align-items:center}
-.tourSpec>b{color:#d0e6ff;font-size:.93em}
+.tourSpec b{color:#d0e6ff;font-size:.93em}
 #easeStage{color:var(--gold);background:#473920;font-size:.93em;min-height:2em;padding:.2em .72em;clip-path:var(--slant)}
 #easeStage[aria-pressed=true]{color:var(--mint);background:#173e43}
 .stageGoals .muted{opacity:.57}
@@ -14680,7 +14680,7 @@ function clearShopFilters(){
   showCatalog(kind);
 }
 function classBadge(tier){
-  return '<b class="itemGrade" style="--tier:'+tier.color+'">'+tier.grade+'</b>';
+  return '<em class="itemGrade" style="--tier:'+tier.color+'">'+tier.grade+'</em>';
 }
 function catalogOrder(kind,owned,filter,grade){
   return [...prices[kind].keys()]
