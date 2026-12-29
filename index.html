@@ -106,11 +106,7 @@ button svg,span svg{width:1.22em;height:1.22em;fill:none;stroke:currentColor;str
 button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:none}
 #startButtons button.navFocus,#card button.navFocus,#tools button.navFocus{box-shadow:inset 0 0 0 3px white;background:#fff;color:#091628}
 #card .toggle.navFocus{padding:.24em .8em}
-/* Match and standings */
-#card[data-mode="match"]{width:min(550px,91vw)}
-.eventMeta{display:flex;justify-content:space-between;font-size:.97em;color:#d3dae9;line-height:1.6}
-.eventMeta span{color:var(--acid)}
-.gridList{margin:1em 0 .9em;font-variant-numeric:tabular-nums}
+/* Race standings */
 .entry{position:relative;display:grid;grid-template-columns:15% 32% 20% 33%;min-height:3.42em;align-items:center;padding:0 1.1em;margin-bottom:3px;background:#212b3c;color:#fff;border-left:3px solid var(--stripe);animation:join .2s ease-out}
 .entry em{font-size:1.2em;font-weight:900;color:var(--stripe)}
 .entry small{font-size:.72em;border:1px solid #ffffff54;border-radius:3px;padding:.06em .39em;margin-left:.31em;color:#ccd6e4;vertical-align:1px}
@@ -118,11 +114,6 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #card .entry b{text-align:right;color:#e7f0ff;font-style:italic;white-space:nowrap}
 #card .player{background:linear-gradient(105deg,#e3ff292b,#e3ff2906)}
 #card .player b,#card .player strong{color:var(--acid)}
-.entry.vacant{--stripe:#505b6b;background:#ffffff08}
-.entry.vacant span{color:#96a1af;grid-column:2 / 5}
-#matchBar{height:4px;background:#ffffff21}
-#matchBar i{height:100%;display:block;background:var(--acid);width:0}
-#cancelMatch{width:100%}
 @keyframes join{from{transform:translateX(-12px);opacity:0}to{transform:none;opacity:1}}
 /* Touch steering */
 #pad{--size:clamp(136px,min(41vw,40vh),244px);position:fixed;bottom:max(5vh,env(safe-area-inset-bottom));left:max(3.7vw,env(safe-area-inset-left));right:max(3.7vw,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
@@ -173,7 +164,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #card .cap{margin-bottom:.35em}
  #card .control{padding:.37em 0}
  #card .entry{min-height:2.43em}
- #card .actions,.gridList{margin-block:.52em}
+ #card .actions{margin-block:.52em}
  #card #returnHome{padding:.3em 0}
  #card .mainBtn,#card .altBtn{height:2.65em;min-height:31px}
  .square{width:34px}
@@ -359,8 +350,8 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 .entry>span{overflow-wrap:anywhere}
 #carName:not(.short)+small{display:none}
 @media(max-width:505px){
- .entry:not(.vacant){grid-template-columns:12% 31% 25% 32%}
- .entry:not(.vacant)>span{font-size:.85em;text-wrap:balance}
+ .entry{grid-template-columns:12% 31% 25% 32%}
+ .entry>span{font-size:.85em;text-wrap:balance}
 }
 /* The garage and showroom share a rating scale with headroom for all five tiers. */
 #stats b.tuned,#shopSpecs b.tuned{background:#64eeff}
@@ -1293,6 +1284,122 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #stageHud{color:var(--acid);font-size:.94em;font-weight:850}
 @media(max-height:540px) and (min-aspect-ratio:1/1){.stageGoals>div{padding:.23em .65em}}
 @media(max-aspect-ratio:1/1){.stageGoals>div{padding:.36em .7em}}
+
+/* Quick race shares the achievement panel and its progress meter. */
+#card[data-mode=match]{grid-template-columns:1fr auto}
+#gridCount{color:var(--gold);font-size:1.65em;font-weight:950;line-height:1}
+#card[data-mode=match] #trophyProgress{mask:repeating-linear-gradient(90deg,#000 0 calc(25% - 3px),transparent calc(25% - 3px) 25%)}
+#card[data-mode=match] #trophyProgress[aria-valuenow="4"] i{background:var(--mint)}
+.matchBody{grid-template-columns:minmax(0,36%) minmax(0,1fr)}
+.matchCourse{
+ display:grid;grid-template-rows:minmax(0,1.52fr) minmax(0,1fr);min-height:0;
+ background:#14233a;clip-path:var(--notch);box-shadow:inset 0 0 0 1px var(--rim)
+}
+.matchTrack{
+ position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding:1.25em
+}
+.matchTrack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.matchTrack:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 24%,#0c182c40 47%,#0c182cef 100%)}
+.matchTrack small{display:block;color:#fff1b0;font-size:.78em;font-weight:900;letter-spacing:.15em;font-style:italic;text-shadow:0 1px 4px #102039}
+.matchTrack strong{display:block;margin-top:.16em;font-size:1.93em;line-height:1.15;font-weight:950;font-style:italic;text-shadow:0 2px 4px #0c1729}
+.matchLap{
+ position:absolute;top:.85em;left:0;display:flex;align-items:center;gap:.42em;
+ padding:.38em 1.28em .38em .92em;background:var(--gold);color:#121c2c;font-size:.93em;font-weight:950;
+ clip-path:polygon(0 0,100% 0,calc(100% - .7em) 100%,0 100%)
+}
+.matchRoute{
+ display:grid;grid-template-columns:minmax(0,1.32fr) 1fr;align-items:center;gap:.64em;padding:.7em .9em;
+ background:linear-gradient(#9accff09 1px,transparent 1px),linear-gradient(90deg,#9accff09 1px,transparent 1px),
+ radial-gradient(ellipse at 25% 50%,#2da5bd26,transparent 70%);background-size:1.3em 1.3em,1.3em 1.3em,auto;
+}
+.matchRoute svg{width:100%;height:100%;min-height:0;fill:none;stroke:var(--mint);stroke-width:1.65;stroke-linejoin:round;filter:drop-shadow(0 0 5px #40f9cd4a)}
+.courseData{margin:0;display:grid;gap:.96em}
+.courseData dt{font-size:.86em;color:var(--soft)}
+.courseData dd{font-size:1.14em;font-style:italic;font-weight:900;margin:.18em 0 0}
+.matchRoster{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:.65em;min-height:0}
+.matchRoster>div{min-height:0}
+.matchLine{
+ display:grid;grid-template-columns:12% 30% minmax(0,1fr) auto;align-items:center;
+ height:100%;border-left:.3em solid var(--stripe);clip-path:var(--notch);padding-right:1.25em;
+ background:linear-gradient(110deg,#233755 0%,#1b2a42 72%,#1d3246);box-shadow:inset 0 0 0 1px var(--rim)
+}
+#card .matchLine.player{background:linear-gradient(110deg,#6a4b29,#3c352e 56%,#222c40);box-shadow:inset 0 0 0 1px #ffcc525c}
+.matchLine em{font-size:1.38em;font-weight:950;color:var(--stripe);text-align:center;letter-spacing:-.035em}
+.matchCar{position:relative;height:100%;clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);overflow:hidden}
+.matchCar img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.matchInfo{min-width:0;padding:0 .64em 0 1.06em;line-height:1.2}
+.matchName,.matchName strong{min-width:0;display:flex;align-items:center;gap:.46em}
+.matchName strong{font-weight:900;font-size:1.21em}
+.matchName small{font-weight:850;font-size:.75em;color:var(--stripe);border:1px solid currentColor;padding:.08em .36em;flex:none}
+.matchName .driverPhoto{width:1.43em;flex:none}
+.matchName .driverLabel,.matchModel{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.matchModel{margin-top:.42em;color:#c1d1e8}
+.matchLine.player .matchModel{color:#f2debb}
+.gridReady{display:flex;gap:.44em;align-items:center;font-weight:850;color:var(--mint);font-size:.94em;white-space:nowrap}
+.matchLine.waiting{--stripe:#506783;color:#9fb3ce;background:#18263b;box-shadow:inset 0 0 0 1px #748da629}
+.waiting .matchCar{background:repeating-linear-gradient(112deg,#263850 0 3px,#1e2f46 3px 10px);display:grid;place-items:center}
+.waiting .matchCar svg{position:absolute;width:68%;height:80%;fill:none;stroke:#6c87a8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.waiting .matchCar+span{margin-left:1.06em}
+.searchMarks{display:flex;gap:.28em;transform:skewX(-18deg);padding-right:.42em}
+.searchMarks i{width:.58em;height:1.2em;background:#6681a4}
+.matchCharge{display:flex;align-items:center;gap:1em;flex:1;color:var(--soft)}
+.matchCharge strong{display:flex;gap:.4em;align-items:center;color:var(--acid);font-size:1.05em}
+#cancelMatch{width:27%}
+@media(prefers-reduced-motion:no-preference){
+ .matchLine.rival{animation:join .2s ease-out}
+ .searchMarks i{animation:matchPulse .84s ease-in-out infinite alternate}
+ .searchMarks i:nth-child(2){animation-delay:.14s}
+ .searchMarks i:nth-child(3){animation-delay:.28s}
+ .matchTrack img{animation:matchZoom 3s ease-out both}
+ #card[data-mode=match] #trophyProgress i{transition:width .12s ease-out}
+}
+@keyframes matchPulse{to{background:#ffcf53}}
+@keyframes matchZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media(orientation:portrait),(max-width:720px) and (min-height:600px){
+ .matchBody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,30%) minmax(0,1fr)}
+ .matchCourse{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .matchTrack{padding:.85em}
+ .matchTrack strong{font-size:1.4em}
+ .matchTrack small{font-size:.68em;letter-spacing:.08em}
+ .matchRoute{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:.3em;padding:.5em}
+ .courseData{grid-template-columns:auto auto;gap:.45em;text-align:center;font-size:.81em}
+ .courseData dd{font-size:.99em}
+ .matchRoster{gap:.5em}
+ .matchLine{padding-right:.72em}
+ .matchCar{width:100%;height:auto;max-height:100%;aspect-ratio:1.48}
+ .matchLine em{font-size:1.06em}
+ .matchInfo{padding:0 .4em 0 .52em}
+ .matchName,.matchName strong{gap:.32em}
+ .matchName strong{font-size:1.04em}
+ .matchModel,.gridReady{font-size:.84em}
+ .matchCharge{flex-direction:column;align-items:flex-start;gap:.2em;font-size:.91em}
+ #cancelMatch{width:39%}
+}
+@media(orientation:landscape) and (max-height:599px),(orientation:landscape) and (min-width:721px) and (max-width:880px){
+ .matchRoster{gap:.4em}
+ .matchLine{padding-right:.72em}
+ .matchTrack{padding:.82em}
+ .matchTrack strong{font-size:1.52em}
+ .matchTrack small{font-size:.72em}
+ .matchRoute{padding:.4em .6em;gap:.4em}
+ .courseData{gap:.48em;font-size:.91em}
+ .matchInfo{padding-left:.65em}
+ .matchName strong{font-size:1.08em}
+ .matchLine em{font-size:1.15em}
+ .matchModel,.gridReady{font-size:.9em}
+}
+@media(max-width:370px),(orientation:landscape) and (max-width:600px){
+ .matchLine{padding-right:.44em}
+ .gridReady svg{display:none}
+ .matchName strong{font-size:1em}
+ .matchName small{font-size:.72em;padding:.04em .23em}
+ .matchInfo{padding-inline:.42em}
+ .matchLine em{font-size:1em}
+ .matchModel{margin-top:.26em}
+ .matchCharge{font-size:.88em}
+ .matchRoute{padding:.32em}
+ .courseData{gap:.32em;font-size:.77em}
+}
 
 /* Race results use the same header, cut corners and action rail as achievements. */
 #card:is([data-mode=result],[data-mode=out]){grid-template-columns:1fr auto}
@@ -11790,7 +11897,7 @@ function renderDriver(){
   Zt("profileBtn").title="个人详情 · "+name;
   Zt("profileBtn").setAttribute("aria-label","个人详情，"+name);
   Zt("profileBtn").querySelector("img").src=helmetIcons[avatar];
-  const player=Zt("card").querySelector(".entry.player strong");
+  const player=Zt("card").querySelector(".entry.player strong,.matchLine.player strong");
   if(player){
     player.querySelector(".driverLabel").textContent=name;
     player.title=name;
@@ -11893,11 +12000,11 @@ function entrant(driver,rank,metric){
   const you=!driver;
   const color=you?"var(--acid)":driver.color;
   const title=you?'<img class="driverPhoto" alt=""><span class="driverLabel" dir="auto"></span>':driver.name;
-  const playerCar=rank&&fe.car!=null?fe.car:oe.car;
+  const playerCar=fe.car??oe.car;
   const car=you?carSpecs[playerCar].name:driver.model;
-  const first=rank?"0"+rank:"#"+(you?carSpecs[oe.car].code.slice(-2):driver.number);
+  const first=Nl(rank);
   return '<div class="entry'+(you?' player':'')+'" style="--stripe:'+color+'"><em>'+first+'</em><strong>'+
-    title+(you?"":driver.boss?" <small>BOSS</small>":" <small>AI</small>")+'</strong><span>'+(rank?logArt("cars",you?fe.car:driver.car):"")+'<span>'+car+'</span></span><b>'+metric+'</b></div>';
+    title+(you?"":driver.boss?" <small>BOSS</small>":" <small>AI</small>")+'</strong><span>'+logArt("cars",you?playerCar:driver.car)+'<span>'+car+'</span></span><b>'+metric+'</b></div>';
 }
 // The selected preview and the running race are separate. Neither grants a shop item.
 let selectedStage,garageCourse;
@@ -12121,6 +12228,38 @@ function checkKnockout(){
   showResult(order,active.length);
 }
 
+// A ready slot represents a real participant in the local race. The short
+// full-grid hold is separate from the headcount and remains cancellable.
+const matchInterval=.5,gridHold=.75;
+function matchCourse(){
+  const best=oe.bests[Ie.id]?.time;
+  return '<section class="matchCourse" aria-label="本场赛道">'+
+    '<div class="matchTrack">'+logArt("tracks",Ie.id)+
+      '<span class="matchLap">'+oo("flag")+'1 圈</span><div><small>'+Ie.en+'</small><strong>'+Ie.name+'</strong></div></div>'+
+    '<div class="matchRoute">'+courseShape(Ie.id)+
+      '<dl class="courseData"><div><dt>赛道全长</dt><dd>'+(Ie.length/1000).toFixed(2)+' km</dd></div>'+
+      '<div><dt>个人最佳</dt><dd>'+(best?io(best):"暂无纪录")+'</dd></div></dl></div></section>';
+}
+function matchEntry(driver){
+  const car=driver?driver.car:oe.car,spec=carSpecs[car];
+  const number=driver?driver.number:spec.code.slice(-2);
+  const name=driver?driver.name:'<img class="driverPhoto" alt=""><span class="driverLabel" dir="auto"></span>';
+  return '<div class="matchLine '+(driver?'rival':'player')+'" style="--stripe:'+(driver?driver.color:'var(--gold)')+'">'+
+    '<em>#'+number+'</em><div class="matchCar">'+logArt("cars",car)+'</div>'+
+    '<div class="matchInfo"><div class="matchName"><strong>'+name+'</strong><small>'+(driver?'AI':'我')+'</small></div>'+
+    '<div class="matchModel">'+spec.name+'</div></div>'+
+    '<span class="gridReady"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>已就绪</span></div>';
+}
+function waitingSlot(slot,i){
+  return '<div id="slot'+i+'"><div class="matchLine waiting"><em>#'+slot.number+'</em>'+
+    '<div class="matchCar">'+carSilhouette(0)+'</div><span>等待对手</span>'+
+    '<span class="searchMarks" aria-hidden="true"><i></i><i></i><i></i></span></div></div>';
+}
+function updateGridCount(){
+  const count=grid.length+1,full=grid.length===slots.length;
+  clubProgress("gridCount",count);
+  if(full)Ne("cardTitle","即将发车");
+}
 function startMatch(){
   if(ue==="match"||launchPending)return;
   if(getStamina().points<raceCost){insufficientPower();return}
@@ -12130,25 +12269,27 @@ function startMatch(){
   Xl(false);
   Se("garage",false);
   Re.menu();
-  const list=entrant(null,0,"已就绪")+
-    slots.map((s,i)=>'<div id="slot'+i+'"><div class="entry vacant"><em>#'+s.number+'</em><span>等待匹配</span></div></div>').join("");
-  Yl("LOCAL RACE　/　"+Ie.en,"正在匹配  1 / 4",
-    '<div class="eventMeta">'+Ie.name+' · 1 圈<span>本地 AI 对手</span></div>'+
-    '<div class="gridList">'+list+'</div><div id="matchBar"><i></i></div><p>发车消耗 5 点体力，取消匹配不扣除。</p>',sr("cancelMatch","取消匹配",true));
+  const roster='<div id="matchRoster" class="matchRoster" role="group" aria-label="发车阵容">'+matchEntry(null)+slots.map(waitingSlot).join("")+'</div>';
+  const body=clubTotal("车手就绪","gridCount",slots.length+1)+
+    '<div class="trophyBody matchBody">'+matchCourse()+roster+'</div>';
+  const charge='<div class="matchCharge"><strong><span class="dayPower" aria-hidden="true"><i></i></span>发车消耗 '+raceCost+' 点体力</strong>'+
+    '<span>取消匹配不扣体力</span></div>';
+  Yl("QUICK RACE　/　本地 AI 对手","正在匹配",body,charge+sr("cancelMatch","取消匹配",true));
+  Zt("gridCount").parentElement.setAttribute("aria-live","polite");
+  updateGridCount();
   Zt("cancelMatch").onclick=ir;
   ql();
 }
 function tickMatch(dt){
   matchTimer+=dt;
   const slot=grid.length;
-  if(slot<slots.length&&matchTimer>=(slot+1)*.50){
+  if(slot<slots.length&&matchTimer>=(slot+1)*matchInterval){
     const driver=matchDriver(slot);
     grid.push(driver);
-    Zt("slot"+slot).innerHTML=entrant(driver,0,"已就绪");
-    Ne("cardTitle",grid.length===3?"匹配完成  4 / 4":"正在匹配  "+(grid.length+1)+" / 4");
+    Zt("slot"+slot).innerHTML=matchEntry(driver);
+    updateGridCount();
   }
-  Zt("matchBar").firstElementChild.style.width=Math.min(100,matchTimer/2.25*100)+"%";
-  if(matchTimer>=2.25&&grid.length===3)Ri();
+  if(grid.length===slots.length&&matchTimer>=slots.length*matchInterval+gridHold)Ri();
 }
 let launchPending=false;
 async function Ri(stage=null){
@@ -12217,7 +12358,7 @@ function Yl(cap,title,body,actions,footer=""){
   Se("tools",false);Se("pad",false);Se("overlay",true);Se("guide",false);
   const card=Zt("card");
   card.dataset.mode=ue;
-  card.classList.toggle("clubPanel",["career","result","out"].includes(ue)||clubModes.includes(ue));
+  card.classList.toggle("clubPanel",["career","result","out","match"].includes(ue)||clubModes.includes(ue));
   card.innerHTML='<div class="cap">'+cap+'</div><h2 id="cardTitle" aria-live="polite">'+title+"</h2>"+body+
     '<p id="storageNote" hidden>浏览器存储不可用，新增数据仅在当前页面有效。</p>'+
     '<div class="actions">'+actions+'</div>'+footer;
