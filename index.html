@@ -603,6 +603,97 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #shop:not([data-empty]) .shopHeader h2{display:none}
 }
 
+/* Vehicle class filters and showroom readouts */
+#shop[data-gallery=tracks] :is(#shopGrades,#shopClass),#shop[data-closeup] #shopClass{display:none}
+#shopGrades{
+ display:grid;grid-template-columns:1.2fr repeat(6,1fr) 1.17fr 1.22fr;
+ gap:2px;margin:.54em .24em .05em;transform:skewX(-9deg);--tier:var(--acid)
+}
+#shopGrades button{
+ font-weight:950;color:var(--tier);letter-spacing:-.03em;height:clamp(29px,2.25em,49px);min-width:0;
+ font-size:.96em;background:#17253c;box-shadow:inset 0 -2px color-mix(in srgb,var(--tier) 32%,transparent)
+}
+#shopGrades button:first-child{font-size:.84em;height:auto}
+#shopGrades button[aria-pressed=true]{background:var(--tier);color:#0b1422;box-shadow:none}
+#shopGrades button:focus-visible{outline-offset:0;z-index:1}
+#shop[data-gallery=cars] #shopList button{padding-right:.77em}
+#shop[data-gallery=cars] .itemLabel small{display:flex;gap:.48em;align-items:center;white-space:nowrap}
+.itemGrade,#shopGrade{
+ font-style:italic;font-weight:1000;background:linear-gradient(114deg,#fff5,transparent 60%),var(--tier);
+ color:#091322;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);text-align:center
+}
+.itemGrade{display:inline-block;min-width:3.02em;font-size:1.06em;line-height:1.45}
+.itemStatus{display:grid;justify-items:end;gap:.27em;white-space:nowrap}
+.itemStatus small{display:flex;align-items:center;gap:.24em;color:#c5d1e4;font-size:.81em;font-weight:700}
+.itemStatus small.ready{color:#7bf6d0}
+.itemStatus .itemEquipped{font-size:.88em;margin:0}
+#shopClass{
+ position:absolute;inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;
+ pointer-events:none;text-shadow:0 1px 4px #020a18;font-weight:750
+}
+.classPlate,#shopDriver{
+ display:flex;align-items:center;gap:.66em;padding:.6em 1.4em .6em .3em;
+ background:linear-gradient(106deg,#081426ec 65%,#0a14279c);clip-path:var(--slant)
+}
+#shopGrade{
+ min-width:2.67em;font-size:1.88em;letter-spacing:-.048em;line-height:1.58;text-shadow:none;
+ box-shadow:inset 0 -4px #03192b26
+}
+.classPlate span,#shopXP{display:block;font-size:.86em;color:#c6d4e9;line-height:1.3}
+#shopLimit{display:block;font-size:1.24em;line-height:1.25;font-weight:950;font-style:italic}
+#shopLimit:before{content:"★★★";color:var(--gold);font-size:.8em;letter-spacing:.02em;margin-right:.4em}
+#shopDriver{
+ display:grid;gap:.16em;justify-items:end;text-align:right;padding:.53em 1.28em .62em 1.55em;
+ background:linear-gradient(106deg,#0a14279c,#081426ec 35%)
+}
+#shopDriverLevel{font-style:italic;line-height:1.22;font-weight:900}
+#shopDriver i{display:block;width:100%;height:.24em;background:#485872;margin-top:.15em;transform:skewX(-14deg)}
+#shopXPBar{display:block;background:var(--acid);height:100%}
+#shopAction.locked:disabled{background:#2c3c56;color:#e1ecff}
+#shopHint .coin{vertical-align:-.14em;margin-right:.36em}
+#shop[data-gallery=cars] #shopName.long{font-size:clamp(19px,2.22vw,46px);text-wrap:balance}
+#purchaseTier b{font-size:1.05em;color:#fff}
+@media(max-width:1120px){
+ #shopClass{font-size:.94em}
+ #shop[data-gallery=cars] #shopList button{gap:.58em;padding-right:.52em}
+ #shop[data-gallery=cars] #shopName.long{font-size:2.22vw}
+}
+@media(max-width:760px),(max-height:450px){
+ #shopGrades{margin-block:.36em 0}
+ #shopGrades button{font-size:clamp(10px,1.45vw,13px)}
+ .classPlate{gap:.36em}
+ #shopDriver{gap:.08em}
+ #shop[data-gallery=cars] #shopList button{grid-template-columns:25% minmax(0,1fr) auto;gap:.38em}
+ #shop[data-gallery=cars] .itemLabel strong{font-size:1em}
+}
+@media(max-aspect-ratio:1/1){
+ #shopGrades button{font-size:1em}
+ #shop[data-gallery=cars] .shopMeta{letter-spacing:0;gap:.38em}
+ #shop[data-gallery=cars] #shopName.long{font-size:min(4.36vw,2.96vh)}
+ #shopClass{font-size:clamp(10px,2.96vw,18px)}
+ #shop[data-gallery=cars] #shopList button{grid-template-columns:26% minmax(0,1fr) auto;gap:.72em}
+ #shop[data-gallery=cars] #shopPrize{display:none}
+}
+@media(max-width:700px) and (min-aspect-ratio:1/1),(max-height:650px) and (max-aspect-ratio:1/1){
+ #shopClass{font-size:10px}
+ #shopGrade{font-size:1.45em}
+ .classPlate,#shopDriver{padding-block:.32em}
+ .classPlate span,#shopXP{font-size:.92em}
+ #shopLimit{font-size:1.05em}
+ #shop[data-gallery=cars] #shopList button{padding-right:.38em}
+ #shop[data-gallery=cars] .itemCost{font-size:1em}
+ #shop[data-gallery=cars] .itemStatus small{font-size:.86em}
+}
+@media(max-width:650px) and (orientation:landscape){
+ #shop[data-gallery=cars] .itemStatus small span{display:none}
+ #shop[data-gallery=cars] .itemLabel small{gap:.25em}
+ #shop[data-gallery=cars] .itemGrade{min-width:2.74em}
+}
+@media(max-height:420px){
+ #purchase .purchaseBody{padding:1em 1.6em}
+ #purchase .priceRow{padding-block:.45em}
+}
+
 /* Check-in, missions and career */
 #achievementBadge{display:none}
 .dayCoins,.dayPower{display:flex;align-items:center;gap:.29em;font-size:1.34em;font-weight:950;font-style:italic;color:#ffd262;line-height:1.12}
@@ -1201,10 +1292,14 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 .stageGoals .met strong{color:#dfff77}
 .elite .stageTag{color:var(--gold);border-color:var(--gold)}
 .tourSpec{display:flex;justify-content:space-between;gap:.2em;font-size:.86em;align-items:center}
-.tourSpec b{color:#d0e6ff;font-size:.93em}
+.tourSpec>b{color:#d0e6ff;font-size:.93em}
 #easeStage{color:var(--gold);background:#473920;font-size:.93em;min-height:2em;padding:.2em .72em;clip-path:var(--slant)}
 #easeStage[aria-pressed=true]{color:var(--mint);background:#173e43}
 .stageGoals .muted{opacity:.57}
+.stageGoals .tierLock{background:#ffb3280d;color:var(--soft)}
+.stageGoals .tierLock>strong,.goalTitle .tierCap{color:var(--gold);white-space:nowrap}
+.stageGoals .tierLock .chapterLock{color:inherit}
+.tourSpec .itemGrade{margin-right:.4em}
 #retryAdvice{grid-area:note;color:#ffe090;font-weight:750;font-size:.9em;text-align:center}
 #card:has(#storageNote:not([hidden])) #retryAdvice{display:none}
 @media(max-height:480px),(max-width:400px){
@@ -1395,7 +1490,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 .finishBoard .stageGoals{display:grid;grid-template-rows:repeat(3,1fr);gap:.24em}
 .finishBoard .stageGoals>div{margin:0;padding:0 .85em;clip-path:var(--notch)}
 .finishBoard .stageGoals .met{background:#66e7c214}
-.finishBoard .stageGoals strong{color:var(--soft)}
+.finishBoard .stageGoals :where(strong){color:var(--soft)}
 .finishBoard .stageGoals .met strong{color:var(--mint)}
 .finishLinks{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
 .finishLinks button{height:2.95em;padding-inline:.9em;gap:.45em;background:#22324b;clip-path:var(--notch);color:#d3e0f2;font-weight:850}
@@ -1565,6 +1660,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 #carName:not(.short){font-size:min(.9em,14.5cqw);letter-spacing:0}
 .meta{display:flex;align-items:center;gap:.68em;margin-top:.5em;font-size:min(1em,8.8cqw);font-variant-numeric:tabular-nums;color:#d6dfed}
 .meta span:first-child{color:var(--acid);font-weight:850}
+#carWhich .itemGrade{font-size:1em;margin-right:.42em}
 #stats{width:23%;font-size:.88em;margin-right:.5%;color:#d0dbeb}
 #stats div{display:flex;align-items:center;gap:.52em;line-height:1.63}
 #stats strong{min-width:1.8em;text-align:right;color:white;font-variant-numeric:tabular-nums;font-style:italic}
@@ -2361,16 +2457,30 @@ svg.rankBadge{width:4em;height:auto;fill:none;stroke:none;flex:none;overflow:vis
     <button id="shopTracks">赛道 <small></small></button>
     <button id="shopGear">段位专属</button>
    </div>
-   <div id="shopOwnership" role="group" aria-label="按拥有状态筛选" title="切换筛选 (F / 手柄 X)">
-    <button data-filter="all">全部</button>
-    <button data-filter="owned">已拥有 <b id="shopCollection"></b></button>
-    <button data-filter="unowned">未拥有</button>
+   <div>
+    <div id="shopOwnership" role="group" aria-label="按拥有状态筛选" title="切换筛选 (F / 手柄 X)">
+     <button data-filter="all">全部</button>
+     <button data-filter="owned">已拥有 <b id="shopCollection"></b></button>
+     <button data-filter="unowned">未拥有</button>
+    </div>
+    <div id="shopGrades" role="group" aria-label="按车辆级别筛选" title="切换车辆级别 (E / 手柄 RT)"></div>
    </div>
    <div id="shopList" role="group" aria-label="商品列表"></div>
    <div id="shopPrize"></div>
   </div>
   <div id="shopStage">
    <div id="showroomTurn" aria-hidden="true"></div>
+   <div id="shopClass">
+    <div class="classPlate">
+     <b id="shopGrade"></b>
+     <div><span>生涯三星上限</span><strong id="shopLimit"></strong></div>
+    </div>
+    <div id="shopDriver">
+     <strong id="shopDriverLevel"></strong>
+     <span id="shopXP"></span>
+     <i><b id="shopXPBar"></b></i>
+    </div>
+   </div>
    <button id="shopZoom" aria-pressed="false" aria-label="放大赛车细节" title="放大细节，拖动查看 (H / 手柄按下右摇杆)">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>2× 细节</span>
    </button>
@@ -2422,6 +2532,7 @@ svg.rankBadge{width:4em;height:auto;fill:none;stroke:none;flex:none;overflow:vis
   <div class="purchaseBody">
    <div class="shopMeta"><i class="slashes"></i>确认购买</div>
    <h3 id="purchaseTitle"></h3>
+   <div class="priceRow" id="purchaseTier" hidden></div>
    <div class="priceRow">售价 <b id="purchasePrice"></b></div>
    <div class="priceRow">购买后余额 <b id="purchaseRemainder"></b></div>
    <div class="buyActions"><button class="altBtn" id="cancelBuy">取消</button><button class="mainBtn" id="confirmBuy">确认购买</button></div>
@@ -12804,6 +12915,7 @@ function pollGamepad(){
   if(pressed(9))held.add("start");
   if(pressed(3))held.add("view");
   if(ue==="shop"&&pressed(6))held.add("gear");
+  if(ue==="shop"&&pressed(7))held.add("grade");
   if(ue==="shop"&&pressed(2))held.add("filter");
   if(ue==="shop"&&pressed(4))held.add("wide");
   if(ue==="shop"&&pressed(5))held.add("viewpoint");
@@ -12834,7 +12946,7 @@ function onKey(event){
     if(code==="KeyG"&&!event.repeat&&Zt("purchase").hidden){showGear();return}
     if(code==="KeyT"&&!event.repeat){startTrial();return}
     if(code==="KeyF"&&!event.repeat){shopNavigate("filter");return}
-    const shortcut={KeyV:"viewpoint",KeyZ:"wide",KeyH:"detail"}[code];
+    const shortcut={KeyV:"viewpoint",KeyZ:"wide",KeyH:"detail",KeyE:"grade"}[code];
     if(shortcut&&!event.repeat){shopNavigate(shortcut);return}
     if(code==="KeyC"&&!event.repeat&&Zt("purchase").hidden){toggleShowMotion();return}
   }
@@ -13221,8 +13333,25 @@ function readRaces(){
 }
 // Prices use the same stable IDs as the garage, best times and race history.
 // Zero-price starters are always owned. Only purchases go in the wallet.
+const carTiers=[
+  {grade:"B",  price:0,   level:1, limit:140, color:"#c1d3e6", ids:[0]},
+  {grade:"A",  price:899, level:3, limit:145, color:"#64edbe", ids:[2,3,4]},
+  {grade:"A+", price:1099,level:6, limit:150, color:"#56dcff", ids:[5,6,7]},
+  {grade:"S",  price:1249,level:10,limit:155, color:"#8caaff", ids:[16,19,20]},
+  {grade:"S+", price:1399,level:15,limit:160, color:"#c69aff", ids:[1,9,15]},
+  {grade:"SS", price:1549,level:20,limit:165, color:"#ff89aa", ids:[11,17,18]},
+  {grade:"SS+",price:1700,level:25,limit:170, color:"#ff9964", ids:[10,14]},
+  {grade:"SSS",price:1888,level:30,limit:180, color:"#ffda64", ids:[8,12,13]}
+];
+const tierByCar=[];
+for(const tier of carTiers)for(const id of tier.ids)tierByCar[id]=tier;
+function carTier(index){return tierByCar[index]}
+// A purchase gate must never revoke a car from an older save.
+function carAccess(index,wallet,driver){
+  return wallet.cars.includes(index)||driver.level>=carTier(index).level;
+}
 const prices={
-  cars:  [0,299,349,399,449,499,299,399,899,799,849,799,849,749,699,649,549,699,599,499,449],
+  cars:tierByCar.map(tier=>tier.price),
   tracks:[0,0,0,299,349,299,349,399,399,449,449,499,499,549,549,599,649,699,749,799,849,899,899,
           299,299,349,349,399,399,399,449,449,499,499,499,549,549,549,599,599,599,649,649,699,699,749,749,799,849,899]
 };
@@ -13257,14 +13386,19 @@ const rankXP=[40,30,20,10],levelReward={coins:30,power:5};
 function careerXP(races){
   return races.reduce((sum,race)=>sum+rankXP[race.rank-1],0);
 }
+function levelCost(level){return 100+(level-1)*20}
 function driverLevel(xp){
-  let level=1,goal=100;
+  let level=1,goal=levelCost(level);
   while(xp>=goal){
     xp-=goal;
-    level++;
-    goal+=20;
+    goal=levelCost(++level);
   }
   return {level,xp,goal};
+}
+function xpUntil(driver,target){
+  let needed=-driver.xp;
+  for(let i=driver.level;i<target;i++)needed+=levelCost(i);
+  return Math.max(0,needed);
 }
 function renderLevel(id,races){
   const {level,xp,goal}=driverLevel(careerXP(races));
@@ -13439,7 +13573,7 @@ const stages=(()=>{
     [3,"北欧火箭",speed(205),silver,clean(1)],
     [7,"风暴来袭",speed(190),boost(4),win],
     [14,"无声闪电",silver,win,speed(205)],
-    [27,"直线之王",speed(223),win,speed(232),{sameModel:true}],
+    [27,"直线之王",speed(223),win,speed(225),{sameModel:true}],
     [16,"冰蓝电流",finish,boost(4),win,{knockout:true}],
     [12,"花园绅士",clean(3),silver,win],
     [2,"湾区混动",silver,speed(188),win,{gap:40}],
@@ -13509,9 +13643,12 @@ function stageStars(stage,race){
     if(!Number.isFinite(value)||seconds&&!(race.elapsed<=seconds))break;
     if(max||["rank","elapsed","hits"].includes(key)?value>target:value<target)break;
     stars++;
-
   }
-  return stars;
+  // The car used for this race gates only its third star, never a saved best.
+  return stars===3&&stageCarLimited(stage,race.car)?2:stars;
+}
+function stageCarLimited(stage,car){
+  return stage.id>carTier(car).limit;
 }
 
 // Career rivals drive through the same physics, fuel and wall penalties as the player.
@@ -13943,8 +14080,8 @@ function stepCar(step){
 function stepTrack(step){tr(stepOwned("tracks",je,step))}
 function syncGarage(wallet){
   const cars=ownedIds("cars",wallet),tracks=ownedIds("tracks",wallet);
-  const counter=(ids,id)=>Nl(ids.indexOf(id)+1)+" / "+Nl(ids.length);
-  Ne("carWhich","车型 "+counter(cars,oe.car));
+  const counter=(ids,id,separator=" / ")=>Nl(ids.indexOf(id)+1)+separator+Nl(ids.length);
+  Zt("carWhich").innerHTML=classBadge(carTier(oe.car))+counter(cars,oe.car,"/");
   Ne("which","赛道 "+counter(tracks,je));
   renderLeagueHome(wallet.league);
   const next=stages[wallet.career.stars.indexOf(0)];
@@ -14426,7 +14563,7 @@ function shopTitle(kind,id){
 function openShop(kind="cars"){
   if(ue!=="menu")return;
   ue="shop";clearInput();resetNav();
-  shopState.paints=[];shopState.selected={};
+  shopState.paints=[];shopState.selected={cars:oe.car};shopState.grade="";
   shopState.filter={cars:"all",tracks:"all"};
   Object.assign(shopState,{angle:0,tilt:.19,view:0,auto:false,move:null,fly:false,route:null});
   Zt("tourFly").setAttribute("aria-pressed","false");
@@ -14530,6 +14667,27 @@ function setShopFilter(filter){
   shopState.filter[kind]=filter;
   showCatalog(kind);
 }
+function setShopGrade(grade){
+  if(ue!=="shop"||shopState.kind!=="cars"||shopState.pending||!Zt("purchase").hidden)return;
+  if(Zt("shop").hasAttribute("data-wide"))setWideShop(false);
+  shopState.grade=grade;
+  showCatalog("cars");
+}
+function clearShopFilters(){
+  const {kind}=shopState;
+  if(kind==="cars")shopState.grade="";
+  shopState.filter[kind]="all";
+  showCatalog(kind);
+}
+function classBadge(tier){
+  return '<b class="itemGrade" style="--tier:'+tier.color+'">'+tier.grade+'</b>';
+}
+function catalogOrder(kind,owned,filter,grade){
+  return [...prices[kind].keys()]
+    .filter(id=>kind!=="cars"||!grade||carTier(id).grade===grade)
+    .filter(id=>filter==="all"||owned.includes(id)===(filter==="owned"))
+    .sort((a,b)=>Number(owned.includes(b))-Number(owned.includes(a))||prices[kind][a]-prices[kind][b]);
+}
 function showCatalog(kind){
   if(shopState.pending)return;
   const isCar=kind==="cars",wallet=readWallet();
@@ -14538,9 +14696,10 @@ function showCatalog(kind){
   for(const button of Zt("shopOwnership").children){
     button.setAttribute("aria-pressed",String(button.dataset.filter===filter));
   }
-  const ordered=[...prices[kind].keys()]
-    .filter(id=>filter==="all"||owned.includes(id)===(filter==="owned"))
-    .sort((a,b)=>Number(owned.includes(b))-Number(owned.includes(a))||prices[kind][a]-prices[kind][b]);
+  if(isCar)for(const button of Zt("shopGrades").children){
+    button.setAttribute("aria-pressed",String(button.dataset.grade===shopState.grade));
+  }
+  const ordered=catalogOrder(kind,owned,filter,shopState.grade);
   shopState.kind=kind;
   Zt("shop").dataset.gallery=kind;
   for(const [id,group] of [["shopCars","cars"],["shopTracks","tracks"]]){
@@ -14553,11 +14712,13 @@ function showCatalog(kind){
     const item=isCar?carSpecs[id]:eo[id];
     const active=id===(isCar?oe.car:je);
     const img=catalogArt[kind]?.[id];
+    const tier=isCar?carTier(id):null;
+    const badge=active?'<span class="itemEquipped">使用中</span>':'';
+    const caption=tier?classBadge(tier)+'三星至 '+tier.limit+' 关':item.tag+badge;
     return '<button type="button" data-id="'+id+'" data-price="'+prices[kind][id]+'"'+(active?' aria-current="true"':'')+'>'+
       '<span class="itemIcon" aria-hidden="true">'+(img?'<img src="data:image/webp;base64,'+img+'" alt="">':isCar?carSilhouette(id):courseShape(id))+'</span>'+
-      '<span class="itemLabel"><strong>'+item.name+'</strong><small>'+(isCar?item.type:item.tag)+
-        (active?'<span class="itemEquipped">使用中</span>':'')+'</small></span>'+
-      '<span class="itemCost"></span></button>';
+      '<span class="itemLabel"><strong>'+item.name+'</strong><small>'+caption+'</small></span>'+
+      '<span class="itemStatus"><span class="itemCost"></span>'+(isCar?(badge||'<small></small>'):'')+'</span></button>';
   }).join("");
   const empty=ordered.length===0;
   if(empty){shopState.id=null;setWideShop(false)}
@@ -14565,7 +14726,8 @@ function showCatalog(kind){
   for(const btn of Zt("shop").querySelectorAll(".shopStep"))btn.hidden=ordered.length<2;
   Se("shopStage",!empty);Se("shopEmpty",empty);
   if(empty){
-    Ne("shopEmptyTitle",isCar?"已集齐全部赛车":"已集齐全部赛道");
+    Ne("shopEmptyTitle",!isCar?"已集齐全部赛道":!shopState.grade?"已集齐全部赛车":
+      filter==="owned"?"还没有 "+shopState.grade+" 级赛车":"已集齐 "+shopState.grade+" 级赛车");
     if(device!=="touch")highlight(Zt("shopShowAll"));
     renderShop(wallet);
     return;
@@ -14689,18 +14851,36 @@ function previewShop(dt){
     state.idle=!state.playing&&!Re.rotors.length;
   }
 }
+function shopOffer(kind,id,wallet){
+  const price=prices[kind][id],owned=price===0||wallet[kind].includes(id);
+  const driver=kind==="cars"?driverLevel(careerXP(readRaces())):null;
+  const locked=!!driver&&!carAccess(id,wallet,driver);
+  return {price,owned,driver,locked,canBuy:!owned&&!locked&&wallet.coins>=price};
+}
+function renderShopClass(id,driver,locked){
+  const tier=carTier(id);
+  Zt("shopGrade").style.setProperty("--tier",tier.color);
+  Ne("shopGrade",tier.grade);
+  Ne("shopLimit",tier.limit===stages.length?"全 "+tier.limit+" 关":"第 "+tier.limit+" 关");
+  Ne("shopDriverLevel","车手 Lv."+driver.level+(locked?" → Lv."+tier.level:""));
+  const remaining=xpUntil(driver,tier.level);
+  const progress=locked?1-remaining/xpUntil({level:1,xp:0},tier.level):driver.xp/driver.goal;
+  Ne("shopXP",locked?"还差 "+remaining.toLocaleString("zh-CN")+" XP":driver.xp+" / "+driver.goal+" XP");
+  Zt("shopXPBar").style.width=(progress*100)+"%";
+}
 function renderShop(wallet){
   const {kind,id}=shopState;
   const collection=ownedIds(kind,wallet);
   Ne("shopCoins",wallet.coins.toLocaleString("zh-CN"));
   Ne("shopCollection",collection.length+" / "+prices[kind].length);
   if(id===null)return;
+  const {price,owned,driver,locked,canBuy}=shopOffer(kind,id,wallet);
   if(kind==="cars"){
     const equipped=tunedCar(oe.car,wallet),car=tunedCar(id,wallet);
-    Ne("shopCode",car.code+"　/　"+car.type+(id===oe.car?"　·　使用中":"　·　对比 "+equipped.name));
+    renderShopClass(id,driver,locked);
+    Ne("shopCode",car.code+" / "+car.type+(id===oe.car?" · 使用中":" · 对比 "+equipped.name));
     Zt("shopSpecs").innerHTML=performanceBars(id,wallet,equipped.stats);
   }
-  const price=prices[kind][id],owned=collection.includes(id);
   const list=Zt("shopList");
   for(const button of list.children){
     const index=Number(button.dataset.id),free=prices[kind][index]===0,unlocked=collection.includes(index);
@@ -14709,19 +14889,38 @@ function renderShop(wallet){
     cost.classList.toggle("purchased",unlocked);
     cost.classList.toggle("free",free);
     cost.innerHTML=free?"免费":unlocked?"已拥有":'<i class="coin" aria-hidden="true"></i>'+prices[kind][index];
+    if(driver&&index!==oe.car){
+      const status=button.querySelector(".itemStatus small");
+      const tier=carTier(index),ready=carAccess(index,wallet,driver);
+      status.classList.toggle("ready",ready);
+      status.innerHTML='Lv.'+tier.level+'<span>'+(ready?"达标":"解锁")+'</span>';
+      status.hidden=unlocked;
+    }
   }
   const action=Zt("shopAction");
-  action.disabled=!owned&&wallet.coins<price;
-  action.innerHTML=owned?"选择并返回":'<i class="coin" aria-hidden="true"></i>'+price+'<span>购买</span>';
-  Ne("shopHint",price===0?"初始免费 · 已拥有":owned?"已拥有":action.disabled?"还差 "+(price-wallet.coins)+" 金币":"购买后即可选择");
+  action.disabled=!owned&&!canBuy;
+  action.classList.toggle("locked",locked);
+  const cost='<i class="coin" aria-hidden="true"></i>'+price;
+  if(locked){
+    action.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Lv.'+carTier(id).level+' 解锁';
+    Zt("shopHint").innerHTML=cost+' 金币';
+  }else{
+    action.innerHTML=owned?"选择并返回":cost+'<span>购买</span>';
+    Ne("shopHint",price===0?"初始免费 · 已拥有":owned?"已拥有":!canBuy?"还差 "+(price-wallet.coins)+" 金币":"购买后即可选择");
+  }
   Ne("shopTrial","免费试驾 "+trialSeconds+" 秒");
 }
 function shopAction(){
   if(ue!=="shop"||shopState.id===null||shopState.pending||!Zt("purchase").hidden)return;
-  const wallet=readWallet(),{kind,id}=shopState,price=prices[kind][id];
-  if(ownedIds(kind,wallet).includes(id)){leaveShop(true);return}
-  if(wallet.coins<price){renderShop(wallet);return}
+  const wallet=readWallet(),{kind,id}=shopState,{price,owned,canBuy}=shopOffer(kind,id,wallet);
+  if(owned){leaveShop(true);return}
+  if(!canBuy){renderShop(wallet);return}
   Ne("purchaseTitle",shopTitle(kind,id));
+  Se("purchaseTier",kind==="cars");
+  if(kind==="cars"){
+    const tier=carTier(id);
+    Zt("purchaseTier").innerHTML=tier.grade+' 级赛车<b>三星上限 · 第 '+tier.limit+' 关</b>';
+  }
   Ne("purchasePrice",price+" 金币");
   Ne("purchaseRemainder",(wallet.coins-price)+" 金币");
   Se("purchase",true);Zt("shopMain").inert=true;
@@ -14736,12 +14935,13 @@ function dismissBuy(){
 }
 async function confirmBuy(){
   if(ue!=="shop"||shopState.pending||Zt("purchase").hidden)return;
-  const {kind,id}=shopState,price=prices[kind][id];
+  const {kind,id}=shopState;
   shopState.pending=true;
   try{
     await withRaceLock(()=>{
       const wallet=readWallet();
-      if(!price||wallet[kind].includes(id)||wallet.coins<price)return;
+      const {price,canBuy}=shopOffer(kind,id,wallet);
+      if(!canBuy)return;
       wallet.coins-=price;
       wallet[kind].push(id);
       saveRaceData(walletKey,wallet);
@@ -14771,6 +14971,9 @@ function shopNavigate(action){
   if(!Zt("purchase").hidden){
     if(dx||dy)highlight(Zt(dx+dy>0?"confirmBuy":"cancelBuy"));
     if(action==="ok")(Zt("purchase").querySelector(".navFocus")||Zt("cancelBuy")).click();
+  }else if(action==="grade"){
+    const current=Zt("shopGrades").querySelector('[aria-pressed=true]');
+    if(current)setShopGrade((current.nextElementSibling||Zt("shopGrades").firstElementChild).dataset.grade);
   }else if(action==="filter"){
     if(Zt("shop").hasAttribute("data-wide"))setWideShop(false);
     const current=Zt("shopOwnership").querySelector('[aria-pressed=true]');
@@ -14794,7 +14997,7 @@ function shopNavigate(action){
   }else if(dx){
     showCatalog(shopState.kind==="cars"?"tracks":"cars");
   }else if(shopState.id===null){
-    if(action==="ok")setShopFilter("all");
+    if(action==="ok")clearShopFilters();
   }else if(dy){
     const list=Zt("shopList"),now=list.querySelector('[aria-pressed="true"]');
     selectListing(dy>0?now.nextElementSibling||list.firstElementChild:now.previousElementSibling||list.lastElementChild);
@@ -14898,7 +15101,10 @@ function setupShop(){
   Zt("shopCars").onclick=()=>showCatalog("cars");
   Zt("shopTracks").onclick=()=>showCatalog("tracks");
   for(const button of Zt("shopOwnership").children)button.onclick=()=>setShopFilter(button.dataset.filter);
-  Zt("shopShowAll").onclick=()=>setShopFilter("all");
+  Zt("shopGrades").innerHTML='<button data-grade="" aria-label="全部车级">不限</button>'+
+    carTiers.map(t=>'<button data-grade="'+t.grade+'" style="--tier:'+t.color+'" title="'+t.grade+' 级 · 三星至 '+t.limit+' 关 · 车手 Lv.'+t.level+'">'+t.grade+'</button>').join("");
+  for(const button of Zt("shopGrades").children)button.onclick=()=>setShopGrade(button.dataset.grade);
+  Zt("shopShowAll").onclick=clearShopFilters;
   Zt("shopList").onclick=e=>selectListing(e.target.closest("button"));
   Zt("shopAction").onclick=shopAction;
   Zt("cancelBuy").onclick=dismissBuy;
@@ -15250,7 +15456,7 @@ const milestoneHints={
   cars:"在商城购买车型。初始赠车和试驾不计入。",
   tracks:"在商城购买赛道。初始赛道和生涯借用不计入。",
   clears:"获得至少 1 星即通关，每关只计 1 次。",
-  stars:"每关只取最高星级，重赛可补齐缺少的星星。",
+  stars:"每关保留最高星级，超出车辆三星上限可换车补星。",
   bosses:"赢下章节末的 BOSS 对决，重复获胜也计次。",
   perfect:"同一章的 30 关全部获得三星，共 90 星。"
 };
@@ -15447,7 +15653,7 @@ function setupRacingData(){
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderStamina()});
   window.addEventListener("pageshow",()=>{renderStamina();renderWallet()});
   window.addEventListener("storage",event=>{
-    if((!event.key||event.key===walletKey)&&ue==="shop"&&!Zt("purchase").hidden&&!shopState.pending)dismissBuy();
+    if((!event.key||event.key===walletKey||event.key===racesKey)&&ue==="shop"&&!Zt("purchase").hidden&&!shopState.pending)dismissBuy();
     if(!event.key||event.key===walletKey||event.key===racesKey)renderWallet();
     if(!event.key||event.key===fullKey||event.key===walletKey)renderStamina();
     if(ue==="history"&&(!event.key||event.key===racesKey||event.key===walletKey))showHistory(racePage,"closeLog",logFilter);
@@ -15787,7 +15993,14 @@ function goalList(stage,stars,driver=null,rank=0,easy=driver?.easy){
     topSpeed:driver.topSpeed+" km/h",boosts:driver.boosts+" 次",drifts:driver.drifts+" 次",
     points:driver.points+" 分",maxChain:driver.maxChain+" 分",passes:driver.passes+" 辆",
     streak:driver.streak+" 辆",apex:driver.apex+" 处",splits:driver.splits+" 个"}:null;
+  const limited=!easy&&stageCarLimited(stage,driver?.car??oe.car);
   return '<div class="stageGoals">'+stage.goals.map(({key,label,seconds},i)=>{
+    if(limited&&i===2){
+      const grade=carTiers.find(t=>t.limit>=stage.id).grade;
+      const reason=stars===3?"历史已获 · ":driver?"本车限 2 星 · ":'<i class="chapterLock"></i>';
+      return '<div class="tierLock"><i class="star'+(stars===3?' lit':'')+'"></i>'+label+
+        '<strong>'+reason+grade+' 级起</strong></div>';
+    }
     const muted=easy&&i>0;
     if(easy&&!i){key="rank";label=stage.boss?"击败 BOSS":"完成比赛"}
     const actual=values?values[key]+(seconds?" · "+io(driver.elapsed):""):"";
@@ -15927,17 +16140,19 @@ function renderCareer(wallet){
   if(!canEase(stage,progress))easyId=0;
   const easy=easyId===stage.id;
   const guidance=oe.assist?(easy?100:100-c*10)+"%":"关";
-  const carLabel="出战 · "+carSpecs[car].name;
+  const carLabel=classBadge(carTier(car))+carSpecs[car].name;
+  const limited=!easy&&stageCarLimited(stage,car);
   Ne("stageName",Nl(c+1)+"-"+Nl(stage.id%chapterSize||chapterSize)+" · "+stage.name);
   Zt("prevStage").disabled=!stageOpen(stages[stage.id-2],progress);
   Zt("forwardStage").disabled=!stageOpen(stages[stage.id],progress);
   const choice=canEase(stage,progress)?'<button type="button" aria-pressed="'+easy+'" id="easeStage">'+
-    (easy?"切回标准":"切换轻松 · 限 1 星")+'</button>':'<span>同场依次达成</span>';
+    (easy?"切回标准":"切换轻松 · 限 1 星")+'</button>':
+    limited?'<span class="tierCap">'+(earned===3?"保留历史三星":"回首页换车补星")+'</span>':'<span>同场依次达成</span>';
   const tip=easy?"降低对手速度，最多获得 1 星":
     stageSpeedHint(stage,car,wallet)||(retry?.losses>=3?retryHint(stage):stageRule(stage));
-  const setup=stage.sameModel?"全员同型":"建议 Lv."+c;
+  const setup=stage.sameModel?"全员同型":"建议改装 Lv."+c;
   Zt("stageInfo").innerHTML='<div class="tourSpec"><span>'+carLabel+'</span><b>'+setup+' · 辅助 '+guidance+'</b></div>'+
-    '<div class="stageTip">'+tip+'</div><div class="goalTitle">'+(easy?"轻松模式":"三星目标")+choice+'</div>'+
+    '<div class="stageTip">'+tip+'</div><div class="goalTitle">'+(easy?"轻松模式":limited?"本车最多 2 星":"三星目标")+choice+'</div>'+
     goalList(stage,earned,null,0,easy);
   if(Zt("easeStage"))Zt("easeStage").onclick=()=>{
     easyId=easy?0:stage.id;
@@ -15969,11 +16184,15 @@ function updateStageHud(){
   }
   const stats={...fe,rank,points:fe.points+Math.floor(fe.chain),maxChain:Math.max(fe.maxChain,Math.floor(fe.chain))};
   const stars=stageStars(stage,stats);
+  const gate=fe.gate&&fe.gate<3?"淘汰 "+fe.gate+"/3 · ":"";
+  if(stars===2&&stageCarLimited(stage,fe.car)){
+    Ne("stageHud",gate+"★★ 本车星级上限");
+    return;
+  }
   const {key,target,label,max}=stage.goals[Math.min(stars,2)];
   const meter=({drifts:"漂移",boosts:"喷气",hits:"撞墙",topSpeed:"极速",points:"积分",maxChain:"连击",
     apex:"弯区",passes:"超车",streak:"连超",splits:"计时点"})[key];
   const hint=meter?meter+" "+stats[key]+"/"+target:label;
-  const gate=fe.gate&&fe.gate<3?"淘汰 "+fe.gate+"/3 · ":"";
   const cap=stage.goals.find(g=>g.max);
   const text=stage.noBoost?"禁喷 · "+hint:cap&&!max?"喷气 "+fe.boosts+"/"+cap.target+" · "+hint:hint;
   Ne("stageHud",gate+"★".repeat(stars)+" "+text);
@@ -16393,9 +16612,9 @@ function renderLesson(){
     ];
   }else{
     rows=[
-      ["完赛奖励","按冲线顺序奖励  "+prizeCoins.join("、")+" 金币，可买车和赛道。"],
+      ["完赛奖励","按名次获得 "+prizeCoins.join("、")+" 金币和 10–40 XP。重赛也能升级解锁购车资格。"],
       ["排位赛","随机抽取已有赛道。发车后退出计第四名，无奖励。"],
-      ["生涯模式","使用首页选车和升级，赛道可借用。1 星解锁下关，3 星须单场达标。"],
+      ["生涯模式","首页选车，1 星解锁下关。三星需同场达标，超过车辆三星上限可换车补星。"],
       ["章节宝箱","每章累计 "+chapterPrizes.map(p=>p.need).join("、")+" 星各可领取一个宝箱。"],
       ["比赛体力","排位和生涯首战消耗 "+raceCost+" 点，补星 2 点。每 5 分钟恢复 1 点，上限 "+staminaCap+" 点。"]
     ];

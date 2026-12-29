@@ -5,13 +5,21 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const start=html.indexOf('const chapterSize=');
-const end=html.indexOf('function readWallet()',start);
-assert.ok(start>0&&end>start);
+function section(from,to){
+  const a=html.indexOf(from),b=html.indexOf(to,a);
+  assert.ok(a!==-1&&b>a,from);
+  return html.slice(a,b);
+}
+const vehicleRules=section('const carTiers=', 'function carAccess(');
 const {stages,readCareer,currentStage,stageOpen,stageStars,settleStage,stageCost,canEase,updateChallenge}=
-  runInNewContext(html.slice(start,end)+
+  runInNewContext(vehicleRules+section('const chapterSize=','function readWallet()')+
     '\n({stages,readCareer,currentStage,stageOpen,stageStars,settleStage,stageCost,canEase,updateChallenge})',
     {raceCost:5,driftTarget:3,Me:(n,min,max)=>Math.min(max,Math.max(min,n))});
+
+function perfectRace(stage,car){
+  return {car,rank:1,elapsed:1,hits:0,points:1000,drifts:20,apex:3,splits:3,
+    maxChain:500,passes:3,streak:3,topSpeed:250,boosts:stage.goals.some(g=>g.max)?0:10};
+}
 
 test('six uninterrupted chapters, original duels, two elite races each and all 50 circuits',()=>{
   assert.equal(stages.length,180);
@@ -24,12 +32,47 @@ test('six uninterrupted chapters, original duels, two elite races each and all 5
     assert.equal(t.elite,[9,19].includes(i%30));
     assert.ok(t.track>=0&&t.track<50&&t.pace>0);
     assert.equal(t.goals.length,3);
-    const ideal={rank:1,elapsed:1,hits:0,points:1000,drifts:20,apex:3,splits:3,
-      maxChain:500,passes:3,streak:3,topSpeed:250,boosts:t.goals.some(g=>g.max)?0:10};
+    const ideal=perfectRace(t,8);
     assert.equal(stageStars(t,ideal),3,t.name);
     assert.equal(stageStars(t,{...ideal,easy:true}),1);
     assert.equal(stageStars(t,{...ideal,out:1}),0);
   }
+});
+
+test('only the third star is gated, at each model’s exact inclusive boundary',()=>{
+  const limits=[140,160,145,145,145,150,150,150,180,160,170,165,180,180,170,160,155,165,165,155,155];
+  for(const [car,limit] of limits.entries()){
+    for(const stage of stages){
+      const race=perfectRace(stage,car);
+      assert.equal(stageStars(stage,race),stage.id<=limit?3:2,'car '+car+' stage '+stage.id);
+    }
+  }
+  const last=stages.at(-1),race=perfectRace(last,0);
+  assert.equal(stageStars(last,{...race,hits:3}),1);
+  assert.equal(stageStars(last,{...race,rank:2}),0);
+  assert.equal(stageStars(last,{...race,easy:true}),1);
+  assert.equal(stageStars(last,{...race,out:1}),0);
+});
+
+test('a two-star finish opens the next race, a new car can earn the difference once, old stars and chests stay',()=>{
+  const stage=stages[140];
+  const progress=readCareer({version:2,stars:Array(140).fill(3)});
+  function finish(car,p){
+    const race=perfectRace(stage,car);
+    race.stars=stageStars(stage,race);
+    settleStage({stage,car,cost:stageCost(stage,p)},race,p);
+    return [race.stars,race.bonus,p.stars[140]];
+  }
+  assert.deepEqual(finish(0,progress),[2,25,2]);
+  assert.equal(currentStage(progress).id,142);
+  assert.equal(stageCost(stage,progress),2);
+  assert.deepEqual(finish(2,progress),[3,25,3]);
+  assert.deepEqual(finish(2,progress),[3,0,3]);
+  const old=readCareer({version:2,stars:Array(180).fill(3),chests:Array(6).fill(7)});
+  assert.deepEqual(finish(0,old),[2,0,3]);
+  const saved=readCareer(JSON.parse(JSON.stringify(old)));
+  assert.ok(saved.stars.every(n=>n===3));
+  assert.ok(saved.chests.every(n=>n===7));
 });
 
 test('60-slot saves keep inherited chests, wins and gaps after a second read',()=>{
@@ -83,18 +126,13 @@ test('passes require clearance, a repass cannot score twice and each drift zone 
 test('the final duel requires victory, then at most two wall hits, then a clean timed win',()=>{
   const duel=stages[179];
   for(const [rank,hits,elapsed,stars] of [[2,0,79,0],[1,3,79,1],[1,2,79,2],[1,0,80.01,2],[1,0,80,3]]){
-    assert.equal(stageStars(duel,{rank,hits,elapsed}),stars);
+    assert.equal(stageStars(duel,{car:8,rank,hits,elapsed}),stars);
   }
   assert.equal(stageStars(duel,{rank:2,easy:true}),0);
 });
 
 // Run the shipped race setup without constructing a WebGL scene or a HUD.
 function garageSession(){
-  function part(from,to){
-    const a=html.indexOf(from),b=html.indexOf(to,a);
-    assert.ok(a!==-1&&b>a,from);
-    return html.slice(a,b);
-  }
   const noop=()=>{};
   const track={id:-1,length:900,sample:()=>({k:0})};
   const session={
@@ -103,12 +141,12 @@ function garageSession(){
     clearInput:noop,paintFor:noop,R0:noop,Xl:noop,Se:noop,Ne:noop,Nl:String,hs:noop,ql:noop,Zl:noop
   };
   const code=[
-    'const '+part('carSpecs=[','// The front and rear corners'),
-    part('const upgradePrices=','function performanceBars('),
-    part('function Yh()','function Pl('),part('function Jh(','function $h('),
-    part('const slots=','// A ranked start'),part('function careerGrid(','function planRival('),
-    part('function hasGoal(','\n'),part('function prepareStage(','function starIcons('),
-    part('function stageSpeedHint(','function stageRule('),part('function launchRace(','function cs('),
+    'const '+section('carSpecs=[','// The front and rear corners'),
+    section('const upgradePrices=','function performanceBars('),
+    section('function Yh()','function Pl('),section('function Jh(','function $h('),
+    section('const slots=','// A ranked start'),section('function careerGrid(','function planRival('),
+    section('function hasGoal(','\n'),section('function prepareStage(','function starIcons('),
+    section('function stageSpeedHint(','function stageRule('),section('function launchRace(','function cs('),
     '({carSpecs,launchRace,stageSpeedHint})'
   ].join('\n');
   return Object.assign(session,runInNewContext(code,session));
@@ -139,10 +177,11 @@ test('all 180 starts use the garage model and its own upgrades, including one-ma
 test('speed advice accounts for boost and upgrades without changing star targets',()=>{
   const {stageSpeedHint}=garageSession(),stage=stages[129];
   const hint=(car,level)=>stageSpeedHint(stage,car,{upgrades:{[car]:[level,0,0]}});
-  assert.match(hint(0,0),/3 星.*Lv\.3/);
-  assert.equal(hint(0,3),'');
+  assert.match(hint(0,0),/3 星.*Lv\.1/);
+  assert.equal(hint(0,1),'');
   assert.match(hint(2,0),/1 星.*Lv\.4/);
-  assert.match(hint(2,5),/3 星.*更换/);
+  assert.match(hint(2,4),/3 星.*Lv\.5/);
+  assert.equal(hint(2,5),'');
   assert.equal(hint(8,0),'');
-  assert.deepEqual(Array.from(stage.goals,g=>g.target),[223,1,232]);
+  assert.deepEqual(Array.from(stage.goals,g=>g.target),[223,1,225]);
 });
