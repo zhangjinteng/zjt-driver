@@ -1876,6 +1876,115 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  #tools.home .square{width:30px}
 }
 @media(orientation:landscape){.loadout{display:contents}}
+/* Ranked garage, match grid and season collection */
+#track:not(.previewing)>:not(#leagueHome,#routeSwitch),#track.previewing :is(#leagueHome,#routeSwitch){display:none}
+#track #leagueHome{position:relative;flex:1;gap:3%;min-width:0;height:100%;padding:0 3% 0 1%;text-align:left;font-size:1em;
+ background:radial-gradient(ellipse at 12% 135%,color-mix(in srgb,var(--metal) 34%,transparent),transparent 60%),repeating-linear-gradient(112deg,#fff1 0 1px,transparent 1px 14px) left/25% 100% no-repeat}
+#track :is(#routeSwitch,#rankSwitch){font-weight:850;width:12%;font-size:1em;line-height:1.3;white-space:nowrap;background:#81b4ff12;border-left:1px solid #abcfff30}
+#track.previewing #courseIcon{width:14%}
+svg.rankBadge{width:4em;height:auto;fill:none;stroke:none;flex:none;overflow:visible;filter:drop-shadow(0 .22em .18em #010b24)}
+#track #leagueHome svg{height:89%;width:24%;max-width:8em;stroke:none}
+.rankBody{display:grid;gap:.54em;flex:1;min-width:0;line-height:1.08}
+.rankLabels{display:flex;justify-content:space-between;align-items:baseline;gap:.35em;white-space:nowrap}
+.rankLabels strong{font-size:1.57em;font-style:italic;color:#fff;font-weight:950}
+.rankLabels b{color:var(--metal);font-variant-numeric:tabular-nums;font-size:1.12em}
+.rankLabels small{font-size:1em;color:#d6e2fc}
+.rankLabels small:last-child{color:var(--metal);font-weight:850}
+.leagueMeter{display:block;transform:skewX(-18deg);height:.48em;background:#455975;mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 2px),transparent calc(10% - 2px) 10%)}
+.leagueMeter i{display:block;height:100%;background:linear-gradient(90deg,var(--metal),#fff4ba);width:var(--now)}
+#driverHonor{display:flex;gap:.22em;align-items:center;font-size:.76em}
+#driverHonor:empty{display:none}
+#driverHonor .rankBadge{width:2.25em}
+#profileBtn .driverPhoto,#portrait img{border-color:var(--ring,var(--acid));box-shadow:0 0 0 2px #071122,0 0 .52em var(--ring,#0000)}
+#leagueStats{display:flex;align-items:center;gap:.65em;padding:.52em .75em;margin:.48em 0;background:#223450;clip-path:var(--slant)}
+#leagueStats>div{display:grid;grid-template-columns:1fr 1fr;gap:.5em;flex:1;font-size:.87em;color:#becee9}
+#leagueStats b{color:#ffda80}
+#card:is([data-mode=league],[data-mode=gear]){width:min(94vw,46em);--gold:#ffcf53;--mint:#66e7c2;padding:1.48em;background:linear-gradient(120deg,#1c2c46,#0a1427);border-top:3px solid var(--gold)}
+#card:is([data-mode=league],[data-mode=gear]) h2{font-size:1.8em;margin-bottom:.42em}
+#card:is([data-mode=league],[data-mode=gear]) .actions{position:sticky;bottom:-1.5em;padding:.82em 0 .5em;background:#101c30;z-index:1;margin-top:.82em}
+.leagueHero,#rankResult{position:relative;display:flex;align-items:center;gap:1em;padding:.68em 1em;background:linear-gradient(106deg,#324970,#1b2a41);clip-path:var(--slant);overflow:hidden}
+.leagueHero .rankBadge,#rankResult .rankBadge{width:5.8em;max-height:100%}
+.leagueHero>div{flex:1;line-height:1.8}
+.leagueHero b{float:right;color:var(--metal)}
+.leagueHero strong{font-weight:950;font-size:1.23em;font-style:italic}
+.leagueHero small,#rankResult small{display:block;color:#d1e2f9;font-size:.87em;line-height:1.35}
+.leagueHero .leagueMeter{margin:.16em 0 .52em}
+.rankNotes{font-size:.89em;line-height:1.57;color:#c2d2ed;margin:.84em 0}
+.rankNotes b{color:#c9ff66}
+.rankButtons{display:flex;gap:.5em}
+.rankButtons button,.gearRow button{font-size:.9em;flex:1;font-weight:780;padding:.72em .4em;clip-path:var(--slant);background:#304361}
+.rankButtons button[aria-pressed=true],.rankButtons button:enabled:last-child{background:#ffcf53;color:#122032}
+.seasonLine,.prizeLine,.gearRow{display:flex;align-items:center;gap:.7em;background:#ffffff09;border-bottom:2px solid #10192b;padding:.44em .68em;font-size:.93em}
+.seasonLine{justify-content:space-between}
+.prizeLine .rankBadge,.gearRow .rankBadge{width:3em}
+.prizeLine span:nth-child(2){flex:1.15}
+.prizeLine span:nth-child(3){flex:1.33}
+#card :is(.prizeLine,.gearRow,.leagueHero) b{color:var(--metal)}
+#card[data-mode=league] .actions button{flex:1}
+.prizeLine small,.gearRow small{display:block;color:#bccde7;font-size:.83em;margin-top:.22em}
+.prizeLine span:last-child{display:flex;gap:.52em}
+.gearRow b{min-width:5.8em}
+.gearRow button{display:block;max-width:10em;color:#fff}
+.gearRow button[aria-pressed=true]{background:var(--metal);color:#0b1524}
+.gearRow button[aria-pressed=true] small{color:inherit}
+.coatChip,.frameChip{display:inline-block;width:1.25em;height:1em;margin-right:.42em;vertical-align:middle;background:linear-gradient(170deg,#fff9,transparent 46%,#101b3644),var(--metal);transform:skew(-15deg);border:1px solid #111a2a88}
+.frameChip{background:#14233c;border-radius:50%;transform:none;border:2px solid var(--metal)}
+#card .gridReady{justify-self:end;color:#ffda83;font-size:.84em;flex-direction:column;gap:.12em;line-height:1.1}
+#card .gridReady .rankBadge{width:3.35em;display:block}
+#rankResult .rankLabels strong{font-size:1.25em}
+#rankResult .rankDelta{font-size:1.65em;color:#a6ffc5;font-weight:950;font-style:italic}
+#rankResult .negative{color:#ff977b}
+#rankResult .leagueMeter i{animation:rankFill .9s ease-out both}
+#rankResult.promoted{background:linear-gradient(107deg,#83602c,#40312a 42%,#15223b)}
+@keyframes rankFill{from{width:var(--was)}}
+@keyframes riseBadge{from{transform:scale(.52) rotate(-16deg);opacity:.3}to{transform:scale(1)}}
+@keyframes rankGlow{to{filter:drop-shadow(0 0 .42em var(--metal)) brightness(1.12)}}
+@keyframes rankFlare{0%,45%{transform:translateX(-80%)}90%,100%{transform:translateX(110%)}}
+@media(prefers-reduced-motion:no-preference){
+ .rankBadge:is(.tier6,.tier7,.tier8){animation:rankGlow 1.65s ease-in-out infinite alternate}
+ #rankResult.promoted .rankBadge,.rankDelta{animation:riseBadge .65s both}
+ #rankResult.promoted::after,#leagueHome:has(.tier8)::after,.leagueHero:has(.tier8)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 32%,#ffffca44 48%,transparent 55%),radial-gradient(circle at 30% 25%,#ffe593 0 1px,transparent 2px),radial-gradient(circle at 47% 72%,#fff 0 1px,transparent 2px);animation:rankFlare 3.2s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){#rankResult .leagueMeter i{animation:none}}
+:is(#achievementList,#taskList){overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;grid-auto-rows:minmax(4.1em,1fr)}
+@media(max-height:500px) and (orientation:landscape){
+ #card[data-mode=profile] #leagueStats{grid-column:1/-1;grid-row:5;margin:0;padding:.27em .5em}
+ #leagueStats .rankBadge{width:2.55em}
+ #leagueStats>div{grid-template-columns:repeat(4,auto)}
+ #card[data-mode=profile] :is(.actions,#profileHint){grid-row:6}
+ #card .gridReady .rankBadge{width:2.4em}
+ #rankResult{padding:.35em .8em;gap:.55em;font-size:.89em}
+ #rankResult .rankBody{gap:.28em}
+ #rankResult .rankBadge{width:4.5em}
+ .rankBody{gap:.32em}
+ .rankLabels strong{font-size:1.26em}
+ :is(#achievementList,#taskList){grid-auto-rows:minmax(3.45em,1fr)}
+}
+@media(max-width:680px){
+ #driverHonor{position:absolute;top:94%;left:0;font-size:.76em;background:#111e33}
+ #leagueStats{padding:.4em}
+ #leagueStats .rankBadge{width:2.9em}
+ #leagueStats>div{font-size:.8em}
+ #card:is([data-mode=league],[data-mode=gear]){padding:1em}
+ #card:is([data-mode=league],[data-mode=gear]) .actions{bottom:-1em}
+ .prizeLine,.gearRow{font-size:.85em;padding:.4em;gap:.42em}
+ .gearRow .rankBadge{width:2.2em}
+ .gearRow b{min-width:4.25em}
+ .prizeLine span:last-child{flex-direction:column}
+ .prizeLine small,.prizeLine b{font-size:.93em}
+ .leagueHero{gap:.65em;padding:.65em}
+ .leagueHero .rankBadge{width:4.6em}
+ #rankResult{font-size:.92em;padding:.56em;gap:.6em}
+ #rankResult .rankBadge{width:4em}
+ #card .gridReady .rankBadge{width:2.8em}
+ #card .matchLine{grid-template-columns:10% 24% minmax(0,1fr) auto}
+}
+@media(max-height:360px) and (orientation:landscape){
+ #track #leagueHome .rankLabels{font-size:.88em}
+ #rankResult .rankBody{font-size:.87em}
+}
+
+
 </style>
 </head><body>
 <div id="loading">
@@ -1927,6 +2036,8 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
   <button id="nextCar" aria-label="下一款车型" data-icon="right"></button>
  </div>
  <div id="track" class="picker" role="group" aria-label="选择赛道">
+  <button id="leagueHome" aria-label="查看排位中心"></button>
+  <button id="routeSwitch" aria-label="查看车库赛道">赛道</button>
   <button id="prev" aria-label="上一条赛道" data-icon="left"></button>
   <img class="previewArt" id="routePhoto" alt="" draggable="false">
   <div class="details">
@@ -1936,11 +2047,12 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
   <div id="best" hidden></div>
   <canvas id="courseIcon" width="270" height="198" aria-hidden="true"></canvas>
   <button id="next" aria-label="下一条赛道" data-icon="right"></button>
+  <button id="rankSwitch" aria-label="返回段位">段位</button>
  </div>
  <div id="startButtons">
   <button class="altBtn" id="start">
-   <span class="raceLabel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18a10 10 0 1 1 20 0M5 13h2m5-7v2m-4.6.2 1.4 1.5M17 13h2m-7 2 5-6"/><circle cx="12" cy="15" r="1.8"/></svg>快速比赛</span>
-   <span class="raceDetail">1 圈<span class="raceFee" aria-label="消耗 5 点体力"><svg aria-hidden="true" viewBox="0 0 18 24"><path class="fill" d="M8 1h9l-6 8h6L4 23l3-10H1Z"/></svg>5</span></span>
+   <span class="raceLabel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18a10 10 0 1 1 20 0M5 13h2m5-7v2m-4.6.2 1.4 1.5M17 13h2m-7 2 5-6"/><circle cx="12" cy="15" r="1.8"/></svg>排位赛</span>
+   <span class="raceDetail"><span id="homeRank"></span><span class="raceFee" aria-label="消耗 5 点体力"><svg aria-hidden="true" viewBox="0 0 18 24"><path class="fill" d="M8 1h9l-6 8h6L4 23l3-10H1Z"/></svg>5</span></span>
   </button>
   <button class="mainBtn" id="careerBtn">
    <span class="raceLabel"><span data-icon="flag"></span>生涯模式</span>
@@ -2011,6 +2123,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
    <div id="shopTabs" role="group" aria-label="商品类别">
     <button id="shopCars">赛车 <small></small></button>
     <button id="shopTracks">赛道 <small></small></button>
+    <button id="shopGear">段位专属</button>
    </div>
    <div id="shopOwnership" role="group" aria-label="按拥有状态筛选" title="切换筛选 (F / 手柄 X)">
     <button data-filter="all">全部</button>
@@ -2082,7 +2195,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
 <nav id="tools" hidden>
 <button id="profileBtn" title="个人详情" aria-describedby="homeLevel">
  <img class="driverPhoto" alt="">
- <span class="driverInfo"><strong id="driverName" dir="auto"></strong><span id="homeLevel" class="levelMeter"></span></span>
+ <span id="driverHonor"></span><span class="driverInfo"><strong id="driverName" dir="auto"></strong><span id="homeLevel" class="levelMeter"></span></span>
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
 </button>
 <button id="stamina" title="体力恢复规则" aria-label="体力">
@@ -2139,6 +2252,7 @@ button:focus-visible,button.navFocus{box-shadow:inset 0 0 0 3px white;outline:no
  <div id="profileStats">
   <div>完赛<b id="totalRaces"></b></div><div>冠军<b id="wins"></b></div><div>胜率<b id="winRate"></b></div>
  </div>
+ <div id="leagueStats"></div>
  <div id="profileHint" role="status">头像和用户名仅保存在当前浏览器中</div>
 </template>
 <div id="overlay" hidden><div id="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle"></div></div>
@@ -11537,7 +11651,7 @@ const gearing=spec.speedFactor??1;
 const roadSpeed=h/(1+(gearing-1)*Me((h*gearing/spec.speed-.7)/.3,0,1));
 let f=Math.abs(v)*h*h,L=Me(Math.sqrt(24/Math.max(.004,Math.abs(v))),22,37),
     R=(s||i.boost?spec.accel-spec.drag*roadSpeed:-1.6)-.0023*roadSpeed*roadSpeed+(i.boost?16:0),w=r?-22:R;
-if(i.wall>.26&&(w=Math.min(w,-3)),a){let xt=i.dir?2.5+.88*Math.max(0,h-L)+(i.lock>.35?4:0):15;w=Math.min(w,(s&&i.dir?(L-h)*1.5:0)-xt)}else l&&!i.boost&&f>21&&h>23&&(w=Math.min(w,-Math.min(11,(f-21)*.36)));i.v=Me(h+n*(w-5*u.grade),0,spec.speed+11),!i.boost&&i.v>spec.speed&&(i.v=Math.max(spec.speed,i.v-13*n));let U=Me(i.v/38,0,1),k=l?.2+.38*(i.guidance??1):.2,B=(i.steer*(1-.39*i.slide)+i.dir*.58*i.slide)*(.84-.32*U+.28*i.slide)*spec.grip,A=-(l?2.42:1.43)*i.a*(1-.3*i.slide),T=l?-.026*i.x*(1-Math.abs(i.steer)*.85):0,D=k*v*i.v+B+A+T,K=Math.min(1.44,(21*spec.grip+10.8*i.slide)/Math.max(i.v,1));D=Me(D,-K,K)*Me(i.v/6,0,1),i.turn=bn(i.turn,D,i.dir?7.4:10,n);let G=i.v*Math.cos(i.a)/Math.max(.65,1-m*i.x)*n;i.s+=G,i.travel+=i.v*n,i.x+=Math.sin(i.a)*i.v*n,i.a=Me(i.a+i.turn*n-m*G,-.78,.78),i.v<3&&(i.a=bn(i.a,0,4,n));let tt=t.half-.84*spec.width-1.62*spec.length*Math.abs(Math.sin(i.a+i.slip));if(Math.abs(i.x)>tt){let xt=Math.sign(i.x),st=Math.max(0,xt*Math.sin(i.a)*i.v);i.wall<=0&&st>1.15&&(i.hits++,i.v*=Me(.68-st*.014,.46,.68),i.impact=Me(st*.095,.18,1),i.wall=.55,i.chain*=.45,Pl(i)),i.x=xt*(tt-.055),i.a=-xt*(.065+Math.min(.11,st*.012)),i.turn*=.15,i.dir=0,i.lock=0,i.slip*=.6,i.slide*=.55}
+if(i.wall>.26&&(w=Math.min(w,-3)),a){let xt=i.dir?2.5+.88*Math.max(0,h-L)+(i.lock>.35?4:0):15;w=Math.min(w,(s&&i.dir?(L-h)*1.5:0)-xt)}else l&&!i.boost&&f>21&&h>23&&(w=Math.min(w,-Math.min(11,(f-21)*.36)));i.v=Me(h+n*(w-5*u.grade),0,spec.speed+11),!i.boost&&i.v>spec.speed&&(i.v=Math.max(spec.speed,i.v-13*n));let U=Me(i.v/38,0,1),k=l?.2+.38*(i.guidance??1):.2,B=(i.steer*(1-.39*i.slide)+i.dir*.58*i.slide)*(.84-.32*U+.28*i.slide)*spec.grip,A=-(l?2.42:1.43)*i.a*(1-.3*i.slide),T=l?-.026*i.x*(1-Math.abs(i.steer)*.85):0,D=k*v*i.v+B+A+T,K=Math.min(1.44,(21*spec.grip+10.8*i.slide)/Math.max(i.v,1));D=Me(D,-K,K)*Me(i.v/6,0,1),i.turn=bn(i.turn,D,i.dir?7.4:10,n);let G=i.v*Math.cos(i.a)/Math.max(.65,1-m*i.x)*n;i.s+=G,i.travel+=i.v*n,i.x+=Math.sin(i.a)*i.v*n,i.a=Me(i.a+i.turn*n-m*G,-.78,.78),i.v<3&&(i.a=bn(i.a,0,4,n));let tt=t.half-.84*spec.width-1.62*spec.length*Math.abs(Math.sin(i.a+i.slip));if(Math.abs(i.x)>tt){if(i.ticket)i.contacts++;let xt=Math.sign(i.x),st=Math.max(0,xt*Math.sin(i.a)*i.v);i.wall<=0&&st>1.15&&(i.hits++,i.v*=Me(.68-st*.014,.46,.68),i.impact=Me(st*.095,.18,1),i.wall=.55,i.chain*=.45,Pl(i)),i.x=xt*(tt-.055),i.a=-xt*(.065+Math.min(.11,st*.012)),i.turn*=.15,i.dir=0,i.lock=0,i.slip*=.6,i.slide*=.55}
 i.topSpeed=Math.max(i.topSpeed,Math.round(i.v*3.6));
 let it=Math.abs(i.slip);if(i.smoke=Me((it-.09)*1.9,0,1)*Me(i.v/14,0,1),i.v>9&&it>.17&&i.wall<=0){let xt=n*i.v*it*(2.3+Math.min(1.6,Math.abs(m)*88));i.slideTime+=n,i.slideDist+=i.v*n,i.chainTime=1.35,i.combo=1+Math.min(4,Math.floor(i.slideTime/1.55)),i.chain+=xt*i.combo*2,i.fuel=Math.min(100,i.fuel+xt*.38*(spec.driftRate??1))}else i.chainTime>0&&(i.chainTime-=n)<=0&&Pl(i);i.shift=Math.max(0,i.shift-n);let at=1+[10,19,28,37,46].filter(xt=>i.v>xt+(i.gear>Math.round(xt/9)?-1:0)).length;i.gear!==at&&(i.gear=at,i.shift=.14),i.rev=bn(i.rev,Me(.2+(i.v-(i.gear-1)*9)*.06+i.throttle*.14+i.slide*.12,.13,1),11,n),i.s>=t.length&&(i.done=!0,Pl(i))}
 function Jh(track,count=3){
@@ -12278,6 +12392,7 @@ function selectCardAction(){
 const clubModes=["achievements","daily","tasks","history"];
 function navigate(action){
   if(ue==="shop"){shopNavigate(action);return}
+  if(action==="back"&&ue==="gear"){backFromGear();return}
   if(action==="back"){
     if(ue==="pause")Vl();
     else if(ue==="tasks"||ue==="achievements")Zt("returnHome").click();
@@ -12301,7 +12416,10 @@ function navigate(action){
         stepCar(step);
         if(ue!=="menu")return;
       }
-      if(navRow===1)stepTrack(step);
+      if(navRow===1){
+        if(action==="ok"){showLeague();return}
+        Zt("track").classList.add("previewing");stepTrack(step);
+      }
       if(navRow===3)C0((oe.paint+step+er.length)%er.length);
     }else if(action==="ok"){
       row[navCol]?.click();
@@ -12345,6 +12463,7 @@ function pollGamepad(){
   if(pressed(1))held.add("boost");
   if(pressed(9))held.add("start");
   if(pressed(3))held.add("view");
+  if(ue==="shop"&&pressed(6))held.add("gear");
   if(ue==="shop"&&pressed(2))held.add("filter");
   if(ue==="shop"&&pressed(4))held.add("wide");
   if(ue==="shop"&&pressed(5))held.add("viewpoint");
@@ -12372,6 +12491,7 @@ function onKey(event){
   const code=event.code;
   if(ue==="shop"){
     if(event.target.id==="tourSeek"&&code.startsWith("Arrow"))return;
+    if(code==="KeyG"&&!event.repeat&&Zt("purchase").hidden){showGear();return}
     if(code==="KeyT"&&!event.repeat){startTrial();return}
     if(code==="KeyF"&&!event.repeat){shopNavigate("filter");return}
     const shortcut={KeyV:"viewpoint",KeyZ:"wide",KeyH:"detail"}[code];
@@ -12576,7 +12696,9 @@ function Xl(racing){
 }
 function ir(){
   if(ue==="profile")Zt("card").replaceChildren();
+  if(ue==="pause")quitRanked();
   restoreGarage();
+  Zt("track").classList.remove("previewing");
   ue="menu";
   clearInput();
   Xl(false);
@@ -12644,6 +12766,7 @@ function renderStamina(){
   const wallet=readWallet(),reserve=wallet.reserve;
   const stage=activeStage(),cost=stageCost(stage,wallet.career),low=points<cost;
   const readyMs=Math.max(0,fullMs-(staminaCap-cost)*rechargeMs);
+  if(ue==="menu"&&Zt("leagueHome").dataset.day!==String(localDay(Date.now())))renderLeagueHome(wallet.league);
   if(ue==="menu"||ue==="daily")renderDaily(wallet);
   if(ue==="menu"||ue==="tasks"||ue==="result")renderTasks(wallet);
   const balance=points+" / "+staminaCap;
@@ -12655,7 +12778,7 @@ function renderStamina(){
   Zt("stamina").setAttribute("aria-label","体力 "+balance+(nextMs?"，下次恢复 "+countdown(nextMs):"，已满")+(reserve?"，待补 "+reserve+" 点":""));
   if(!Zt("overlay").hidden&&Zt("balance")){
     Ne("balance","体力 "+balance);
-    Ne("costNote",low?countdown(readyMs)+" 后可开赛":
+    Ne("costNote",ue==="pause"&&fe?.ticket?"退出按第四名扣分，无奖励":low?countdown(readyMs)+" 后可开赛":
       !cost?"免费重试 ×"+wallet.career.retry.free:
       (stage&&cost===2?"补星":ue==="pause"?"重开":"每局")+"消耗 "+cost+" 点");
     if(stage&&Zt("retryAdvice")){
@@ -12687,8 +12810,8 @@ function showEnergy(){
     cs("下次恢复 1 点",'<b id="nextPoint"></b>')+
     cs("恢复至满体力",'<b id="fullPower"></b>')+
     cs("奖励暂存 · 发车后自动补入",'<b id="reservePower"></b>')+
-    '<p>每 5 分钟恢复 1 点，上限 30 点。快速比赛和生涯首战消耗 5 点，补星 2 点。未通关失败可免费重试，取消匹配不扣体力。</p>',
-    sr("energyStart","快速比赛")+sr("energyCareer","生涯模式",true),returnButton);
+    '<p>每 5 分钟恢复 1 点，上限 30 点。排位赛和生涯首战消耗 5 点，补星 2 点。未通关失败可免费重试，取消匹配不扣体力。</p>',
+    sr("energyStart","排位赛")+sr("energyCareer","生涯模式",true),returnButton);
   Zt("energyStart").onclick=startMatch;
   Zt("energyCareer").onclick=()=>showCareer();
   renderStamina();
@@ -13040,30 +13163,36 @@ function setupChallenge(driver,track,stage,field,easy){
   }
 }
 function planRival(r,track,player,field){
-  const {chapter}=player.stage,duel=r.boss;
+  const ranked=!!player.ticket,chapter=ranked?r.tier:player.stage.chapter,duel=r.boss;
   const fraction=r.s/track.length,final=duel&&chapter===5;
+  // Ranked percentages scale a nominal 35 m/s, still bounded by grip, engine and braking distance.
   const pace=r.skill*(final?(fraction<.3?.92:fraction<.7?.98:1):1);
-  const precise=duel&&chapter===3,slider=duel?chapter===2:r.i===1;
-  const defend=duel?chapter===1:r.i===2;
-  const launch=duel&&chapter===0,straight=duel&&chapter===4;
+  const precise=ranked?chapter>=4:duel&&chapter===3;
+  const slider=ranked?r.style===2:duel?chapter===2:r.i===1;
+  const defend=ranked?chapter>=4&&r.style===1:duel?chapter===1:r.i===2;
+  const attack=ranked&&chapter>=2&&r.style===0;
+  const launch=duel&&chapter===0,straight=ranked?r.style===3:duel&&chapter===4;
   const elapsed=r.elapsed,look=Me(r.v*.42,7,25);
-  let target=Math.min(r.spec.speed,(duel?49:48.5)*pace),peak=0,near=0,far=0;
+  const nominal=ranked?35+(straight?.6:attack?.3:0):duel?49:48.5;
+  let target=Math.min(r.spec.speed,nominal*pace),peak=0,near=0,far=0;
   // Brake to a corner entry speed that can actually be held with this car's grip.
   for(let d=0;d<=100;d+=10){
     const k=-track.sample(r.s+d).k;
     if(d===10)near=k;
     if(d===40)far=k;
     peak=Math.max(peak,Math.abs(k));
-    const load=Math.min(20*r.spec.grip,(precise?19:duel?17.8:16.5)*pace*pace);
-    target=Math.min(target,Math.sqrt(load/Math.max(.003,Math.abs(k))+d*33));
+    const load=Math.min(20*r.spec.grip,ranked?(9+(slider?.45:0))*pace*pace:(precise?19:duel?17.8:16.5)*pace*pace);
+    target=Math.min(target,Math.sqrt(load/Math.max(.003,Math.abs(k))+d*(ranked&&chapter>=6?30:33)));
   }
-  const error=Math.max(0,1.11-pace)*(precise?.15:1);
+  const error=ranked?(8-chapter)*.049:Math.max(0,1.11-pace)*(precise?.15:1);
   const wobble=Math.sin(r.s*.031+3*r.i);
   if(wobble>.85)target*=1-error*.19;
   // Approach wide, cut towards the apex, then unwind. Leave a passing lane.
   const line=Me(near*240-far*132,-3.1,3.1);
   let lane=line+(duel?0:r.home*.42)+wobble*error*3;
   const delta=player.s-r.s;
+  if(attack&&delta>0&&delta<32)lane=player.x+(player.x>0?-3.1:3.1);
+  if(ranked&&chapter>=6)lane=lane*.6+line*.55;
   if(defend&&delta<-6&&delta>-17)lane=Me(player.x*.52+line*.48,-3,3);
   let blocked=false;
   for(const other of [player,...field]){
@@ -13076,16 +13205,16 @@ function planRival(r,track,player,field){
   }
   r.lane=Me(lane,-track.half+2.4,track.half-2.4);
   const bend=-track.sample(r.s+look).k;
-  if(chapter>=2&&elapsed>=r.nextSlide&&r.v>19&&Math.abs(bend)>(slider?.009:.013)
+  if(chapter>=(ranked?3:2)&&elapsed>=r.nextSlide&&r.v>19&&Math.abs(bend)>(slider?.009:.013)
     &&r.fuel<75&&Math.abs(r.x)<4&&r.wall<=0){
     r.driftUntil=elapsed+(slider?.27:.19);
     r.driftSign=Math.sign(bend);
-    r.nextSlide=elapsed+(slider?3.4:5.6);
+    r.nextSlide=elapsed+(ranked&&chapter>=5&&slider?1.4:slider?3.4:5.6);
   }
   const open=peak<(straight?.0058:.0046);
-  const sprint=track.length-r.s<130;
-  const reserve=sprint||final&&fraction>=.7?0:final&&fraction<.3?28:straight?16:9;
-  if((chapter>0||duel)&&r.fuel>reserve&&elapsed>=r.burst&&elapsed>=r.driftUntil&&!blocked&&
+  const sprint=track.length-r.s<(ranked&&chapter>=7?260:130);
+  const reserve=sprint||final&&fraction>=.7?0:ranked?(chapter>=5?14:4):final&&fraction<.3?28:straight?16:9;
+  if((ranked||chapter>0||duel)&&r.fuel>reserve&&elapsed>=r.burst&&elapsed>=r.driftUntil&&!blocked&&
     (launch&&r.s<0&&r.v>6||r.v>target*.85&&(open||sprint&&peak<.007))){
     r.burst=elapsed+(straight||sprint||launch?.85:.4);
   }
@@ -13104,6 +13233,7 @@ function driveRival(r,track,player,field,dt){
   Zh(r,track,{steer,gas:r.v<r.target||hand,hand,brake,boost,assist:true},dt);
   if(Math.abs(player.s-r.s)<4.25&&Math.abs(player.x-r.x)<1.94&&r.elapsed>=r.lastHit&&!player.done){
     const side=player.x>=r.x?1:-1;
+    if(player.ticket)player.contacts++;
     player.a=side*.082;r.a=-side*.082;
     player.impact=Math.max(player.impact,.24);
     player.v*=.92;r.v*=.92;r.lastHit=r.elapsed+.64;
@@ -13246,6 +13376,130 @@ function settleStage(driver,race,progress){
   driver.stageBonus=bonus;
 }
 
+// Ranked progression is independent of the calendar. Only season statistics roll over.
+const leagueTiers=[
+  ["青铜车手","#ef9d65",1,110,[20,5,5,0],100,5,"青铜徽章","铜翼启航"],
+  ["白银车手","#c9d9ef",2,115,[20,5,5,-5],200,10,"白银徽章","银锋"],
+  ["黄金车手","#ffc83c",2,120,[20,5,0,-10],300,15,"黄金头像框","鎏金脉冲"],
+  ["铂金车手","#42e9bf",3,125,[20,5,-5,-15],450,20,"铂金头像框","极光绿"],
+  ["钻石车手","#54aaff",3,130,[20,5,-10,-18],600,25,"钻石头像框","深海蓝"],
+  ["星耀车手","#b77bff",4,135,[20,5,-12,-20],800,30,"星耀头像框","星云紫"],
+  ["大师车手","#ff5465",4,140,[20,5,-15,-22],1000,40,"赤焰大师","炽焰红"],
+  ["至尊车王","#ff962e",5,145,[20,5,-16,-25],1300,50,"至尊车王","日冕橙"],
+  ["传奇车神","#ffdb70",5,150,[20,5,-18,-28],1800,60,"传奇框与称号","黑曜金"]
+].map(([name,color,stars,pace,points,coins,power,prize,paint],id)=>
+  ({id,name,color,stars,pace,points,coins,power,prize,paint}));
+const seasonDays=30;
+const tierAt=score=>Math.min(8,Math.floor(score/500));
+const signed=n=>n>0?"+"+n:String(n);
+function leagueName(score){
+  const tier=tierAt(score);
+  return leagueTiers[tier].name+(tier===8?"":" "+["Ⅴ","Ⅳ","Ⅲ","Ⅱ","Ⅰ"][Math.floor(score/100)%5]);
+}
+function leagueNumber(n){return Number.isSafeInteger(n)&&n>=0?n:0}
+function readLeague(saved={},day){
+  const score=leagueNumber(saved.score);
+  const anchor=Number.isSafeInteger(saved.anchor)?saved.anchor:day;
+  const state={anchor,score,best:Math.max(score,leagueNumber(saved.best)),auto:saved.auto!==false,
+    season:Math.max(1,leagueNumber(saved.season)),records:[],gear:{},exits:[]};
+  for(const key of ["starts","finishes","wins","streak","record","losses","shield","cards","played","victories","peak","lastTrack"]){
+    state[key]=leagueNumber(saved[key]);
+  }
+  state.peak=Math.max(score,state.peak);
+  if(Array.isArray(saved.records))state.records=saved.records.filter(r=>r&&leagueNumber(r.season)&&r.season<state.season&&leagueNumber(r.peak)===r.peak)
+    .map(({season,peak,played,victories,claimed})=>({season,peak,played:leagueNumber(played),victories:leagueNumber(victories),claimed:claimed===true}));
+  const validTicket=r=>Number.isInteger(r?.track)&&r.track>=0&&r.track<50&&Number.isInteger(r.car)&&r.car>=0&&r.car<21;
+  if(Array.isArray(saved.exits))state.exits=saved.exits.filter(r=>validTicket(r)&&r.exit===true&&r.rank===4&&r.points===0&&r.ladder&&Number.isSafeInteger(r.at));
+  if(saved.open?.id&&validTicket(saved.open))state.open=saved.open;
+  const series=saved.series;
+  if(series&&series.goal>=2000&&series.goal<=4000&&series.goal%500===0&&score===series.goal-1
+    &&[0,1].includes(series.wins)&&[0,1].includes(series.losses)){
+    state.series={goal:series.goal,wins:series.wins,losses:series.losses,bank:leagueNumber(series.bank)};
+  }
+  const period=Math.floor((day-anchor)/seasonDays)+1;
+  if(period>state.season){
+    const {season,peak,played,victories}=state;
+    if(played)state.records.unshift({season,peak,played,victories,claimed:false});
+    state.season=period;
+    state.played=state.victories=0;
+    state.peak=score;
+  }
+  for(const key of ["paint","badge","frame","title"]){
+    const id=saved.gear?.[key];
+    if(Number.isInteger(id)&&gearAllowed(state,id,key))state.gear[key]=id;
+  }
+  return state;
+}
+function gearAllowed(state,id,key){
+  if(!leagueTiers[id])return false;
+  if(key==="paint")return id<=tierAt(state.best);
+  if(key==="badge"&&id>1||key==="frame"&&![2,3,4,5,8].includes(id)||key==="title"&&id<6)return false;
+  return state.records.some(r=>r.claimed&&tierAt(r.peak)>=id);
+}
+function seasonPayout(state,claim=false){
+  const reward={coins:0,power:0,count:0};
+  for(const record of state.records){
+    if(record.claimed)continue;
+    const tier=leagueTiers[tierAt(record.peak)];
+    reward.coins+=tier.coins;reward.power+=tier.power;reward.count++;
+    if(claim)record.claimed=true;
+  }
+  return reward;
+}
+function scoreRanked(state,place,{exit=false,clean=false,pb=false}={}){
+  if(exit)place=4;
+  const before=state.score,tier=tierAt(before),base=leagueTiers[tier].points[place-1];
+  state.starts++;
+  if(!exit){state.finishes++;state.played++}
+  if(place===1){state.wins++;state.victories++}
+  state.streak=place===1?state.streak+1:0;
+  state.record=Math.max(state.record,state.streak);
+  const streak=state.streak>=5?8:state.streak>=3?5:state.streak===2?3:0;
+  const bonus=exit?0:Math.min(10,streak+(clean?2:0)+(pb?3:0));
+  let change=base+bonus,guard="";
+  if(change<0&&!exit&&state.losses>=3){change=Math.ceil(change/2);guard="连败减半"}
+  state.losses=place>2&&!exit?(state.losses>=3?1:state.losses+1):0;
+  if(state.shield){
+    state.shield--;
+    if(before+change<tier*500){change=tier*500-before;guard="保段生效"}
+  }
+  if(change<0&&!exit&&state.auto&&state.cards){
+    state.cards--;change=0;guard="消耗保护卡";
+  }
+  let after=Math.max(0,before+change),status="";
+  // Keep incoming points in escrow during a best-of-three. No gain is paid twice.
+  if(state.series){
+    const s=state.series;
+    s.bank=Math.max(0,s.bank+change);
+    if(place<=2)s.wins++;else s.losses++;
+    status="晋级赛 "+s.wins+" 胜 "+s.losses+" 负";
+    after=before;
+    if(s.wins===2||s.losses===2){
+      const win=s.wins===2;
+      after=win?Math.max(s.goal,s.bank):Math.min(before,s.bank);
+      status=win?"晋级成功":"晋级未通过";
+      delete state.series;
+    }
+  }else if(tier>=3&&tier<8&&after>=(tier+1)*500){
+    const goal=(tier+1)*500;
+    state.series={goal,bank:after,wins:0,losses:0};
+    after=goal-1;status="晋级赛开启";
+  }
+  if(tierAt(after)>tier){state.shield=3;status="晋级成功"}
+  else if(!status&&Math.floor(after/100)>Math.floor(before/100)&&tier<8)status="小段晋升";
+  else if(tierAt(after)<tier)status="段位下降";
+  state.score=after;
+  state.peak=Math.max(state.peak,after);
+  state.best=Math.max(state.best,after);
+  return {before,after,delta:after-before,base,bonus,change,guard,status,streak,clean:!exit&&clean,pb:!exit&&pb,season:state.season};
+}
+function drawRankedTrack(owned,last,random=Math.random){
+  const pool=owned.length>1?owned.filter(id=>id!==last):owned;
+  return pool[Math.floor(random()*pool.length)];
+}
+// End ranked rules
+
+
 function readWallet(){
   const saved=raceData(walletKey);
   const wallet={coins:Number.isSafeInteger(saved?.coins)&&saved.coins>=0?saved.coins:0};
@@ -13279,6 +13533,7 @@ function readWallet(){
     }
   }
   wallet.achievements={};
+  wallet.league=readLeague(saved?.league||{},localDay(Date.now()));
   wallet.career=readCareer(saved?.career);
   if(Number.isSafeInteger(saved?.bossWins)&&saved.bossWins>0)wallet.bossWins=saved.bossWins;
   for(const {id,goals} of allAchievements){
@@ -13305,7 +13560,7 @@ function syncGarage(wallet){
   const counter=(ids,id)=>Nl(ids.indexOf(id)+1)+" / "+Nl(ids.length);
   Ne("carWhich","车型 "+counter(cars,oe.car));
   Ne("which","赛道 "+counter(tracks,je));
-  const cleared=wallet.career.stars.filter(Boolean).length;
+  renderLeagueHome(wallet.league);
   const next=stages[wallet.career.stars.indexOf(0)];
   const price=stageCost(next,wallet.career);
   Ne("homeNextStage",next?Nl(next.id)+" · "+next.name+(price?" · "+price+" 体力":" · 免费重试"):"已通关 · 补星 2 体力");
@@ -13324,6 +13579,7 @@ function renderWallet(){
   if(ue==="menu"){
     if(!ownedIds("cars",wallet).includes(oe.car))selectCar(0);
     if(!ownedIds("tracks",wallet).includes(je))tr(0);
+    syncLeaguePaint(wallet.league);
     syncGarage(wallet);
   }
   if(ue==="shop"){
@@ -13355,9 +13611,10 @@ function recordFinish(rank){
     race.stars=fe.stars=stageStars(fe.stage,race);
   }
   const day=localDay(race.at),driver=fe;
-  withRaceLock(()=>{
+  const settlement=withRaceLock(()=>{
     // Only a new finish can earn a bonus. Reopening results never pays again.
     const wallet=readWallet(),races=readRaces(),xp=careerXP(races);
+    if(driver.ticket&&!rankedFinish(wallet,driver,race))return;
     const next=driverLevel(xp+rankXP[rank-1]).level;
     const gained=next-driverLevel(xp).level;
     const progress=tasksForDay(wallet,day);
@@ -13373,6 +13630,7 @@ function recordFinish(rank){
     grantReward(wallet,driver.payout,Date.now());
     if(ue==="history")showHistory(0,"closeLog",logFilter);
   });
+  if(driver.ticket)settlement.finally(freeGrid);
 }
 
 const pageSize=4,courseShapes=new Map();
@@ -13407,13 +13665,13 @@ function historyRow(r){
   return '<li><button type="button" class="logRow'+(r.rank===1?' victory':'')+'" aria-controls="logDetail" aria-pressed="false">'+
     '<strong class="finishPlace" aria-label="第 '+r.rank+' 名">'+Nl(r.rank)+'</strong>'+
     logArt("cars",r.car)+'<span class="logCourse"><strong>'+eo[r.track].name+'</strong>'+
-    '<span>'+(stage?'生涯 · '+Nl(stage.id)+' 关':'快速比赛')+'</span><time>'+date+'</time></span>'+
-    '<span class="logScore"><strong>'+io(r.elapsed)+'</strong>'+prize+'</span></button></li>';
+    '<span>'+(r.ladder?'排位 · '+signed(Number(r.ladder.delta))+' 分':stage?'生涯 · '+Nl(stage.id)+' 关':'快速比赛')+'</span><time>'+date+'</time></span>'+
+    '<span class="logScore"><strong>'+(r.exit?'已退出':io(r.elapsed))+'</strong>'+prize+'</span></button></li>';
 }
 function inspectRace(cell,r){
   selectClubItem(cell);
   const stage=raceStage(r);
-  const mode=stage?'第 '+Nl(stage.id)+' 关'+(r.easy?' · 轻松':r.rules===3?' · '+stage.name:'')+starIcons(r.stars):'快速比赛';
+  const mode=r.ladder?leagueHistory(r):stage?'第 '+Nl(stage.id)+' 关'+(r.easy?' · 轻松':r.rules===3?' · '+stage.name:'')+starIcons(r.stars):'快速比赛';
   const stats=[["极速 km/h",r.topSpeed],["漂移次数",r.drifts],["喷气次数",r.boosts],["撞墙次数",r.hits]];
   Zt("logDetail").innerHTML='<div class="logScenery">'+logArt("tracks",r.track)+courseShape(r.track)+
     '<strong>'+eo[r.track].name+'</strong></div><div class="lapData">'+
@@ -13422,23 +13680,24 @@ function inspectRace(cell,r){
     '</dl><div class="lapPoints">漂移积分 <b>'+r.points+'</b></div></div>';
 }
 function showHistory(page=0,focus="closeLog",filter="all"){
-  const races=readRaces(),wins=races.filter(r=>r.rank===1);
-  const groups={all:["全部",races],quick:["快速比赛",races.filter(r=>!raceStage(r))],
+  const finished=readRaces(),wins=finished.filter(r=>r.rank===1);
+  const races=finished.concat(readWallet().league.exits).sort((a,b)=>b.at-a.at);
+  const groups={all:["全部",races],ranked:["排位赛",races.filter(r=>r.ladder)],
     career:["生涯模式",races.filter(raceStage)],wins:["冠军",wins]};
   logFilter=filter;
   const list=groups[filter][1],pages=Math.ceil(list.length/pageSize);
   racePage=Me(page,0,Math.max(0,pages-1));
   const offset=racePage*pageSize,records=list.slice(offset,offset+pageSize);
   ue="history";clearInput();Zt("garage").inert=true;
-  const summary='<div class="logSummary"><span>完赛<b>'+races.length+'</b></span><span>冠军<b>'+wins.length+'</b></span>'+
-    '<span>胜率<b>'+(races.length?Math.round(wins.length/races.length*100)+'%':'—')+'</b></span></div>';
+  const summary='<div class="logSummary"><span>完赛<b>'+finished.length+'</b></span><span>冠军<b>'+wins.length+'</b></span>'+
+    '<span>胜率<b>'+(finished.length?Math.round(wins.length/finished.length*100)+'%':'—')+'</b></span></div>';
   const tabs='<div id="logFilters" role="group" aria-label="筛选对局">'+
     Object.entries(groups).map(([key,[label,items]])=>'<button id="log-'+key+'" aria-pressed="'+(filter===key)+'">'+
     label+'<small>'+items.length+'</small></button>').join("")+'</div>';
   const detail='<div id="logDetail" aria-live="polite" aria-atomic="true">'+(records.length?"":
     '<div class="logGarage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 196" fill="none" stroke="none" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><linearGradient id="redHistoryGold" x2=".3" y2="1"><stop stop-color="#fffce6"/><stop offset=".18" stop-color="#ffe852"/><stop offset=".45" stop-color="#ffac06"/><stop offset=".78" stop-color="#db6200"/><stop offset="1" stop-color="#ffdc35"/></linearGradient><linearGradient id="redHistoryBody" x2="0" y2="1"><stop stop-color="#baffef"/><stop offset=".15" stop-color="#39ffba"/><stop offset=".34" stop-color="#11c6a4"/><stop offset=".69" stop-color="#097c84"/><stop offset="1" stop-color="#16465d"/></linearGradient><linearGradient id="redHistoryGlass" x2=".27" y2="1"><stop stop-color="#05152d"/><stop offset=".58" stop-color="#232e55"/><stop offset="1" stop-color="#127884"/></linearGradient><pattern id="redHistoryFlag" patternUnits="userSpaceOnUse" width="28" height="28" patternTransform="skewX(-18)"><rect width="28" height="28" fill="#102038"/><path fill="#d0fff2" d="M0 0h14v14H0Zm14 14h14v14H14Z"/></pattern><path id="redHistoryGlint" d="M0-12 2-2 10 0 2 2 0 12-2 2-10 0-2-2Z"/><path id="redHistoryStar" d="M128 11l7 14 16 2-11 12 2 16-14-8-14 8 2-16-11-12 16-2Z"/><g id="redHistoryWing"><path fill="#30edb5" d="M2 62l49 20 17 20-45-21Zm7 27 32 13-15-1Zm2 74 58-12-25 12Z"/><path fill="#ffcc26" d="m29 35 21 17 3 12ZM3 142l33-7-10 9Z"/><path fill="#071025" d="M72 95 53 79l-22 1-6 16 24 6 4 10 24 1Z"/><path fill="url(#redHistoryBody)" d="m33 85 17-1 15 12-30-3-5-1Z"/><path fill="#fff" d="m33 85 17-1-16 4-4 4Z"/><path fill="#060d1b" d="M36 129h34v31q0 5-6 5H40q-6 0-6-6Z"/><path fill="#17586c" d="M38 149h4v12h-3Zm8 4h17v5H46Z"/></g><g id="redHistoryFender"><path fill="#007468" d="M85 69 74 96 53 122l-20-6 24-20Z"/><path fill="#e6fff9" d="M83 71 60 96l-18 13 13-13Z"/><path fill="#51ffb4" d="M30 121 41 105 72 98l29 26-32 9Z"/><path fill="#c4ffef" d="M39 109 58 97 78 99l13 15-20-10Z"/><path fill="#168885" d="M45 103 66 96l13 4z"/><path fill="#07576d" d="M27 121 64 130l27-1-9 21H31Z"/><path fill="#1cd0a1" d="M27 121 46 128l24 1 9 5-40 8-10-6Z"/><path fill="#071024" d="M35 109 75 114 94 128l-44-3-17-7Z"/><path fill="#fff8b9" d="M38 113 70 117 82 124l-31-3-13-5Z"/><path fill="#ffad16" d="m51 121 31 3-8-1-16-5Zm-10-5 7 1 5 4-5-1Z"/><path fill="#fff" d="M39 113 69 117 55 118 38 115Z"/><path fill="#071427" d="M37 130 64 133 54 147H34Z"/><path fill="#33425f" d="M39 133h19l-5 3H39zm-1 6h14l-2 3H38Z"/><path fill="#28efb8" d="m29 146 45 2 10 5H25Z"/><path fill="#e4fff3" d="M32 147h36l-21 2H29Z"/><path fill="#068480" d="M80 98 91 97 111 119 99 115Z"/><path fill="#cbfff4" d="M79 98 98 115 84 108 72 101Z"/></g></defs><path fill="url(#redHistoryGold)" stroke="#060c19" stroke-width="6" d="M128 6q38 20 83 20v63q0 65-83 101-83-36-83-101V26Q90 26 128 6Z"/><path fill="url(#redHistoryFlag)" stroke="#111931" stroke-width="5" d="M128 17q42 19 73 19v52q0 61-73 90-73-29-73-90V36Q86 36 128 17Z"/><path fill="#09182d" d="M84 35 128 16 172 35 175 147 128 183 81 147Z"/><path fill="#16ecbf" d="M89 55 81 41l20 8 10 8Zm70 2 10-8 20-8-8 14Z"/><use href="#redHistoryStar" fill="url(#redHistoryGold)" stroke="#0a1123" stroke-width="5"/><path fill="#fffcbb" d="m128 11 7 14-7 9-23-7 16-2Z"/><path fill="#ff970a" d="m128 34 14 21-14-8-14 8Z"/><use href="#redHistoryWing"/><use href="#redHistoryWing" transform="translate(256) scale(-1 1)"/><path fill="url(#redHistoryBody)" stroke="#070f20" stroke-width="6" d="M128 58Q83 58 78 65L53 93 35 105l-9 14v27l-5 9H235l-5-9v-27l-9-14-18-12-25-28q-5-7-50-7Z"/><path fill="#071628" d="M85 69q43-8 86 0l22 28H63Z"/><path fill="url(#redHistoryGlass)" d="M88 72q40-6 80 0l17 22H71Z"/><path fill="#6bbee4" opacity=".55" d="m108 71 17-1-24 24H80Zm24-1h7l-23 24h-8Z"/><path fill="#203354" d="m141 93 18-14 13 1 8 12Z"/><path fill="#13d699" d="M74 97H182l-28 32h-52Z"/><path fill="#80ffcf" d="m94 98h68l-14 26h-40Z"/><path fill="#112337" d="M113 97h30l-5 30h-20ZM112 59h32v7h-32Z"/><path fill="url(#redHistoryGold)" d="M125 97h6v31h-6Zm0-38h6v7h-6Z"/><path stroke="#071225" stroke-width="4" d="M68 97H188"/><path fill="#061022" d="M68 148 89 127H167l21 21v6H68Z"/><path fill="#263853" d="M87 137l5-6h72l5 6Zm-6 8h94l-4-5H85Z"/><use href="#redHistoryFender"/><use href="#redHistoryFender" transform="translate(256) scale(-1 1)"/><path fill="#071122" d="m66 147 51 2h22l51-2-10 11H76Z"/><path fill="url(#redHistoryGold)" d="m116 137-6 10h8l6-10zm13 0-6 10h8l6-10zm13 0-6 10h8l6-10z"/><path fill="#148c86" d="m103 159 25 7 25-7-25 15Z"/><path fill="#21f6ba" d="m95 151 33 7 33-7Z"/><use href="#redHistoryGlint" transform="translate(43 117)" fill="white"/><use href="#redHistoryGlint" transform="translate(172 67) scale(1.18)" fill="white"/><use href="#redHistoryGlint" transform="translate(225 39)" fill="#ffdf4d"/><use href="#redHistoryGlint" transform="translate(80 23) scale(.86)" fill="white"/><use href="#redHistoryGlint" transform="translate(168 174) scale(.68)" fill="#48ffc8"/></svg></div>')+'</div>';
   const empty='<div class="emptyLog">'+oo("flag")+'<strong>'+(races.length?"暂无"+groups[filter][0]+"记录":"还没有完赛记录")+
-    '</strong><span>'+(races.length?"切换到「全部」查看其他比赛。":"完成快速比赛或生涯关卡后，成绩会保存在这里。")+'</span></div>';
+    '</strong><span>'+(races.length?"切换到「全部」查看其他比赛。":"完成排位赛或生涯关卡后，成绩会保存在这里。")+'</span></div>';
   const results=records.length?'<ol class="raceLog" aria-label="对局记录">'+records.map(historyRow).join("")+'</ol>':empty;
   const body=summary+'<div class="trophyBody">'+detail+'<div class="trophyBoard">'+tabs+results+'</div></div>';
   const paging=pages>1?sr("prevLog","上一页",true)+sr("nextLog","下一页",true):"";
@@ -13521,7 +13780,7 @@ function renderUpgrade(wallet){
   confirm.innerHTML=level===limit?"已满级":'升级'+statNames[stat]+' <i class="coin" aria-hidden="true"></i>'+price;
   const hint=!owned?"请先拥有这辆车":level===limit?statNames[stat]+" 已达到最高等级":
     "每级提升 "+upgradePercent+"% · "+(wallet.coins<price?"还差 "+(price-wallet.coins)+" 金币":"升级后剩余 "+(wallet.coins-price)+" 金币");
-  Ne("upgradeMessage",hint);
+  Ne("upgradeMessage","排位建议 Lv."+Math.min(5,Math.floor(tierAt(wallet.league.score)*.8))+" · "+hint);
   const focused=Zt("card").querySelector(".navFocus");
   if(focused){
     navCol=cardButtons().indexOf(focused);
@@ -13568,7 +13827,7 @@ const signaturePaint=[
   0xff6825,0x2369dc,0xf8cd1f,0x368cdf,0xff8621,0x9cde30,0x8898b2,0xe12d46
 ];
 const signatureSlot=5;
-function paintFor(id,slot=oe.paint){return slot===signatureSlot?signaturePaint[id]:er[slot]}
+function paintFor(id,slot=oe.paint){return slot===signatureSlot?(leaguePaint??signaturePaint[id]):er[slot]}
 function paintCss(id,slot){return "#"+paintFor(id,slot).toString(16).padStart(6,"0")}
 function updateSignature(){
   const sample=Zt("paint").querySelector(".signature");
@@ -14119,6 +14378,7 @@ function leaveShop(equip=false){
 }
 function shopNavigate(action){
   if(shopState.pending)return;
+  if(action==="gear"&&Zt("purchase").hidden){showGear();return}
   if(action==="back"){leaveShop();return}
   const dx=(action==="right")-(action==="left"),dy=(action==="brake")-(action==="gas");
   if(!Zt("purchase").hidden){
@@ -14245,6 +14505,7 @@ function setupShop(){
     if(swatch){chooseFinish(Number(swatch.dataset.paint));previewShop(0)}
   };
   Zt("shopTrial").onclick=startTrial;
+  Zt("shopGear").onclick=showGear;
   Zt("shopBtn").onclick=()=>openShop();
   Zt("shopExit").onclick=()=>leaveShop();
   Zt("shopCars").onclick=()=>showCatalog("cars");
@@ -14327,7 +14588,7 @@ function inspectDay(tile){
   Ne("tierRank",today?"今日签到":done?"签到记录":"奖励预览");
   Ne("tierState",done?"已领取":today?"可领取":"待解锁");
   Ne("tierTitle","第 "+(index+1)+" 天");
-  Ne("tierHint","每天零点刷新。漏签或签满 "+dailyRewards.length+" 天后，下次从第 1 天开始。");
+  Ne("tierHint",prize.jackpot?"额外获得排位保护卡 ×1，抵消一次完赛扣分。":"每周大奖和第 30 天送排位保护卡，漏签后从第 1 天开始。");
   Zt("tierReward").innerHTML='<span>'+(last?"终点大奖":prize.jackpot?"每周大奖":"签到奖励")+'</span>'+milestonePrize(prize);
 }
 function renderDaily(wallet){
@@ -14363,7 +14624,7 @@ function renderDaily(wallet){
   Zt("dailyNext").innerHTML=next<0?'<strong>本轮 '+dailyRewards.length+' 天已签满</strong><span>明天开启新一轮</span>':
     '<strong><i class="star lit"></i>第 '+(next+1)+' 天'+(next===dailyRewards.length-1?"终点大奖":"签到大奖")+'</strong>'+milestonePrize(dailyRewards[next]);
   const {coins,power}=dailyRewards[index],reserve=wallet.reserve;
-  const reward=(claimed?"今日已领 ":"今日可领 ")+coins+" 金币和 "+power+" 点体力";
+  const reward=(claimed?"今日已领 ":"今日可领 ")+coins+" 金币和 "+power+" 点体力"+(dailyRewards[index].jackpot?" · 保护卡 ×1":"");
   Ne("dailyMessage",rollback?"设备日期早于上次签到，请检查日期。":reward+(reserve?"，暂存体力 "+reserve+" 点":""));
   Zt("dailyMessage").classList.toggle("credited",claimed&&!rollback);
   if(changed)selectCardAction();
@@ -14390,6 +14651,7 @@ async function claimDailyReward(){
       const {day,claimed,index}=dailyState(wallet.daily,now);
       if(claimed){renderDaily(wallet);return}
       wallet.daily={day,streak:index+1};
+      if(dailyRewards[index].jackpot)wallet.league.cards++;
       grantReward(wallet,dailyRewards[index],now);
     });
   }finally{dailyPending=false}
@@ -14398,7 +14660,7 @@ async function claimDailyReward(){
 const driftTarget=3; // metres of scoring drift
 const tasks=[
   {id:"races",goal:3,label:"累计完赛",unit:"场",coins:15,power:5,gain:r=>1,
-    hint:"完成快速比赛或生涯关卡。商城试驾不计入。",
+    hint:"完成排位赛或生涯关卡。商城试驾不计入。",
     icon:'<path d="M5 27V5m0 1c9-6 12 5 22-1v13c-10 6-13-5-22 1"/><path class="fill" d="M6 6h7v6H6zm7 6 7 2v6l-7-2zm7-4 6-2v6l-6 2z"/>'},
   {id:"drifts",goal:10,label:"累计漂移",unit:"次",coins:20,power:5,gain:r=>r.drifts,
     hint:"计分漂移满 "+driftTarget+" 米算 1 次。连续漂移只算一次，完赛后结算。",
@@ -14410,9 +14672,15 @@ const tasks=[
     hint:"在正式比赛中获得前 3 名。夺冠也计入领奖台次数。",
     icon:'<path d="M3 27V16h8v11M11 27V11h10v16M21 18h8v9H3M15 5l2-1v4"/>'},
   {id:"wins",goal:1,label:"赢得冠军",unit:"次",coins:25,power:5,gain:r=>Number(r.rank===1),
-    hint:"在快速比赛或生涯关卡中，以第一名冲过终点。",
+    hint:"在排位赛或生涯关卡中，以第一名冲过终点。",
     icon:'<path d="M8 5h16c0 8-2 15-8 15S8 13 8 5ZM8 8H3q0 8 8 8m13-8h5q0 8-8 8m-5 4v6m-6 1h12"/>'}
 ];
+const rankedIcon='<path d="M16 3 29 8v8l-4 7-9 6-9-6-4-7V8Z M10 18l6-7 6 7m-12 4 6-6 6 6"/>';
+tasks.push(
+  {id:"rankRuns",goal:2,label:"排位完赛",unit:"场",coins:20,power:5,icon:rankedIcon,gain:r=>Number(!!r.ladder),hint:"完成两场排位赛，中途退出不计入。"},
+  {id:"rankPodium",goal:1,label:"排位前三",unit:"场",coins:20,power:5,icon:rankedIcon,gain:r=>Number(!!r.ladder&&r.rank<=3),hint:"排位赛冲线时位列前三。"},
+  {id:"rankWin",goal:1,label:"排位夺冠",unit:"场",coins:30,power:5,icon:rankedIcon,gain:r=>Number(!!r.ladder&&r.rank===1),hint:"在排位赛中获得第一名。"}
+);
 function tasksForDay(wallet,day){
   // Keep a later saved day intact if the clock moves back or a write is delayed.
   if(wallet.missions?.day>=day)return wallet.missions;
@@ -14483,7 +14751,7 @@ function renderTasks(wallet){
     cell.classList.toggle("ready",active);
     cell.classList.toggle("done",done);
     cell.classList.toggle("pending",active);
-    cell.querySelector(".careerStat span").textContent=id==="podiums"?"前 3 名":"正式比赛";
+    cell.querySelector(".careerStat span").textContent=id.startsWith("rank")?"排位赛":id==="podiums"?"前 3 名":"正式比赛";
     cell.querySelector(".tierScore").textContent=value+" / "+goal+" "+unit;
     cell.querySelector("small").textContent=state;
     cell.querySelector(".tierBar i").style.width=100*value/goal+"%";
@@ -14523,6 +14791,9 @@ function claimTasks(){
 
 // Both groups share the tier payouts. Each metric keeps its own claimed tier.
 const driverAchievements=[
+  {id:"rankUp",label:"排位晋升",unit:"级",goals:[1,3,5,7,8],icon:rankedIcon},
+  {id:"rankRuns",label:"累计排位",unit:"场",goals:[1,10,30,60,100],icon:rankedIcon},
+  {id:"rankStreak",label:"连续夺冠",unit:"场",goals:[2,3,5,8,10],icon:rankedIcon},
   {id:"races",label:"累计完赛",unit:"场",goals:[1,5,20,50,100]},
   {id:"drifts",label:"累计漂移",unit:"次",goals:[10,50,100,300,1000]},
   {id:"wins",label:"累计夺冠",unit:"次",goals:[1,3,10,25,50]},
@@ -14560,7 +14831,8 @@ function countBossWins(wallet,races){
 }
 function careerProgress(wallet,races=readRaces()){
   const {stars}=wallet.career;
-  const totals={races:races.length,drifts:0,wins:0,cars:wallet.cars.length,tracks:wallet.tracks.length,
+  const totals={rankUp:tierAt(wallet.league.best),rankRuns:wallet.league.finishes,rankStreak:wallet.league.record,
+    races:races.length,drifts:0,wins:0,cars:wallet.cars.length,tracks:wallet.tracks.length,
     clears:stars.filter(Boolean).length,stars:sumStars(stars),bosses:countBossWins(wallet,races),
     perfect:chapters.filter((_,i)=>chestStars(wallet.career,i)===chapterMax).length};
   for(const race of races){
@@ -14582,9 +14854,11 @@ function careerProgress(wallet,races=readRaces()){
 }
 // Each row is a milestone path. Inspecting a tier never writes to the wallet.
 const milestoneHints={
-  races:"完成快速比赛或生涯关卡。商城试驾不计入。",
+  rankUp:"从青铜升至白银计 1 级。按历史最高大段位计算。",
+  rankRuns:"累计完成排位赛，退出不计入。",rankStreak:"在排位赛中连续夺冠，保留最高连冠次数。",
+  races:"完成排位赛或生涯关卡。商城试驾不计入。",
   drifts:"计分漂移满 "+driftTarget+" 米算 1 次。连续漂移只算一次，完赛后结算。",
-  wins:"快速比赛或生涯关卡中，以第一名冲过终点。",
+  wins:"排位赛或生涯关卡中，以第一名冲过终点。",
   cars:"在商城购买车型。初始赠车和试驾不计入。",
   tracks:"在商城购买赛道。初始赛道和生涯借用不计入。",
   clears:"获得至少 1 星即通关，每关只计 1 次。",
@@ -14785,7 +15059,7 @@ function setupRacingData(){
     if((!event.key||event.key===walletKey)&&ue==="shop"&&!Zt("purchase").hidden&&!shopState.pending)dismissBuy();
     if(!event.key||event.key===walletKey||event.key===racesKey)renderWallet();
     if(!event.key||event.key===fullKey||event.key===walletKey)renderStamina();
-    if(ue==="history"&&(!event.key||event.key===racesKey))showHistory(racePage,"closeLog",logFilter);
+    if(ue==="history"&&(!event.key||event.key===racesKey||event.key===walletKey))showHistory(racePage,"closeLog",logFilter);
   });
 }
 
@@ -14862,6 +15136,7 @@ function renderProfileStats(){
   const races=readRaces(),wins=races.filter(r=>r.rank===1).length;
   renderLevel("profileLevel",races);
   Ne("totalRaces",races.length);Ne("wins",wins);
+  profileLeague(readWallet().league);
   Ne("winRate",races.length?Math.round(100*wins/races.length)+"%":"—");
 }
 // Preview changes without updating the saved profile until Save.
@@ -14930,18 +15205,83 @@ const slots=[
   {number:"09",color:"#27efd3",names:["小满","追影","青柠"]}
 ];
 let grid=[],matchTimer=0;
-function matchDriver(index,carId=oe.car){
-  const slot=slots[index],level=Math.floor(Math.random()*slot.names.length);
-  const target=oe.bests[je]?.time;
-  // Approximate AI lap times at normal speed, in seconds.
-  const pace=target?Me(Ie.lapTime/target,.85,1.06):.96;
-  // Stable number and livery per model so the same 3D car can be reused across races.
-  const choices=[];
-  for(let id=index;id<carSpecs.length;id+=slots.length)if(id!==carId)choices.push(id);
-  const car=choices[Math.floor(Math.random()*choices.length)];
-  return {...slot,name:slot.names[level],car,model:carSpecs[car].name,
-    pace:pace+(level-1)*.025,launch:.94+level*.055};
+// A ranked start owns the live race lock until settlement, including while paused.
+// A stale ticket after a browser crash is settled before the next admission.
+let releaseGrid,matchScore,styles;
+async function takeGrid(){
+  if(!navigator.locks?.request)return true;
+  return new Promise(resolve=>{
+    navigator.locks.request(Hl+".rank-grid",{ifAvailable:true},lock=>{
+      if(!lock){resolve(false);return}
+      return new Promise(release=>{releaseGrid=release;resolve(true)});
+    }).catch(()=>resolve(true));
+  });
 }
+function freeGrid(){releaseGrid?.();releaseGrid=null}
+function recordExit(wallet,ticket){
+  const state=wallet.league;
+  if(!ticket||state.open?.id!==ticket.id)return;
+  const ladder=scoreRanked(state,4,{exit:true});
+  state.exits.unshift({at:Date.now(),track:ticket.track,car:ticket.car,rank:4,exit:true,points:0,ladder});
+  delete state.open;
+  saveRaceData(walletKey,wallet);
+}
+function quitRanked(){
+  if(!fe?.ticket||fe.settled)return;
+  recordExit(readWallet(),fe.ticket);
+  fe.settled=true;
+  freeGrid();
+}
+async function initializeLeague(){
+  const held=await takeGrid();
+  try{
+    await withRaceLock(()=>{
+      const wallet=readWallet(),state=wallet.league;
+      if(held&&state.open&&(releaseGrid||Date.now()-state.open.start>3600000))recordExit(wallet,state.open);
+      else if(!raceData(walletKey)?.league||raceData(walletKey).league.season!==state.season)saveRaceData(walletKey,wallet);
+    });
+  }finally{if(held)freeGrid()}
+  window.addEventListener("pagehide",quitRanked);
+  window.addEventListener("pageshow",e=>{if(e.persisted&&fe?.ticket&&fe.settled)ir()});
+}
+function beginRanked(wallet,now){
+  const state=wallet.league;
+  if(state.open)recordExit(wallet,state.open);
+  state.lastTrack=Ie.id;
+  state.open={id:now+"-"+Math.random(),start:now,car:oe.car,track:Ie.id,score:state.score};
+}
+function rankedFinish(wallet,driver,race){
+  const state=wallet.league;
+  if(state.open?.id!==driver.ticket.id)return false;
+  driver.ladder=race.ladder=scoreRanked(state,race.rank,{clean:!driver.hits&&!driver.contacts,pb:driver.personalBest});
+  delete state.open;
+  return true;
+}
+const rivalStyles=["进攻","防守","漂移","极速"];
+function shuffled(list){
+  const a=list.slice();
+  for(let n=a.length-1;n>0;n--){
+    const i=Math.floor(Math.random()*(n+1));
+    [a[n],a[i]]=[a[i],a[n]];
+  }
+  return a;
+}
+function matchDriver(index,carId=oe.car){
+  const slot=slots[index],tier=tierAt(matchScore);
+  const score=Math.max(0,matchScore+Math.floor(Math.random()*161)-80);
+  const candidates=carSpecs.map((_,i)=>i).filter(i=>i!==carId&&!grid.some(r=>r.car===i));
+  const car=candidates[Math.floor(Math.random()*candidates.length)];
+  return {...slot,car,model:carSpecs[car].name,style:styles[index],score,tier,
+    name:slot.names[Math.floor(Math.random()*slot.names.length)],pace:leagueTiers[tier].pace/100};
+}
+function setupRankedField(field){
+  return field.map(r=>{
+    const level=Math.floor(r.tier*5/8);
+    const spec=tunedCar(r.car,{upgrades:{[r.car]:[level,level,level]}});
+    return Object.assign(Yh(),r,{spec,skill:r.pace,planAt:0,burst:0,driftUntil:0,nextSlide:0,lastHit:0});
+  });
+}
+
 function entrant(driver,rank,metric){
   const you=!driver;
   const color=you?"var(--acid)":driver.color;
@@ -15235,6 +15575,161 @@ function checkKnockout(){
 // A ready slot represents a real participant in the local race. The short
 // full-grid hold is separate from the headcount and remains cancellable.
 const matchInterval=.5,gridHold=.75;
+// The same shield, rank color and progress scale are used from the garage to the podium.
+let badgeSequence=0;
+function leagueBadge(id){
+  const tier=leagueTiers[id],key="metal"+(++badgeSequence),metal="url(#"+key+")";
+  const crown=id>=6?'<path d="M31 18 25 3 41 10 48 0 55 10 71 3 65 18Z" fill="'+metal+'"/>':"";
+  const stars=Array.from({length:tier.stars},(_,i)=>'<path transform="translate('+(48+(i-(tier.stars-1)/2)*8)+' 57)" d="M0 -4 1 -1 4 -1 2 1 2 4 0 2 -2 4 -2 1 -4 -1 -1 -1Z" fill="#fff7cf"/>').join("");
+  return '<svg class="rankBadge tier'+id+'" viewBox="0 0 96 84" aria-hidden="true" style="--metal:'+tier.color+'">'+
+    '<defs><linearGradient id="'+key+'" x2=".22" y2="1"><stop stop-color="#fff"/><stop offset=".23" stop-color="var(--metal)"/><stop offset=".46" stop-color="#fffde5"/><stop offset=".48" stop-color="var(--metal)"/><stop offset=".82" stop-color="var(--metal)"/><stop offset="1" stop-color="#553421"/></linearGradient></defs>'+
+    '<g fill="'+metal+'"><path d="M1 23 26 29 32 59 13 50 8 42 23 47 6 37Z M95 23 70 29 64 59 83 50 88 42 73 47 90 37Z"/>'+
+    '<path d="M48 7 80 20 74 57 48 80 22 57 16 20Z" stroke="#0e1324" stroke-width="2"/>'+crown+
+    '<path fill="'+(id===8?'#070a10':'#172036')+'" d="M48 14 73 24 68 53 48 71 28 53 23 24Z"/>'+
+    '<path d="M48 18 69 34 66 42 48 29 30 42 27 34Z M48 33 64 45 60 50 48 42 36 50 32 45Z"/>'+stars+'</g></svg>';
+}
+function leagueMeter(score,previous=score){
+  const pct=score>=4000?100:score%100;
+  const old=Math.floor(previous/100)===Math.floor(score/100)?previous%100:previous<score?0:100;
+  return '<span class="leagueMeter" style="--was:'+old+'%;--now:'+pct+'%"><i></i></span>';
+}
+function leagueValue(score){
+  return score>=4000?score+" 积分":score+" / "+(Math.floor(score/100)*100+100);
+}
+function remainingDays(s){return Me(s.anchor+s.season*seasonDays-localDay(Date.now()),0,seasonDays)}
+function seriesText(s){
+  const p=s.series;
+  return p?"晋级赛 "+p.wins+" 胜 "+p.losses+" 负":s.shield?"保段 "+s.shield+" 场":s.losses>=3?"下场负分减半":"剩余 "+remainingDays(s)+" 天";
+}
+function renderLeagueHome(s){
+  const t=leagueTiers[tierAt(s.score)],ready=seasonPayout(s).count;
+  const home=Zt("leagueHome");
+  home.dataset.day=String(localDay(Date.now()));
+  home.style.setProperty("--metal",t.color);
+  home.innerHTML=leagueBadge(t.id)+'<span class="rankBody"><span class="rankLabels"><strong>'+leagueName(s.score)+'</strong><b>'+leagueValue(s.score)+'</b></span>'+
+    leagueMeter(s.score)+'<span class="rankLabels"><small>S'+s.season+' 赛季 · '+seriesText(s)+'</small><small>'+(ready?'赛季奖励可领':'段位详情')+' 〉</small></span></span>';
+  Ne("homeRank",s.series?"晋级赛":leagueName(s.score));
+  const frame=leagueTiers[s.gear.frame],badge=leagueTiers[s.gear.badge],title=leagueTiers[s.gear.title];
+  const photo=Zt("profileBtn").querySelector("img");
+  photo.style.setProperty("--ring",frame?.color||"var(--acid)");
+  Zt("driverHonor").innerHTML=(badge?leagueBadge(badge.id):"")+(title?'<span style="color:'+title.color+'">'+(title.id===8?"传奇车神":title.prize)+'</span>':"");
+}
+function profileLeague(s){
+  const pairs=[["当前段位",leagueName(s.score)],["历史最高",leagueName(s.best)],["排位胜率",s.starts?Math.round(100*s.wins/s.starts)+"%":"—"],["最高连冠",s.record+" 场"]];
+  Zt("leagueStats").innerHTML=leagueBadge(tierAt(s.score))+'<div>'+pairs.map(([k,v])=>'<span>'+k+' <b>'+v+'</b></span>').join("")+'</div>';
+  Zt("portrait").style.setProperty("--ring",leagueTiers[s.gear.frame]?.color||"var(--acid)");
+}
+function leagueHistory(r){
+  const l=r.ladder;
+  return 'S'+leagueNumber(l.season)+' · '+leagueName(leagueNumber(l.before))+' → '+leagueName(leagueNumber(l.after))+' '+signed(Number(l.delta));
+}
+function leaguePrize(t){
+  return '<div class="prizeLine" style="--metal:'+t.color+'">'+leagueBadge(t.id)+'<span><b>'+t.name+'</b><small>'+t.id*500+(t.id===8?"+":" – "+(t.id*500+499))+' 分 · '+t.pace+'% AI</small></span>'+
+    '<span><b>'+t.points.map(signed).join(" / ")+'</b><small>'+t.prize+'</small></span><span>'+milestonePrize(t)+'</span></div>';
+}
+function showLeague(note=""){
+  ue="league";clearInput();Zt("garage").inert=true;
+  const s=readWallet().league,t=leagueTiers[tierAt(s.score)],pending=seasonPayout(s);
+  const stat='<div class="leagueHero" style="--metal:'+t.color+'">'+leagueBadge(t.id)+'<div><strong>'+leagueName(s.score)+'</strong><b>'+leagueValue(s.score)+'</b>'+leagueMeter(s.score)+
+    '<small>历史最高 '+leagueName(s.best)+' · '+s.best+' 分　'+seriesText(s)+'</small></div></div>';
+  const records=s.records.map(r=>'<div class="seasonLine"><b>S'+r.season+'</b><span>'+leagueName(r.peak)+' · '+r.peak+' 分</span><span>'+r.victories+' 冠 / '+r.played+' 场</span><b>'+(r.claimed?'已领取':'可领取')+'</b></div>').join("");
+  const body=stat+'<div class="rankNotes">'+(note?'<b role="status">'+note+'</b>':"")+
+    '<div>本季最高 '+s.peak+' 分 · 完赛 '+s.played+' 场 · 夺冠 '+s.victories+' 场</div>'+
+    '<div>每 30 天结算一次，积分和段位永久保留。至少完赛 1 场，按当季最高段位领取一档奖励。</div>'+
+    '<div>每 100 分升一小段。冲击钻石及以上大段位须三局两胜，前二算胜。晋级赛积分暂存，结束后结算。</div>'+
+    '<div>升大段后 3 场保段。连败 3 场后下场负分减半。退出计第 4 名，无奖励，不消耗保护卡。</div>'+
+    '<div>连冠 2 / 3 / 5 场起分别加 3 / 5 / 8 分。无碰撞 +2，刷新已有纪录 +3，每局额外最多 10 分。</div></div>'+
+    '<div class="rankButtons"><button id="guardCards" aria-pressed="'+s.auto+'">保护卡 ×'+s.cards+' · 自动使用'+(s.auto?'开':'关')+'</button>'+
+    '<button id="seasonClaim" '+(pending.count?'':'disabled')+'>'+(pending.count?'领取 '+pending.coins+' 金币 · '+pending.power+' 体力':'暂无赛季奖励')+'</button></div>'+
+    (records?'<h3>历届赛季</h3>'+records:"")+'<h3>名次积分与赛季奖励</h3>'+leagueTiers.map(leaguePrize).join("");
+  Yl("RANKED　/　S"+s.season+" · 剩余 "+remainingDays(s)+" 天","排位中心",body,sr("raceNow","开始排位")+sr("returnHome","返回首页",true));
+  Zt("raceNow").onclick=()=>{ir();startMatch()};
+  const edit=claim=>withRaceLock(()=>{
+    if(ue!=="league")return;
+    const wallet=readWallet(),state=wallet.league;
+    let message="";
+    if(claim){
+      const reward=seasonPayout(state,true);
+      if(!reward.count)return;
+      grantReward(wallet,reward,Date.now());
+      message="已领取 "+reward.coins+" 金币和 "+reward.power+" 体力，永久装饰可在商城装备。";
+    }else{
+      state.auto=!state.auto;
+      saveRaceData(walletKey,wallet);
+    }
+    showLeague(message);
+  });
+  Zt("guardCards").onclick=()=>edit(false);
+  Zt("seasonClaim").onclick=()=>edit(true);
+}
+function renderLadderResult(driver){
+  const result=Zt("rankResult"),l=driver.ladder;
+  if(!result||!l||result.dataset.ready)return;
+  result.dataset.ready="1";
+  const t=leagueTiers[tierAt(l.after)];
+  result.style.setProperty("--metal",t.color);
+  result.classList.toggle("promoted",tierAt(l.after)>tierAt(l.before));
+  const extras=[l.streak?"连冠 +"+l.streak:"",l.clean?"无碰撞 +2":"",l.pb?"新纪录 +3":"",l.guard].filter(Boolean);
+  if(l.bonus===10)extras.push("加分封顶");
+  if(l.delta!==l.change)extras.push("晋级暂存调整 "+signed(l.delta-l.change));
+  result.innerHTML=leagueBadge(t.id)+'<div class="rankBody"><div class="rankLabels"><strong>'+(l.status||leagueName(l.after))+'</strong>'+
+    '<b class="rankDelta '+(l.delta<0?"negative":"")+'">'+signed(l.delta)+' 分</b></div>'+leagueMeter(l.after,l.before)+
+    '<small>'+leagueName(l.after)+' · '+leagueValue(l.after)+'　名次 '+signed(l.base)+(extras.length?' · '+extras.join(" · "):"")+'</small></div>';
+}
+
+let leaguePaint;
+function syncLeaguePaint(s){
+  const tier=leagueTiers[s.gear.paint];
+  leaguePaint=tier?parseInt(tier.color.slice(1),16):null;
+  Qh[signatureSlot]=tier?tier.paint:"专属漆";
+  updateSignature();
+}
+function backFromGear(){
+  ue="shop";Se("overlay",false);resetNav();
+  const {kind,id}=shopState;
+  if(kind==="cars"&&id!==null)selectListing(Zt("shopList").querySelector('[data-id="'+id+'"]'));
+  else Re.selectCar(oe.car,paintFor(oe.car));
+  previewShop(0);
+}
+function showGear(){
+  ue="gear";clearInput();
+  const s=readWallet().league;
+  const rows=leagueTiers.map(t=>{
+    const {id}=t;
+    const controls=[["paint",t.paint],["badge","徽章"],["frame","头像框"],["title",id===8?"传奇车神":t.prize]]
+      .filter(([k])=>k==="paint"||k==="badge"&&id<2||k==="title"&&id>=6||k==="frame"&&(id>=2&&id<=5||id===8))
+      .map(([k,label])=>{
+        const active=s.gear[k]===id;
+        return '<button data-gear="'+k+'" data-tier="'+id+'" aria-pressed="'+active+'" '+(gearAllowed(s,id,k)?"":"disabled")+'>'+
+          (k==="paint"?'<i class="coatChip"></i>':k==="frame"?'<i class="frameChip"></i>':"")+label+
+          '<small>'+(active?'使用中':gearAllowed(s,id,k)?'装备':'未解锁')+'</small></button>';
+      }).join("");
+    return '<div class="gearRow" style="--metal:'+t.color+'">'+leagueBadge(id)+'<b>'+t.name+'</b>'+controls+'</div>';
+  }).join("");
+  Yl("RANKED　/　GARAGE","段位专属",'<div class="rankNotes">达到段位解锁车漆，领取赛季奖励解锁对应及以下段位装饰。再次点击可卸下。段位漆使用车库的专属漆色位。</div><div id="gearList">'+rows+'</div>',sr("gearBack","返回商城"));
+  Zt("gearBack").onclick=backFromGear;
+  Zt("gearList").onclick=event=>{
+    const button=event.target.closest("button:enabled");
+    if(!button)return;
+    const key=button.dataset.gear,id=Number(button.dataset.tier);
+    withRaceLock(()=>{
+      const wallet=readWallet(),s=wallet.league;
+      if(ue!=="gear"||!button.isConnected||!gearAllowed(s,id,key))return;
+      if(s.gear[key]===id)delete s.gear[key];else s.gear[key]=id;
+      saveRaceData(walletKey,wallet);
+      if(key==="paint"){
+        syncLeaguePaint(s);C0(signatureSlot);
+        if(shopState.kind==="cars")shopState.paints[shopState.id]=signatureSlot;
+      }
+      const scroll=Zt("card").scrollTop;
+      showGear();Zt("card").scrollTop=scroll;
+      const target=Zt("gearList").querySelector('[data-gear="'+key+'"][data-tier="'+id+'"]');
+      navCol=cardButtons().indexOf(target);
+      if(device!=="touch")highlight(target);
+    });
+  };
+}
+
 function matchCourse(){
   const best=oe.bests[Ie.id]?.time;
   return '<section class="matchCourse" aria-label="本场赛道">'+
@@ -15246,13 +15741,19 @@ function matchCourse(){
 }
 function matchEntry(driver){
   const car=driver?driver.car:oe.car,spec=carSpecs[car];
+  const score=driver?driver.score:matchScore;
+  const title=driver?rivalStyles[driver.style]+"型":leagueName(score);
   const number=driver?driver.number:spec.code.slice(-2);
   const name=driver?driver.name:'<img class="driverPhoto" alt=""><span class="driverLabel" dir="auto"></span>';
   return '<div class="matchLine '+(driver?'rival':'player')+'" style="--stripe:'+(driver?driver.color:'var(--gold)')+'">'+
     '<em>#'+number+'</em><div class="matchCar">'+logArt("cars",car)+'</div>'+
     '<div class="matchInfo"><div class="matchName"><strong>'+name+'</strong><small>'+(driver?'AI':'我')+'</small></div>'+
-    '<div class="matchModel">'+spec.name+'</div></div>'+
-    '<span class="gridReady"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>已就绪</span></div>';
+    '<div class="matchModel">'+spec.name+(driver?' · '+title:' · '+ownedTitle())+'</div></div>'+
+    '<span class="gridReady">'+leagueBadge(tierAt(score))+'<span>'+leagueName(score)+'</span></span></div>';
+}
+function ownedTitle(){
+  const id=readWallet().league.gear.title;
+  return id===8?"传奇车神":leagueTiers[id]?.prize||"挑战者";
 }
 function waitingSlot(slot,i){
   return '<div id="slot'+i+'"><div class="matchLine waiting"><em>#'+slot.number+'</em>'+
@@ -15267,6 +15768,13 @@ function updateGridCount(){
 function startMatch(){
   if(ue==="match"||launchPending)return;
   if(getStamina().points<raceCost){insufficientPower();return}
+  restoreGarage();
+  const wallet=readWallet(),state=wallet.league;
+  const track=drawRankedTrack(ownedIds("tracks",wallet),state.starts?state.lastTrack:-1);
+  garageCourse=Ie;
+  if(Re.c.id!==track)Re.load(jh(track));
+  Ie=Re.c;R0();
+  matchScore=state.score;styles=shuffled([0,1,2,3]);
   ue="match";grid=[];matchTimer=0;
   clearInput();hs();
   if(oe.sound)Ol.unlock();
@@ -15278,7 +15786,7 @@ function startMatch(){
     '<div class="trophyBody matchBody">'+matchCourse()+roster+'</div>';
   const charge='<div class="matchCharge"><strong><span class="dayPower" aria-hidden="true"><i></i></span>发车消耗 '+raceCost+' 点体力</strong>'+
     '<span>取消匹配不扣体力</span></div>';
-  Yl("QUICK RACE　/　本地 AI 对手","正在匹配",body,charge+sr("cancelMatch","取消匹配",true));
+  Yl("排位赛　/　AI "+leagueTiers[tierAt(matchScore)].pace+"%","正在匹配",body,charge+sr("cancelMatch","取消匹配",true));
   Zt("gridCount").parentElement.setAttribute("aria-live","polite");
   updateGridCount();
   Zt("cancelMatch").onclick=ir;
@@ -15299,20 +15807,37 @@ let launchPending=false;
 async function Ri(stage=null){
   if(launchPending||ue==="shop")return;
   if(fe?.trial){launchRace(readWallet(),null,fe.trial);return}
+  if(fe?.ticket&&ue!=="match"&&ue!=="career"){
+    if(ue==="result")startMatch();
+    else if(Vn())Fl();
+    return;
+  }
   if(Vn()||["pause","result","out"].includes(ue))stage=fe.stage;
+  if(!stage&&ue!=="match")return;
   const selected=ue==="career"?selectedStage:null,button=selected&&Zt("playStage");
   const available=wallet=>
     stage?stageOpen(stage,wallet.career)&&(stage.car!=null||ownedIds("cars",wallet).includes(oe.car)):
-      ownedIds("cars",wallet).includes(oe.car)&&ownedIds("tracks",wallet).includes(je);
+      ownedIds("cars",wallet).includes(oe.car)&&ownedIds("tracks",wallet).includes(Ie.id)&&wallet.league.score===matchScore;
   const from=ue, field=grid;
   const requestEasy=selected?easyId===stage?.id:fe?.easy;
   const quoted=stageCost(stage,readWallet().career);
   launchPending=true;
+  let acquired=false,started=false;
   try{
+    if(!stage){
+      acquired=await takeGrid();
+      if(!acquired){
+        if(ue==="match"&&grid===field){ir();showLeague("另一窗口正在排位，请先结束该场比赛")}
+        return;
+      }
+    }
     await withRaceLock(()=>{
       if(ue!==from||field!==grid||selected&&(selected!==selectedStage||button!==Zt("playStage")))return;
       const wallet=readWallet();
       if(!available(wallet)){ir();return}
+      if(!stage&&!releaseGrid&&wallet.league.open&&Date.now()-wallet.league.open.start<3600000){
+        ir();showLeague("已有排位进行中，请先结束上一场。异常关闭的对局将在一小时后结算。");return;
+      }
       const now=Date.now(),balance=getStamina(now);
       const cost=stageCost(stage,wallet.career);
       // Do not silently charge if another tab just consumed a free start.
@@ -15322,12 +15847,13 @@ async function Ri(stage=null){
       const refill=Math.min(wallet.reserve,cost);
       if(!cost)wallet.career.retry.free--;
       wallet.reserve-=refill;
-      if(refill||!cost)saveRaceData(walletKey,wallet);
+      if(!stage)beginRanked(wallet,now);
+      if(refill||!cost||!stage)saveRaceData(walletKey,wallet);
       if(cost>refill)saveRaceData(fullKey,now+balance.fullMs+(cost-refill)*rechargeMs);
       launchRace(wallet,stage,null,easy);
-      fe.cost=cost;
+      fe.cost=cost;started=true;
     });
-  }finally{launchPending=false}
+  }finally{if(acquired&&!started)freeGrid();launchPending=false}
 }
 function launchRace(wallet,stage=null,trial=null,easy=false){
   if(ue!=="match")clearInput();
@@ -15344,6 +15870,10 @@ function launchRace(wallet,stage=null,trial=null,easy=false){
   if(stage){
     ni=ni.map(r=>Object.assign(Yh(),r));
     setupChallenge(fe,Ie,stage,ni,easy);
+  }
+  if(!trial&&!stage){
+    fe.ticket=wallet.league.open;fe.contacts=0;
+    ni=setupRankedField(ni);
   }
   if(trial)fe.s=trial.s;
   if(trial)Re.selectCar(fe.car,paintFor(fe.car,trial.paint));
@@ -15398,7 +15928,7 @@ function P0(){
     cs("触屏","左侧方向盘　右侧漂移 / 喷气")+
     cs("视角 / 暂停","键盘 C / Esc　手柄 Y / Start")+
     "<p>触屏斜推可同时加速和转向。车速超过 <b>33 km/h</b> 后，转向并按住漂移蓄能。出弯时松开漂移，再按喷气加速。喷气需要车速超过 15 km/h。</p>"+
-    "<p>快速比赛和生涯首战 5 点，补星 2 点。体力上限 30 点，每 5 分钟恢复 1 点。历史对局只记录正式完赛成绩。</p>"+
+    "<p>排位赛和生涯首战 5 点，补星 2 点。体力上限 30 点，每 5 分钟恢复 1 点。排位发车后退出计第四名，不发奖励。</p>"+
     "<p>正式完赛第 1 至 4 名依次奖励 "+prizeCoins.join("、")+" 金币，可在商城购买赛车和赛道。</p>"+
     "<p>生涯模式每关获得 1 星即可继续，想拿 3 星需在同一场完成全部目标。每章累计 30、60、90 星可各领一个宝箱。指定车辆和赛道无需购买。</p>"+
     "<p>比赛按冲线顺序排名。菜单用上下选择、左右切换，按 Enter 或手柄 A 确认。</p>"+lu(),sr("got","知道了"));
@@ -15411,11 +15941,15 @@ function Fl(){
   const stage=fe.stage;
   Yl("PAUSE　/　"+Ie.en,stage?Nl(stage.id)+" · "+stage.name:fe.trial?"试驾暂停":"比赛暂停",lu()+
     (stage?goalList(stage,0,fe,cu()):"")+
-    '<p>'+hint[0]+'<br>'+hint[1]+'　'+hint[2]+'</p>'+(fe.trial?"":staminaLine()),sr("resume","继续驾驶")+sr("restart","重新开始",true),
+    '<p>'+hint[0]+'<br>'+hint[1]+'　'+hint[2]+'</p>'+(fe.trial?"":staminaLine()),sr("resume","继续驾驶")+(fe.ticket?"":sr("restart","重新开始",true)),
     stage?'<div class="resultLinks"><button id="stageMap">返回关卡</button>'+returnButton+'</div>':returnButton);
   if(fe.trial){
     Ne("returnHome","返回商城");
     Zt("returnHome").onclick=endTrial;
+  }
+  if(fe.ticket){
+    Ne("returnHome","退出排位 · 计第四名");
+    Zt("returnHome").onclick=()=>withRaceLock(()=>{if(ue==="pause")ir()});
   }
   if(stage)Zt("stageMap").onclick=()=>showCareer(stage.id);
   Zt("resume").onclick=Vl;
@@ -15437,6 +15971,7 @@ function L0(){
     return a.done&&b.done?(a.elapsed-b.elapsed||Number(a===fe)-Number(b===fe)):b.s-a.s;
   });
   const rank=order.indexOf(fe)+1;
+  fe.personalBest=!!best&&record;
   recordFinish(rank);
   showResult(order,rank,best?.time);
 }
@@ -15478,7 +16013,7 @@ function finishSummary(rank,previous){
     "个人最佳 "+io(previous);
   const time=io(elapsed);
   const note=out?"未完赛 · 不计入历史":record;
-  const course=stage?'<span class="shortStage">'+Nl(stage.id)+' · </span>'+Ie.name+'<span class="raceKind"> · '+stageType(stage)+'</span>':Ie.name+" · 快速比赛";
+  const course=stage?'<span class="shortStage">'+Nl(stage.id)+' · </span>'+Ie.name+'<span class="raceKind"> · '+stageType(stage)+'</span>':Ie.name+" · 排位赛";
   return '<div class="finishSummary">'+finishEmblem(rank,out)+
     '<div class="finishTime"><span>'+course+'</span>'+
     '<strong>'+time+'</strong><span class="'+(!out&&(!previous||elapsed<previous)?"newBest":"")+'">'+note+'</span></div>'+
@@ -15492,6 +16027,7 @@ function renderFinish(wallet,races){
   renderLevel("finishLevel",races);
   Ne("finishCoins",wallet.coins.toLocaleString("zh-CN"));
   if(!fe.payout)return;
+  if(fe.ticket)renderLadderResult(fe);
   Ne("finishTotal","+"+fe.payout.coins);
   if(fe.stage)Ne("stagePayout",fe.stageBonus?"新星 +"+fe.stageBonus:fe.stars?"无新增星级":"未获星级");
   if(fe.payout.power){
@@ -15518,7 +16054,7 @@ function showResult(order,rank,previous){
     '<div id="finishLevel" class="levelMeter"></div></div>';
   const detail=out?'<div class="gateHint"><strong>通过第 '+out+' 个淘汰点需进入前 '+(rank-1)+' 名</strong>'+
     '<span>你在赛程 '+out+'/3 处排名末位。下次试试在淘汰线前喷气超车。</span></div>':
-    stage?goalList(stage,stars,fe,rank):raceStats();
+    stage?goalList(stage,stars,fe,rank):'<div id="rankResult" role="status">结算排位积分…</div>';
   const board='<div class="finishBoard'+(stage?.boss?" duelBoard":"")+'"><div class="finishTable"><div class="finishHead"><span>名次</span><span>车手</span>'+
     '<span>赛车</span><span>'+(out?"比赛状态":"用时 / 剩余距离")+'</span></div>'+results+'</div>'+detail+(out?"":finishLinks())+'</div>';
   const body=meter+'<div class="trophyBody finishBody">'+finishSummary(rank,previous)+board+'</div>';
@@ -15527,18 +16063,15 @@ function showResult(order,rank,previous){
   if(stage){
     actions=next?sr("nextStage",stage.boss?"下一章":"下一关")+sr("restart","再次挑战",true):sr("restart","重新挑战");
     actions+=sr("stageMap","返回关卡",true);
-  }else actions=sr("restart","再跑一次")+sr("nextRace","下一赛道",true);
-  const outcome=out?"本场被淘汰":stage?(stars?stage.id===stages.length?"生涯通关！":"挑战成功":"挑战失败"):"比赛结算";
+  }else actions=sr("restart","继续排位");
+  const outcome=out?"本场被淘汰":stage?(stars?stage.id===stages.length?"生涯通关！":"挑战成功":"挑战失败"):"排位结算";
   Yl(stage?"STAGE "+Nl(stage.id)+"　/　"+stage.name:"RACE RESULTS",outcome+(stage&&!out?starIcons(stars):""),
     body+(stage?'<div id="retryAdvice" hidden></div>':""),staminaLine()+actions+sr("returnHome","返回首页",true));
   if(stage){
     Zt("stageMap").onclick=()=>showCareer(stage.id);
     if(next)Zt("nextStage").onclick=()=>showCareer(stage.id+1);
   }else{
-    Zt("nextRace").onclick=()=>{
-      if(getStamina().points<raceCost){insufficientPower();return}
-      stepTrack(1);startMatch();
-    };
+    Zt("restart").onclick=startMatch;
   }
   if(out){renderLevel("finishLevel",readRaces());return}
   const back=()=>showResult(order,rank,previous);
@@ -15570,6 +16103,9 @@ function D0(){
   Zt("next").onclick=()=>stepTrack(1);
   Zt("prev").onclick=()=>stepTrack(-1);
   Zt("careerBtn").onclick=()=>showCareer();
+  Zt("leagueHome").onclick=()=>showLeague();
+  Zt("routeSwitch").onclick=()=>Zt("track").classList.add("previewing");
+  Zt("rankSwitch").onclick=()=>Zt("track").classList.remove("previewing");
   Zt("start").onclick=startMatch;
   Zt("help").onclick=P0;
   Zt("pause").onclick=Fl;
@@ -15660,7 +16196,7 @@ function N0(dt){
   }
   for(const driver of ni){
     if(driver.out)continue;
-    if(fe.stage)driveRival(driver,Ie,fe,ni,dt);
+    if(fe.stage||fe.ticket)driveRival(driver,Ie,fe,ni,dt);
     else $h(driver,Ie,fe,dt);
   }
   if(fe.stage)updateChallenge(fe,Ie,ni,fe.slideDist-before,fe.hits>hits);
@@ -15703,6 +16239,8 @@ async function F0(){
   try{
     showBootStep(50,"正在准备赛车");
     await nextFrame();
+    await initializeLeague();
+    syncLeaguePaint(readWallet().league);
     Re=new Qa(Zt("playfield"),er[oe.paint]);
     selectCar(choice("car",carSpecs));
     showBootStep(75,"正在生成赛道");
