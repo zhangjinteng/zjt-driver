@@ -11991,7 +11991,7 @@ const gearing=spec.speedFactor??1;
 const roadSpeed=h/(1+(gearing-1)*Me((h*gearing/spec.speed-.7)/.3,0,1));
 let f=Math.abs(v)*h*h,L=Me(Math.sqrt(24/Math.max(.004,Math.abs(v))),22,37),
     R=(s||i.boost?spec.accel-spec.drag*roadSpeed:-1.6)-.0023*roadSpeed*roadSpeed+(i.boost?16:0),w=r?-22:R;
-if(i.wall>.26&&(w=Math.min(w,-3)),a){let xt=i.dir?2.5+.88*Math.max(0,h-L)+(i.lock>.35?4:0):15;w=Math.min(w,(s&&i.dir?(L-h)*1.5:0)-xt)}else l&&!i.boost&&f>21&&h>23&&(w=Math.min(w,-Math.min(11,(f-21)*.36)));i.v=Me(h+n*(w-5*u.grade),0,spec.speed+11),!i.boost&&i.v>spec.speed&&(i.v=Math.max(spec.speed,i.v-13*n));let U=Me(i.v/38,0,1),k=l?.2+.38*(i.guidance??1):.2,B=(i.steer*(1-.39*i.slide)+i.dir*.58*i.slide)*(.84-.32*U+.28*i.slide)*spec.grip,A=-(l?2.42:1.43)*i.a*(1-.3*i.slide),T=l?-.026*i.x*(1-Math.abs(i.steer)*.85):0,D=k*v*i.v+B+A+T,K=Math.min(1.44,(21*spec.grip+10.8*i.slide)/Math.max(i.v,1));D=Me(D,-K,K)*Me(i.v/6,0,1),i.turn=bn(i.turn,D,i.dir?7.4:10,n);let G=i.v*Math.cos(i.a)/Math.max(.65,1-m*i.x)*n;i.s+=G,i.travel+=i.v*n,i.x+=Math.sin(i.a)*i.v*n,i.a=Me(i.a+i.turn*n-m*G,-.78,.78),i.v<3&&(i.a=bn(i.a,0,4,n));let tt=t.half-.84*spec.width-1.62*spec.length*Math.abs(Math.sin(i.a+i.slip));if(Math.abs(i.x)>tt){if(i.ticket)i.contacts++;let xt=Math.sign(i.x),st=Math.max(0,xt*Math.sin(i.a)*i.v);i.wall<=0&&st>1.15&&(i.hits++,i.v*=Me(.68-st*.014,.46,.68),i.impact=Me(st*.095,.18,1),i.wall=.55,i.chain*=.45,Pl(i)),i.x=xt*(tt-.055),i.a=-xt*(.065+Math.min(.11,st*.012)),i.turn*=.15,i.dir=0,i.lock=0,i.slip*=.6,i.slide*=.55}
+if(i.wall>.26&&(w=Math.min(w,-3)),a){let xt=i.dir?2.5+.88*Math.max(0,h-L)+(i.lock>.35?4:0):15;w=Math.min(w,(s&&i.dir?(L-h)*1.5:0)-xt)}else l&&!i.boost&&f>21&&h>23&&(w=Math.min(w,-Math.min(11,(f-21)*.36)));i.v=Me(h+n*(w-5*u.grade),0,boostLimit(spec.speed)),!i.boost&&i.v>spec.speed&&(i.v=Math.max(spec.speed,i.v-13*n));let U=Me(i.v/38,0,1),k=l?.2+.38*(i.guidance??1):.2,B=(i.steer*(1-.39*i.slide)+i.dir*.58*i.slide)*(.84-.32*U+.28*i.slide)*spec.grip,A=-(l?2.42:1.43)*i.a*(1-.3*i.slide),T=l?-.026*i.x*(1-Math.abs(i.steer)*.85):0,D=k*v*i.v+B+A+T,K=Math.min(1.44,(21*spec.grip+10.8*i.slide)/Math.max(i.v,1));D=Me(D,-K,K)*Me(i.v/6,0,1),i.turn=bn(i.turn,D,i.dir?7.4:10,n);let G=i.v*Math.cos(i.a)/Math.max(.65,1-m*i.x)*n;i.s+=G,i.travel+=i.v*n,i.x+=Math.sin(i.a)*i.v*n,i.a=Me(i.a+i.turn*n-m*G,-.78,.78),i.v<3&&(i.a=bn(i.a,0,4,n));let tt=t.half-.84*spec.width-1.62*spec.length*Math.abs(Math.sin(i.a+i.slip));if(Math.abs(i.x)>tt){if(i.ticket)i.contacts++;let xt=Math.sign(i.x),st=Math.max(0,xt*Math.sin(i.a)*i.v);i.wall<=0&&st>1.15&&(i.hits++,i.v*=Me(.68-st*.014,.46,.68),i.impact=Me(st*.095,.18,1),i.wall=.55,i.chain*=.45,Pl(i)),i.x=xt*(tt-.055),i.a=-xt*(.065+Math.min(.11,st*.012)),i.turn*=.15,i.dir=0,i.lock=0,i.slip*=.6,i.slide*=.55}
 i.topSpeed=Math.max(i.topSpeed,Math.round(i.v*3.6));
 let it=Math.abs(i.slip);if(i.smoke=Me((it-.09)*1.9,0,1)*Me(i.v/14,0,1),i.v>9&&it>.17&&i.wall<=0){let xt=n*i.v*it*(2.3+Math.min(1.6,Math.abs(m)*88));i.slideTime+=n,i.slideDist+=i.v*n,i.chainTime=1.35,i.combo=1+Math.min(4,Math.floor(i.slideTime/1.55)),i.chain+=xt*i.combo*2,i.fuel=Math.min(100,i.fuel+xt*.38*(spec.driftRate??1))}else i.chainTime>0&&(i.chainTime-=n)<=0&&Pl(i);i.shift=Math.max(0,i.shift-n);let at=1+[10,19,28,37,46].filter(xt=>i.v>xt+(i.gear>Math.round(xt/9)?-1:0)).length;i.gear!==at&&(i.gear=at,i.shift=.14),i.rev=bn(i.rev,Me(.2+(i.v-(i.gear-1)*9)*.06+i.throttle*.14+i.slide*.12,.13,1),11,n),i.s>=t.length&&(i.done=!0,Pl(i))}
 function Jh(track,count=3){
@@ -13229,6 +13229,7 @@ const prices={
 const prizeCoins=[10,8,6,4],walletKey=Hl+".wallet";
 const upgradePrices=[30,50,80,120,170],upgradePercent=2;
 const statNames=["极速","加速","操控"];
+function boostLimit(speed){return speed+11}
 function tuneFactor(level){return 1+level*upgradePercent/100}
 function tunedCar(id,wallet){
   const base=carSpecs[id],levels=wallet.upgrades[id]||[0,0,0];
@@ -13319,13 +13320,13 @@ const stages=(()=>{
     [28,"冰湖轻滑",drift(1),boost(1),silver],
     [9,"白帆冲刺",podium,speed(170),time(68)],
     [31,"追逐晨星",pass(2),silver,win,{gap:20}],
-    [32,"庄园试驾",silver,boost(2),win,{car:6}],
+    [32,"庄园试驾",silver,boost(2),win],
     [12,"紫藤走线",clean(8),podium,clean(3)],
     [10,"入林练习",drift(2),score(60),silver],
     [29,"蓝调提速",boost(2),silver,speed(195)],
     [14,"日落追车",silver,win,clean(4),{gap:25}],
     [35,"浮桥突围",finish,silver,win,knockout],
-    [3,"峡谷风压",speed(170),boost(2),silver,{car:3}],
+    [3,"峡谷风压",speed(170),boost(2),silver],
     [33,"沙漏计时",time(83),podium,time(68)],
     [39,"竹海蓄气",drift(2),boost(2),silver],
     [36,"机库起飞",silver,speed(180),win],
@@ -13339,7 +13340,7 @@ const stages=(()=>{
     [29,"蓝调夜行",podium,pass(2),win],
     [30,"街口抢位",pass(2),silver,clean(6)],
     [24,"灯塔追影",podium,silver,win,{gap:28}],
-    [2,"霓光折返",silver,boost(2),win,{car:19}],
+    [2,"霓光折返",silver,boost(2),win],
     [9,"港口快线",speed(188),pass(2),win],
     [15,"城门超车",streak(2),silver,win],
     [34,"雨夜加速",boost(2),silver,time(74)],
@@ -13349,7 +13350,7 @@ const stages=(()=>{
     [17,"钢铁防线",silver,clean(6),win],
     [33,"错时发车",pass(2),boost(3),win,{gap:48}],
     [44,"船坞角逐",finish,silver,win,knockout],
-    [14,"落霞车阵",silver,pass(3),clean(3),{car:20}],
+    [14,"落霞车阵",silver,pass(3),clean(3)],
     [45,"高架猎手",streak(2),silver,time(76)],
     [38,"航站追逐",silver,boost(3),win,{gap:52}],
     [47,"夜幕穿行",clean(5),pass(3),win],
@@ -13379,14 +13380,14 @@ const stages=(()=>{
     [1,"山岭定点",apex(2),score(200),apex(3)],
     [26,"珊瑚弧线",score(140),chain(70),silver],
     [43,"花园绕桩",drift(3),clean(5),drift(6)],
-    [18,"雾中追影",chain(60),boost(3),win,{car:7}],
+    [18,"雾中追影",chain(60),boost(3),win],
     [37,"石林折返",apex(1),chain(80),apex(3)],
     [12,"紫藤连舞",score(180),drift(4),score(350)],
     [7,"金色麦浪",drift(4),silver,win],
     [20,"火线控滑",chain(70),clean(5),chain(140)],
     [42,"雪镇钟摆",apex(2),drift(4),clean(3)],
     [48,"古道穿针",score(200),boost(4),silver],
-    [4,"雪峰长链",chain(100),score(300),chain(200),{car:19}],
+    [4,"雪峰长链",chain(100),score(300),chain(200)],
     [33,"砂砾回环",drift(4),score(240),clean(3)],
     [15,"古城掠影",apex(2),chain(90),apex(3)],
     [46,"引力弧线",score(230),drift(5),silver],
@@ -13409,7 +13410,7 @@ const stages=(()=>{
     [39,"竹影对表",split(2),silver,clean(2)],
     [33,"沙漏倒计时",split(3),time(67),clean(2)],
     [3,"岩壁留线",clean(3),silver,clean(1)],
-    [9,"灯塔闪电",time(72),speed(192),time(65),{car:14}],
+    [9,"灯塔闪电",time(72),speed(192),time(65)],
     [37,"黑曜节流",limit(2),clean(3),time(68)],
     [35,"浮桥竞时",split(3),clean(3),time(66)],
     [38,"准点抵达",time(75),silver,limit(1)],
@@ -13428,36 +13429,36 @@ const stages=(()=>{
     [45,"高架无痕",clean(2),time(77),clean(0)],
     [19,"云端校验",split(3),clean(2),time(75)],
     [11,"挑战雷暴",duel,clean(3),time(76)],
-    // 05 · One-make races use identical factory setups, including loaners.
-    [0,"电光过江",speed(192),silver,win,{car:6}],
-    [1,"山道剪影",podium,drift(4),silver,{car:7}],
-    [11,"极速原型",speed(200),speed(212),clean(2),{car:8}],
-    [8,"樱花敞篷",silver,boost(3),win,{car:9}],
-    [17,"赛道血统",speed(185),silver,win,{car:10,gap:35}],
-    [5,"风车之翼",boost(3),drift(4),win,{car:11}],
-    [3,"北欧火箭",speed(205),silver,clean(1),{car:12}],
-    [7,"风暴来袭",speed(190),boost(4),win,{car:13}],
-    [14,"无声闪电",silver,win,speed(205),{car:14}],
-    [27,"原厂直线王",speed(223),win,speed(232),{car:8,stock:true}],
-    [16,"冰蓝电流",finish,boost(4),win,{car:15,knockout:true}],
-    [12,"花园绅士",clean(3),silver,win,{car:16}],
-    [2,"湾区混动",silver,speed(188),win,{car:17,gap:40}],
-    [20,"熔岩之怒",speed(195),boost(4),clean(2),{car:18}],
-    [10,"林海怒涛",drift(4),clean(3),win,{car:19}],
-    [6,"滨海巡航",speed(193),silver,win,{car:20}],
-    [22,"星际试车",boost(4),speed(205),win,{car:8}],
-    [15,"古城回马",silver,drift(4),win,{car:9,gap:35}],
-    [21,"月球竞逐",silver,speed(195),win,{car:10}],
-    [13,"同型淘汰",silver,win,clean(2),{car:12,stock:true,knockout:true}],
-    [36,"铜翼破空",speed(205),win,speed(220),{car:11}],
-    [38,"航站追击",silver,win,time(67),{car:15,gap:50}],
-    [45,"落日破风",speed(210),clean(2),win,{car:13}],
-    [40,"火星拉力",silver,boost(4),win,{car:14,stock:true}],
-    [44,"深蓝极速",speed(200),win,clean(1),{car:17}],
-    [47,"脉冲飞驰",silver,speed(200),win,{car:18,stock:true}],
-    [49,"星海试炼",speed(204),silver,win,{car:8}],
-    [3,"峡谷标杆",win,speed(208),time(74),{car:12,stock:true}],
-    [46,"彗星追风",silver,win,clean(2),{car:10,gap:50}],
+    // 05 · In one-make races the rivals follow the player’s garage selection.
+    [0,"电光过江",speed(192),silver,win],
+    [1,"山道剪影",podium,drift(4),silver],
+    [11,"极速原型",speed(200),speed(212),clean(2)],
+    [8,"樱花敞篷",silver,boost(3),win],
+    [17,"赛道血统",speed(185),silver,win,{gap:35}],
+    [5,"风车之翼",boost(3),drift(4),win],
+    [3,"北欧火箭",speed(205),silver,clean(1)],
+    [7,"风暴来袭",speed(190),boost(4),win],
+    [14,"无声闪电",silver,win,speed(205)],
+    [27,"直线之王",speed(223),win,speed(232),{sameModel:true}],
+    [16,"冰蓝电流",finish,boost(4),win,{knockout:true}],
+    [12,"花园绅士",clean(3),silver,win],
+    [2,"湾区混动",silver,speed(188),win,{gap:40}],
+    [20,"熔岩之怒",speed(195),boost(4),clean(2)],
+    [10,"林海怒涛",drift(4),clean(3),win],
+    [6,"滨海巡航",speed(193),silver,win],
+    [22,"星际试车",boost(4),speed(205),win],
+    [15,"古城回马",silver,drift(4),win,{gap:35}],
+    [21,"月球竞逐",silver,speed(195),win],
+    [13,"同型淘汰",silver,win,clean(2),{sameModel:true,knockout:true}],
+    [36,"铜翼破空",speed(205),win,speed(220)],
+    [38,"航站追击",silver,win,time(67),{gap:50}],
+    [45,"落日破风",speed(210),clean(2),win],
+    [40,"火星拉力",silver,boost(4),win,{sameModel:true}],
+    [44,"深蓝极速",speed(200),win,clean(1)],
+    [47,"脉冲飞驰",silver,speed(200),win,{sameModel:true}],
+    [49,"星海试炼",speed(204),silver,win],
+    [3,"峡谷标杆",win,speed(208),time(74),{sameModel:true}],
+    [46,"彗星追风",silver,win,clean(2),{gap:50}],
     [19,"挑战白夜",duel,speed(200),time(72)],
     // 06 · Combine the skills under pressure.
     [30,"花街归来",silver,win,clean(1)],
@@ -13481,8 +13482,8 @@ const stages=(()=>{
     [40,"火星飞越",silver,win,clean(0),{gap:65}],
     [49,"星海全能",win,split(3),score(250)],
     [16,"北境无痕",clean(1),win,clean(0)],
-    [21,"月面飞行",speed(195),win,clean(1),{car:17}],
-    [22,"星环淘汰",win,speed(205),clean(1),{car:8,knockout:true}],
+    [21,"月面飞行",speed(195),win,clean(1)],
+    [22,"星环淘汰",win,speed(205),clean(1),{knockout:true}],
     [13,"终夜领跑",win,boost(4),clean(1),{gap:65}],
     [4,"不冻之巅",win,score(260),apex(2)],
     [20,"烈焰之门",win,drift(5),clean(1)],
@@ -13516,11 +13517,11 @@ function stageStars(stage,race){
 // Career rivals drive through the same physics, fuel and wall penalties as the player.
 // Plan at 12 Hz; keep steering, braking and drift physics on the 120 Hz race clock.
 function careerGrid(stage,car){
-  const {boss,chapter,stock}=stage;
+  const {boss,chapter,sameModel}=stage;
   if(boss)return [{...boss,boss:true,number:Nl(chapter+1),model:carSpecs[boss.car].name}];
   return slots.map((slot,i)=>{
     // Stable field for retries. A wider skill spread leaves room to chase the leader.
-    const id=stock?car:(stage.id*7+i*5)%carSpecs.length;
+    const id=sameModel?car:(stage.id*7+i*5)%carSpecs.length;
     return {...slot,name:slot.names[(stage.id+i)%slot.names.length],car:id,model:carSpecs[id].name};
   });
 }
@@ -15750,16 +15751,25 @@ function stageType(stage){
   if(stage.boss)return "BOSS 对决";
   if(stage.knockout)return "淘汰赛";
   if(stage.gap)return "追逐赛";
-  if(stage.stock)return "同型原厂赛";
+  if(stage.sameModel)return "同型赛";
   if(stage.noBoost)return "禁喷赛";
   const key=stage.goals.find(g=>g.key!=="rank")?.key;
   return ({elapsed:"限时赛",drifts:"漂移赛",boosts:"喷气挑战",hits:"精准驾驶",topSpeed:"极速挑战",
     apex:"定点漂移",points:"漂移积分",maxChain:"连击挑战",streak:"连续超车",passes:"超车赛",splits:"分段计时"})[key]||"竞速赛";
 }
+function stageSpeedHint(stage,car,wallet){
+  if(!hasGoal(stage,"topSpeed"))return "";
+  const limit=Math.round(boostLimit(tunedCar(car,wallet).speed)*3.6);
+  const i=stage.goals.findIndex(g=>g.key==="topSpeed"&&g.target>limit);
+  if(i<0)return "";
+  const level=upgradePrices.findIndex((_,j)=>
+    Math.round(boostLimit(carSpecs[car].speed*tuneFactor(j+1))*3.6)>=stage.goals[i].target);
+  return (i+1)+" 星需回首页"+(level<0?"更换更快的车":"将极速升至 Lv."+(level+1)+" 或换车");
+}
 function stageRule(stage){
   if(stage.boss)return stage.boss.name+" · "+stage.boss.trait;
   if(stage.knockout)return "赛程 1/3、2/3 处各淘汰末位";
-  if(stage.stock)return "全员同款原厂车，升级暂不生效";
+  if(stage.sameModel)return "对手使用同款车型，你的车辆升级照常生效";
   if(stage.noBoost)return "本场禁用喷气，弯前提早收油";
   if(hasGoal(stage,"splits"))return "计时点 "+[1,2,3].map(n=>splitLimit(stage,n)).join(" / ")+" 秒";
   if(hasGoal(stage,"apex"))return "在小地图金色弯区内漂移 3 米";
@@ -15880,7 +15890,7 @@ function renderCareer(wallet){
   const progress=wallet.career,stars=progress.stars,current=currentStage(progress);
   if(!stageOpen(selectedStage,progress))selectedStage=current;
   const stage=selectedStage,c=stage.chapter,total=chapterStars(progress,c);
-  const earned=stars[stage.id-1],car=stage.car??oe.car;
+  const earned=stars[stage.id-1],car=oe.car;
   const focused=Zt("card").querySelector(".navFocus")?.id;
   clubProgress("tourTotal",stars.filter(Boolean).length);
   Ne("trophyStatus","★ "+sumStars(stars)+"/"+stages.length*3);
@@ -15916,16 +15926,16 @@ function renderCareer(wallet){
   const retry=progress.retry?.id===stage.id?progress.retry:null;
   if(!canEase(stage,progress))easyId=0;
   const easy=easyId===stage.id;
-  const spec=stage.stock?"原厂":stage.car==null?"出战":ownedIds("cars",wallet).includes(car)?"指定":"借用";
   const guidance=oe.assist?(easy?100:100-c*10)+"%":"关";
-  const carLabel=spec+" · "+carSpecs[car].name;
+  const carLabel="出战 · "+carSpecs[car].name;
   Ne("stageName",Nl(c+1)+"-"+Nl(stage.id%chapterSize||chapterSize)+" · "+stage.name);
   Zt("prevStage").disabled=!stageOpen(stages[stage.id-2],progress);
   Zt("forwardStage").disabled=!stageOpen(stages[stage.id],progress);
   const choice=canEase(stage,progress)?'<button type="button" aria-pressed="'+easy+'" id="easeStage">'+
     (easy?"切回标准":"切换轻松 · 限 1 星")+'</button>':'<span>同场依次达成</span>';
-  const tip=easy?"降低对手速度，最多获得 1 星":retry?.losses>=3?retryHint(stage):stageRule(stage);
-  const setup=stage.stock?"全员同型":"建议 Lv."+c;
+  const tip=easy?"降低对手速度，最多获得 1 星":
+    stageSpeedHint(stage,car,wallet)||(retry?.losses>=3?retryHint(stage):stageRule(stage));
+  const setup=stage.sameModel?"全员同型":"建议 Lv."+c;
   Zt("stageInfo").innerHTML='<div class="tourSpec"><span>'+carLabel+'</span><b>'+setup+' · 辅助 '+guidance+'</b></div>'+
     '<div class="stageTip">'+tip+'</div><div class="goalTitle">'+(easy?"轻松模式":"三星目标")+choice+'</div>'+
     goalList(stage,earned,null,0,easy);
@@ -16242,9 +16252,8 @@ async function Ri(stage=null){
   if(Vn()||["pause","result","out"].includes(ue))stage=fe.stage;
   if(!stage&&ue!=="match")return;
   const selected=ue==="career"?selectedStage:null,button=selected&&Zt("playStage");
-  const available=wallet=>
-    stage?stageOpen(stage,wallet.career)&&(stage.car!=null||ownedIds("cars",wallet).includes(oe.car)):
-      ownedIds("cars",wallet).includes(oe.car)&&ownedIds("tracks",wallet).includes(Ie.id)&&wallet.league.score===matchScore;
+  const available=wallet=>ownedIds("cars",wallet).includes(oe.car)&&
+    (stage?stageOpen(stage,wallet.career):ownedIds("tracks",wallet).includes(Ie.id)&&wallet.league.score===matchScore);
   const from=ue, field=grid;
   const requestEasy=selected?easyId===stage?.id:fe?.easy;
   const quoted=stageCost(stage,readWallet().career);
@@ -16287,10 +16296,10 @@ function launchRace(wallet,stage=null,trial=null,easy=false){
   fe=Yh();
   fe.stage=stage;
   fe.trial=trial;
-  fe.car=trial?.car??stage?.car??oe.car;
+  fe.car=trial?.car??oe.car;
   if(stage)prepareStage(stage);
   // Freeze the player's setup for the lap, even if a second tab buys an upgrade.
-  fe.spec=stage?.stock?carSpecs[fe.car]:tunedCar(fe.car,wallet);
+  fe.spec=tunedCar(fe.car,wallet);
   fe.drifts=fe.driftMeters=fe.driftGap=0;
   if(!trial)Re.selectRivals(grid);
   ni=trial?[]:Jh(Ie,grid.length).map((r,i)=>Object.assign(r,grid[i]));
@@ -16386,7 +16395,7 @@ function renderLesson(){
     rows=[
       ["完赛奖励","按冲线顺序奖励  "+prizeCoins.join("、")+" 金币，可买车和赛道。"],
       ["排位赛","随机抽取已有赛道。发车后退出计第四名，无奖励。"],
-      ["生涯模式","1 星解锁下关，3 星须单场达标。指定车和赛道可借用。"],
+      ["生涯模式","使用首页选车和升级，赛道可借用。1 星解锁下关，3 星须单场达标。"],
       ["章节宝箱","每章累计 "+chapterPrizes.map(p=>p.need).join("、")+" 星各可领取一个宝箱。"],
       ["比赛体力","排位和生涯首战消耗 "+raceCost+" 点，补星 2 点。每 5 分钟恢复 1 点，上限 "+staminaCap+" 点。"]
     ];

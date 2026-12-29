@@ -87,3 +87,62 @@ test('the final duel requires victory, then at most two wall hits, then a clean 
   }
   assert.equal(stageStars(duel,{rank:2,easy:true}),0);
 });
+
+// Run the shipped race setup without constructing a WebGL scene or a HUD.
+function garageSession(){
+  function part(from,to){
+    const a=html.indexOf(from),b=html.indexOf(to,a);
+    assert.ok(a!==-1&&b>a,from);
+    return html.slice(a,b);
+  }
+  const noop=()=>{};
+  const track={id:-1,length:900,sample:()=>({k:0})};
+  const session={
+    oe:{car:0},ue:'career',garageCourse:null,Ie:track,jh:id=>({...track,id}),
+    Re:{c:track,load(t){this.c=t},selectCar(id){this.car=id},selectRivals:noop,trails:{clear:noop},chase:noop},
+    clearInput:noop,paintFor:noop,R0:noop,Xl:noop,Se:noop,Ne:noop,Nl:String,hs:noop,ql:noop,Zl:noop
+  };
+  const code=[
+    'const '+part('carSpecs=[','// The front and rear corners'),
+    part('const upgradePrices=','function performanceBars('),
+    part('function Yh()','function Pl('),part('function Jh(','function $h('),
+    part('const slots=','// A ranked start'),part('function careerGrid(','function planRival('),
+    part('function hasGoal(','\n'),part('function prepareStage(','function starIcons('),
+    part('function stageSpeedHint(','function stageRule('),part('function launchRace(','function cs('),
+    '({carSpecs,launchRace,stageSpeedHint})'
+  ].join('\n');
+  return Object.assign(session,runInNewContext(code,session));
+}
+
+test('all 180 starts use the garage model and its own upgrades, including one-make races and duels',()=>{
+  const s=garageSession();
+  const upgrades={0:[0,0,0],2:[5,3,4],8:[2,4,1]};
+  assert.deepEqual(Array.from(stages.filter(t=>t.sameModel),t=>t.id),[130,140,144,146,148]);
+  for(const stage of stages){
+    assert.ok(!('car' in stage)&&!('stock' in stage));
+    for(const [car,base] of s.carSpecs.entries()){
+      s.oe.car=car;
+      s.launchRace({upgrades},stage);
+      assert.equal(s.fe.car,car);
+      assert.equal(s.Re.car,car);
+      assert.equal(s.Ie.id,stage.track);
+      const [speed,accel,handling]=upgrades[car]??[0,0,0];
+      for(const [key,level] of Object.entries({speed,accel,grip:handling,response:handling})){
+        assert.equal(s.fe.spec[key],base[key]*(1+level*2/100),stage.id+' '+car+' '+key);
+      }
+      if(stage.sameModel)assert.ok(s.ni.every(r=>r.car===car));
+      if(stage.boss)assert.deepEqual(Array.from(s.ni,r=>r.car),[stage.boss.car]);
+    }
+  }
+});
+
+test('speed advice accounts for boost and upgrades without changing star targets',()=>{
+  const {stageSpeedHint}=garageSession(),stage=stages[129];
+  const hint=(car,level)=>stageSpeedHint(stage,car,{upgrades:{[car]:[level,0,0]}});
+  assert.match(hint(0,0),/3 星.*Lv\.3/);
+  assert.equal(hint(0,3),'');
+  assert.match(hint(2,0),/1 星.*Lv\.4/);
+  assert.match(hint(2,5),/3 星.*更换/);
+  assert.equal(hint(8,0),'');
+  assert.deepEqual(Array.from(stage.goals,g=>g.target),[223,1,232]);
+});
