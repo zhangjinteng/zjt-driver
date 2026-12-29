@@ -10,15 +10,15 @@ function section(from,to){
   assert.ok(a!==-1&&b>a,from);
   return html.slice(a,b);
 }
-const vehicleRules=section('const carTiers=', 'function carAccess(');
+
 const {stages,readCareer,currentStage,stageOpen,stageStars,settleStage,stageCost,canEase,updateChallenge}=
-  runInNewContext(vehicleRules+section('const chapterSize=','function readWallet()')+
+  runInNewContext(section('const chapterSize=','function readWallet()')+
     '\n({stages,readCareer,currentStage,stageOpen,stageStars,settleStage,stageCost,canEase,updateChallenge})',
     {raceCost:5,driftTarget:3,Me:(n,min,max)=>Math.min(max,Math.max(min,n))});
 
 function perfectRace(stage,car){
   return {car,rank:1,elapsed:1,hits:0,points:1000,drifts:20,apex:3,splits:3,
-    maxChain:500,passes:3,streak:3,topSpeed:250,boosts:stage.goals.some(g=>g.max)?0:10};
+    maxChain:500,passes:3,streak:3,topSpeed:282,zoneSpeed:282,heldSeconds:1,boosts:stage.goals.some(g=>g.max)?0:10};
 }
 
 test('six uninterrupted chapters, original duels, two elite races each and all 50 circuits',()=>{
@@ -39,12 +39,22 @@ test('six uninterrupted chapters, original duels, two elite races each and all 5
   }
 });
 
-test('only the third star is gated, at each model’s exact inclusive boundary',()=>{
-  const limits=[140,160,145,145,145,150,150,150,180,160,170,165,180,180,170,160,155,165,165,155,155];
-  for(const [car,limit] of limits.entries()){
-    for(const stage of stages){
+test('a common measured speed challenge binds only the third star, regardless of car ID',()=>{
+  for(const stage of stages){
+    if(stage.id<=140){assert.equal(stage.radar,undefined);continue}
+    const {kmh,hold,mode}=stage.radar;
+    assert.equal(kmh,[245,250,256,261,266,272,277,277][Math.floor((stage.id-141)/5)]);
+    for(const car of [0,2,8,undefined]){
       const race=perfectRace(stage,car);
-      assert.equal(stageStars(stage,race),stage.id<=limit?3:2,'car '+car+' stage '+stage.id);
+      const key=mode==='lap'?'topSpeed':'zoneSpeed';
+      assert.equal(stageStars(stage,{...race,[key]:kmh}),3);
+      assert.equal(stageStars(stage,{...race,[key]:kmh-1}),2);
+      const neededForEarlierStar=stage.goals.slice(0,2).findIndex(g=>g.key===key);
+      assert.equal(stageStars(stage,{...race,[key]:undefined}),neededForEarlierStar<0?2:neededForEarlierStar);
+      if(hold){
+        assert.equal(stageStars(stage,{...race,heldSeconds:hold-.001}),2);
+        assert.equal(stageStars(stage,{...race,heldSeconds:hold}),3);
+      }
     }
   }
   const last=stages.at(-1),race=perfectRace(last,0);
@@ -59,6 +69,7 @@ test('a two-star finish opens the next race, a new car can earn the difference o
   const progress=readCareer({version:2,stars:Array(140).fill(3)});
   function finish(car,p){
     const race=perfectRace(stage,car);
+    race.topSpeed=car===0?242:247;
     race.stars=stageStars(stage,race);
     settleStage({stage,car,cost:stageCost(stage,p)},race,p);
     return [race.stars,race.bonus,p.stars[140]];
@@ -126,7 +137,7 @@ test('passes require clearance, a repass cannot score twice and each drift zone 
 test('the final duel requires victory, then at most two wall hits, then a clean timed win',()=>{
   const duel=stages[179];
   for(const [rank,hits,elapsed,stars] of [[2,0,79,0],[1,3,79,1],[1,2,79,2],[1,0,80.01,2],[1,0,80,3]]){
-    assert.equal(stageStars(duel,{car:8,rank,hits,elapsed}),stars);
+    assert.equal(stageStars(duel,{car:8,rank,hits,elapsed,zoneSpeed:277}),stars);
   }
   assert.equal(stageStars(duel,{rank:2,easy:true}),0);
 });
@@ -138,7 +149,7 @@ function garageSession(){
   const session={
     oe:{car:0},ue:'career',garageCourse:null,Ie:track,jh:id=>({...track,id}),
     Re:{c:track,load(t){this.c=t},selectCar(id){this.car=id},selectRivals:noop,trails:{clear:noop},chase:noop},
-    clearInput:noop,paintFor:noop,R0:noop,Xl:noop,Se:noop,Ne:noop,Nl:String,hs:noop,ql:noop,Zl:noop
+    clearStrip:noop,drawStrip:noop,clearInput:noop,paintFor:noop,R0:noop,Xl:noop,Se:noop,Ne:noop,Nl:String,hs:noop,ql:noop,Zl:noop
   };
   const code=[
     'const '+section('carSpecs=[','// The front and rear corners'),
@@ -179,8 +190,11 @@ test('speed advice accounts for boost and upgrades without changing star targets
   const hint=(car,level)=>stageSpeedHint(stage,car,{upgrades:{[car]:[level,0,0]}});
   assert.match(hint(0,0),/3 星.*Lv\.1/);
   assert.equal(hint(0,1),'');
-  assert.match(hint(2,0),/1 星.*Lv\.4/);
-  assert.match(hint(2,4),/3 星.*Lv\.5/);
+  assert.equal(hint(2,0),'');
+  assert.match(stageSpeedHint(stages[140],2,{upgrades:{2:[4,0,0]}}),/3 星.*Lv\.5/);
+  assert.match(stageSpeedHint(stages[140],0,{upgrades:{0:[5,5,5]}}),/差 3 km\/h.*换车/);
+  assert.match(stageSpeedHint(stages[179],0,{upgrades:{0:[5,5,5]}}),/差 35 km\/h.*换车/);
+  assert.equal(stageSpeedHint(stages[179],8,{upgrades:{8:[5,0,0]}}),'');
   assert.equal(hint(2,5),'');
   assert.equal(hint(8,0),'');
   assert.deepEqual(Array.from(stage.goals,g=>g.target),[223,1,225]);

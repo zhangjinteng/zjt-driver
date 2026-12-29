@@ -29,7 +29,7 @@ function session(save={}){
     ue:'shop',shopState:{kind:'cars',id:8},Zt:()=>({hidden:false}),
     withRaceLock:async action=>action(),dismissBuy(){},renderWallet(){}
   };
-  const game=runInNewContext(core+'\n({carSpecs,carTier,carTiers,prices,shopOffer,readWallet,ownedIds,driverLevel,xpUntil,catalogOrder,confirmBuy,tunedCar})',env);
+  const game=runInNewContext(core+'\n({carSpecs,carTier,carTiers,prices,shopOffer,readWallet,ownedIds,driverLevel,xpUntil,catalogOrder,confirmBuy,tunedCar,maxBoostKmh})',env);
   function setXP(amount){
     const race={at:1,car:0,track:1,elapsed:70,points:0,rank:1};
     data.races=Array(Math.floor(amount/40)).fill(race);
@@ -39,20 +39,22 @@ function session(save={}){
   return {...game,data,env,offer,setXP};
 }
 
-test('all eight classes use stable model IDs and the exact XP, price and career thresholds',()=>{
+test('all eight classes use stable model IDs and the exact XP, price and full boost speeds',()=>{
   const s=session({coins:1888});
   assert.equal(s.carSpecs.length,21);
   assert.deepEqual(Array.from(s.carTiers.flatMap(t=>t.ids)).sort((a,b)=>a-b),[...s.carSpecs.keys()]);
-  for(const [grade,price,level,threshold,limit,ids] of [
-    ['B',0,1,0,140,[0]],['A',899,3,220,145,[2,3,4]],['A+',1099,6,700,150,[5,6,7]],
-    ['S',1249,10,1620,155,[16,19,20]],['S+',1399,15,3220,160,[1,9,15]],
-    ['SS',1549,20,5320,165,[11,17,18]],['SS+',1700,25,7920,170,[10,14]],
-    ['SSS',1888,30,11020,180,[8,12,13]]
+  for(const [grade,price,level,threshold,speeds,ids] of [
+    ['B',0,1,0,[242],[0]],['A',899,3,220,[247,248,247],[2,3,4]],['A+',1099,6,700,[254,252,254],[5,6,7]],
+    ['S',1249,10,1620,[259,258,258],[16,19,20]],['S+',1399,15,3220,[263,264,263],[1,9,15]],
+    ['SS',1549,20,5320,[269,268,270],[11,17,18]],['SS+',1700,25,7920,[274,275],[10,14]],
+    ['SSS',1888,30,11020,[282,279,281],[8,12,13]]
   ]){
     assert.equal(s.xpUntil(s.driverLevel(0),level),threshold);
-    for(const id of ids){
+    for(const [index,id] of ids.entries()){
       const tier=s.carTier(id);
-      assert.deepEqual([tier.grade,s.prices.cars[id],tier.level,tier.limit],[grade,price,level,limit]);
+      assert.deepEqual([tier.grade,s.prices.cars[id],tier.level],[grade,price,level]);
+      assert.equal('limit' in tier,false);
+      assert.equal(s.maxBoostKmh(id),speeds[index]);
       if(!price){assert.ok(s.offer(id).owned);continue}
       s.setXP(threshold-10);
       assert.equal(s.xpUntil(s.offer(id).driver,level),10);
