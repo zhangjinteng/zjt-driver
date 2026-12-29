@@ -2036,6 +2036,191 @@ svg.rankBadge{width:4em;height:auto;fill:none;stroke:none;flex:none;overflow:vis
  #card[data-mode=profile] .driverBoard{min-height:20em}
  #card[data-mode=profile] :is(.driverSheet,.driverBoard,.passMetric,#profileStats,#leagueStats){touch-action:pan-y}
 }
+/* The energy desk and driving school share the club panel and its breakpoints. */
+.pitPanel{grid-template-columns:32% minmax(0,1fr)}
+.pitFeature{
+ display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;clip-path:var(--notch);
+ background:radial-gradient(ellipse at 50% 12%,#8f5d2445,transparent 72%),#111d30;box-shadow:inset 0 0 0 1px var(--rim);
+}
+.pitCopy{padding:1.1em 1.3em 1.36em}
+.pitKicker,.storedLine{display:flex;align-items:baseline;justify-content:space-between;gap:.6em}
+.pitKicker{font-size:.91em;color:var(--gold)}
+.pitCopy>strong{display:block;font-weight:950;font-size:1.7em;font-style:italic;line-height:1.2;margin:.36em 0 .72em}
+.storedLine{font-size:.98em;color:var(--soft);padding-top:.84em;border-top:1px solid var(--rim)}
+.storedLine span{color:var(--gold);font-weight:900;font-size:1.15em;font-style:italic}
+.pitCopy small,.pitRow small,.pitLinks small{display:block;color:var(--soft);line-height:1.45;font-size:.89em;margin-top:.36em}
+#energyCount{font-size:1.65em;line-height:1;color:var(--gold)}
+#chargeState{color:var(--acid)}
+#chargeState:before{content:"";display:inline-block;width:.52em;height:.52em;border-radius:50%;margin-right:.48em;background:currentColor;box-shadow:0 0 .6em currentColor}
+.powerLow :is(#chargeState,#energyNote,#energyCount){color:#ffac76}
+#card .pitRow b{color:var(--gold);font-size:1.2em;font-style:italic;white-space:nowrap}
+#card .pitRow:last-child b{color:#6ae8ff}
+.pitRow,.refill,.pitLinks button{
+ display:flex;align-items:center;gap:1em;padding:.52em 1.1em;background:linear-gradient(105deg,#21324b,#18263b);
+ clip-path:var(--notch);box-shadow:inset 0 0 0 1px #a7cfff12;
+}
+.pitRow div{flex:1}
+.pitRow strong{font-size:1.08em}
+.pitRow i{
+ display:grid;place-items:center;color:var(--gold);background:#ffcd5521;width:2.62em;height:2.62em;
+ font-size:1.05em;font-weight:950;clip-path:var(--notch);flex:none;
+}
+.pitRow i svg{stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:none;width:70%}
+.pitRow:nth-child(2n) i{color:#71dfff;background:#38d5ff1f}
+.pitRow:nth-child(3n) i{color:#73eed3;background:#36f6bc1f}
+#energyFees,#lessonRows{margin:0;padding:0;display:grid;flex:1;grid-auto-rows:1fr;gap:.54em}
+.refill{flex:0 0 20%;background:linear-gradient(102deg,#1b424e,#182941);color:#cce4ef;font-size:.92em}
+.refill span{flex:1;padding-left:.7em}
+.refill span+span,.refill small{padding-left:1.62em;border-left:1px solid var(--rim)}
+.refill small{font-size:.98em;line-height:1.5;color:#c0d4e7}
+.refill strong{display:block;color:var(--mint);font-size:1.55em;line-height:1.1;margin-top:.17em;font-style:italic}
+.chargeDial{padding:.25em;background:conic-gradient(var(--mint) calc(var(--turn)*1turn),#43576d 0);border-radius:50%}
+.chargeDial svg{display:block;width:3em;border-radius:50%;background:#14263a;fill:none;stroke:#efffff;stroke-width:2;stroke-linecap:round}
+.pitLinks,.pitSwitch{display:flex;gap:.55em}
+.pitLinks{flex:0 0 17%}
+.pitLinks button{flex:1;gap:.72em;text-align:left;font-weight:860;padding:.35em .3em}
+.pitLinks button svg{width:1.65em;height:1.65em;color:var(--gold)}
+.pitLinks button:after{content:"";width:.4em;height:.4em;transform:rotate(45deg);border-top:2px solid var(--soft);border-right:2px solid var(--soft)}
+.pitLinks small{font-size:.82em;margin-top:.14em}
+.pitLinks .available{color:var(--acid)}
+#card[data-mode=energy] #energyStart{flex:none;width:24%}
+#card[data-mode=energy] #energyCareer{min-width:20%}
+#card:is([data-mode=energy],[data-mode=guide]) .mainBtn:enabled:not(.navFocus){background:linear-gradient(112deg,#ffe47c,#ffbd3b);color:#121720}
+#card .pitPanel button:is(:focus-visible,.navFocus),#card .pitSwitch button:is(:focus-visible,.navFocus){background:#345073;color:white;box-shadow:inset 0 0 0 2px white}
+#lessonDevices{grid-area:total;justify-self:end;align-self:center;width:23em;font-size:.92em}
+.pitSwitch button{flex:1;clip-path:var(--slant);background:#202e44;color:#cfdbef;border-bottom:2px solid #435674;height:3em;font-weight:900}
+.pitSwitch button[aria-pressed=true]{background:linear-gradient(100deg,#694624,#473427);color:#ffdc7a;border-color:var(--gold)}
+#lessonDevices button{height:2.7em}
+#lessonDevices [aria-pressed=true]{background:#23455d;color:#78eaff;border-color:#5edcff}
+#card[data-mode=guide] .pitFeature{background:linear-gradient(#233753,#111d30)}
+#card[data-mode=guide] .cupSky{background:radial-gradient(ellipse at center,#4aabff54,transparent 75%)}
+#card[data-mode=guide] .cupSky::before{background:repeating-conic-gradient(#86d5ff44 0deg 3deg,transparent 3deg 20deg)}
+#card[data-mode=guide] .pitCopy>strong{font-size:1.32em}
+.storedLine+.storedLine{border:0;padding-top:.42em}
+.storedLine+.storedLine span{color:#6ceaff}
+#lessonRows .pitRow{padding-block:.34em}
+#lessonRows .pitRow small{margin-top:.17em}
+.keyPair{display:flex;justify-content:end;gap:.46em}
+#lessonRows kbd{
+ font:inherit;font-weight:930;background:#101c2e;box-shadow:inset 0 0 0 1px #5c7592,0 .22em 0 #081223;color:#f1f6ff;
+ padding:.36em .6em;line-height:1.27;min-width:2.44em;text-align:center;border-radius:.3em;
+}
+#lessonRows li:nth-child(3) kbd:first-child{color:var(--acid)}
+#lessonRows li:nth-child(3) kbd+kbd{color:#6ceaff}
+#lessonSettings{display:flex;gap:1em;flex:1}
+#card #lessonSettings .control{border:0;gap:.75em;padding:0;color:#dbebfd}
+#card #lessonSettings button{display:flex;gap:.46em;padding:0 .8em;background:#23334a;color:#c2d0e2;font-size:.93em;clip-path:var(--slant)}
+#card #lessonSettings button::before{content:"";width:.58em;height:.58em;border-radius:50%;background:currentColor}
+#card #lessonSettings button[aria-pressed=true]{color:var(--mint);background:#14413e}
+#card #lessonSettings button.navFocus{box-shadow:inset 0 0 0 2px white}
+#card.clubPanel #got{flex:none;width:28%}
+@media (prefers-reduced-motion:no-preference){
+ .rimTurn{transform-origin:130px 104px;animation:cornerEntry 1.15s ease-out both}
+ @keyframes cornerEntry{0%{transform:rotate(-32deg)}65%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
+ #lessonRows li{animation:passReveal .2s ease-out}
+ #cellFill{transition:width .38s}
+}
+@media (max-width:980px),(max-height:600px){
+ .pitCopy{padding:.7em .82em}
+ .pitCopy>strong{margin:.22em 0 .4em}
+ .storedLine{padding-top:.45em}
+ .pitRow,.refill{padding:.35em .7em;gap:.72em}
+ .pitRow i{width:2.32em;height:2.32em}
+ .pitLinks button{gap:.5em}
+ .pitPanel .trophyBoard,#energyFees,#lessonRows{gap:.4em}
+ .pitRow small,#lessonRows .pitRow small{margin-top:.14em;line-height:1.3}
+ #lessonRows .pitRow{padding-block:.26em}
+ .pitRow strong{font-size:1em}
+ #lessonRows kbd{padding:.3em .42em;min-width:2.2em}
+ .pitSwitch button{height:2.6em}
+ .pitPanel .pitKicker{font-size:.87em}
+ #card[data-mode=guide] .pitCopy>strong{font-size:1.18em}
+ #lessonSettings{gap:.75em}
+ #card #lessonSettings .control{gap:.35em}
+}
+@media (orientation:portrait),(max-width:720px) and (min-height:600px){
+ .pitPanel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .pitFeature{grid-template-columns:35% 1fr;grid-template-rows:auto}
+ .pitCopy{padding:.74em .94em .74em .32em}
+ .pitCopy>strong{font-size:1.4em}
+ .pitLinks button{flex-direction:column;font-size:.95em;gap:.3em;text-align:center}
+ .pitLinks button:after{display:none}
+ .pitLinks button svg{width:1.36em;height:1.36em}
+ .pitLinks{flex-basis:19%;gap:.42em}
+ .refill span{padding:0}
+ .refill span+span,.refill small{padding-left:.78em}
+ .refill{gap:.55em;flex-basis:18%}
+ .refill strong{font-size:1.28em}
+ .refill small{font-size:.85em}
+ .chargeDial svg{width:2.36em}
+ #card.clubPanel[data-mode=energy] .actions button{width:auto;flex:1;padding:0;font-size:1.05em}
+ #lessonDevices{width:15em;gap:.28em;font-size:.87em}
+ #lessonDevices button{clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+ .pitSwitch button{height:3em}
+ .pitPanel .pitRow{gap:.66em}
+ #lessonRows .pitRow{padding:.42em .65em}
+ #lessonRows .pitRow i{width:2em;height:2.25em}
+ .keyPair{font-size:.94em;gap:.27em}
+ #lessonRows kbd{padding:.34em .34em}
+ #lessonSettings{justify-content:space-around;flex:0 0 100%}
+ #card.clubPanel #got{flex:1}
+ #card #lessonSettings .control{gap:.66em}
+}
+@media (orientation:landscape) and (max-height:450px),(orientation:landscape) and (max-width:700px){
+ #lessonRows,#energyFees,.pitPanel .trophyBoard{gap:.32em}
+ .pitCopy{padding:.48em .75em}
+ #lessonRows .pitRow{padding-block:.18em}
+ .pitCopy small{line-height:1.25}
+ .pitRow,.refill{gap:.6em}
+ .pitRow i{width:2.08em;height:2.08em}
+ .pitSwitch button,#lessonDevices button{height:2.44em}
+ .refill span+span,.refill small{padding-left:1em}
+ #energyBoard .pitLinks button{padding:.22em .12em}
+ #energyBoard .pitLinks button:after{display:none}
+}
+@media (orientation:landscape) and (max-width:700px),(max-height:630px) and (orientation:portrait){
+ .pitCopy>strong{font-size:1.24em}
+ #card[data-mode=guide] .pitCopy>strong{font-size:1.05em}
+ .pitCopy small,.pitRow small{font-size:.86em;line-height:1.28}
+ .refill{padding:.32em .5em}
+ #energyFees .pitRow{padding:.22em .66em}
+ #energyBoard .pitLinks button{font-size:.9em}
+ .pitPanel .trophyBoard,#lessonRows,#energyFees{gap:.32em}
+ #lessonRows .pitRow{padding:.24em .55em}
+ #lessonRows .pitRow i{display:none}
+ .pitSwitch button{height:2.4em}
+ #card #lessonSettings button{padding:0 .58em}
+ #lessonSettings{gap:.48em}
+}
+@media (orientation:landscape) and (max-width:700px){
+ .pitLinks button svg{width:1.3em;height:1.3em}
+ .pitCopy{padding:.45em .55em}
+ .refill small{font-size:.85em}
+ .refill span{padding:0}
+ .refill strong{font-size:1.3em}
+ .chargeDial svg{width:2.48em}
+ #lessonDevices{width:18em}
+ #card.clubPanel #energyCareer{padding:0 .4em}
+}
+@media (orientation:portrait) and (max-height:630px){
+ .pitCopy{padding-block:.5em}
+ #energyRewards button{gap:.15em}
+ .pitKicker{font-size:.85em}
+ #lessonRows .pitRow{gap:.32em}
+ #lessonSettings{font-size:.94em}
+ #card.clubPanel #lessonSettings button{height:2.4em}
+}
+#lessonRows{grid-auto-rows:auto}
+@media (max-width:540px) and (orientation:landscape),(max-height:560px) and (orientation:portrait){
+ #lessonRows .pitRow{padding:.17em .48em}
+ #lessonRows .pitRow small{display:inline;margin-left:.58em}
+ #lessonRows .pitRow div{line-height:1.28}
+}
+@media (max-height:305px),(max-height:500px) and (orientation:portrait){
+ #card.clubPanel:is([data-mode=energy],[data-mode=guide]){height:auto;grid-template-rows:auto auto min-content auto auto}
+ .pitPanel .trophyBoard{min-height:23em}
+ .pitPanel,.pitPanel *:not(button){touch-action:pan-y}
+}
 </style>
 </head><body>
 <div id="loading">
@@ -2283,6 +2468,107 @@ svg.rankBadge{width:4em;height:auto;fill:none;stroke:none;flex:none;overflow:vis
 <button title="全屏" aria-label="全屏" id="full" class="square" data-icon="full"></button>
 </div>
 </nav>
+<template id="energyPanel">
+<div class="trophyBody pitPanel">
+ <div class="pitFeature">
+  <div class="cupSky">
+   <svg viewBox="0 0 260 204" fill="none" aria-hidden="true">
+    <defs>
+     <linearGradient id="cellFrame" x2="0" y2="1"><stop stop-color="#fffbe1"/><stop offset=".19" stop-color="#ffcc50"/><stop offset=".53" stop-color="#bd7023"/><stop offset=".9" stop-color="#ffe984"/><stop offset="1" stop-color="#e28a23"/></linearGradient>
+     <linearGradient id="cellCharge" x2="0" y2="1"><stop stop-color="#fffed5"/><stop offset=".18" stop-color="#ffed5a"/><stop offset=".55" stop-color="#ffb926"/><stop offset="1" stop-color="#dd6717"/></linearGradient>
+     <linearGradient id="cellFlash" x2=".25" y2="1"><stop stop-color="white"/><stop offset=".58" stop-color="#ffe46a"/><stop offset="1" stop-color="#ff9a11"/></linearGradient>
+    </defs>
+    <g fill="#ffd961"><path d="M6 83 73 71v6L6 87zm4 60 50-12v6zm163-13 83-20-38 21zM25 163l51-17-5 6z"/>
+     <path d="m60 29 3 10 10 2-10 3-3 10-2-10-10-3 10-2zm151 104 2 7 8 2-8 2-2 7-2-7-7-2 7-2z" fill="#fffbda"/></g>
+    <g transform="rotate(-12 130 100)" stroke="#0b1424" stroke-width="5" stroke-linejoin="round">
+     <path fill="#ab631b" d="M206 78h16l8 7v31l-8 8h-16z"/><path fill="url(#cellFrame)" stroke-width="3" d="M207 76h16v39h-16z"/>
+     <path d="M43 60h159l10 11v68l-10 11H42l-10-11V70z" fill="#a75514"/>
+     <path d="M43 53h158l11 11v68l-11 11H43l-11-11V64z" fill="url(#cellFrame)" stroke-width="4"/>
+     <rect x="43" y="64" width="158" height="68" rx="6" fill="#192134" stroke-width="3"/>
+     <g stroke="none" transform="translate(50 71)">
+      <path fill="#35425a" d="M0 0H144V54H0z"/>
+      <rect id="cellFill" height="54" width="144" fill="url(#cellCharge)"/>
+      <path d="M0 0H144V11L0 33Z" fill="#fff" opacity=".22"/>
+      <path stroke="#192134" stroke-width="5" d="M24 0v54M48 0v54M72 0v54M96 0v54M120 0v54"/>
+     </g>
+     <path d="M40 59h152M43 135h49" stroke="#fff9da" stroke-width="3"/>
+    </g>
+    <path d="M135 19h47l-40 66 36-4-81 106 18-72-39 4Z" fill="#a9440b" stroke="#101221" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M135 17h45l-43 68 39-5-79 104 22-76-43 8Z" fill="url(#cellFlash)" stroke="#fff4a1" stroke-width="2"/>
+    <path d="M136 18h42L88 107z" fill="#fff" opacity=".7"/>
+   </svg>
+  </div>
+  <div class="pitCopy">
+   <div class="pitKicker">连续排位 <span id="chargeState"></span></div>
+   <strong id="availableRuns"></strong>
+   <div class="storedLine">奖励暂存 <span id="reservePower"></span></div>
+   <small>发车后自动补入，已计入场次。</small>
+  </div>
+ </div>
+ <div class="trophyBoard" id="energyBoard">
+  <div class="refill">
+   <div class="chargeDial"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6v10l7 4"/></svg></div>
+   <span>下次恢复 +1<strong id="nextPoint"></strong></span>
+   <span>恢复至满体力<strong id="fullPower"></strong></span>
+   <small>每 5 分钟<br>恢复 1 点</small>
+  </div>
+  <div id="energyFees">
+   <div class="pitRow"><i></i><div><strong>排位赛</strong><small>发车后退出计第四名，无完赛奖励</small></div><b>5 点</b></div>
+   <div class="pitRow"><i></i><div><strong>生涯挑战</strong><small id="nextChallenge"></small></div><b id="feeCareer"></b></div>
+   <div class="pitRow"><i></i><div><strong>生涯补星</strong><small>重跑已通关关卡，提升星级</small></div><b>2 点</b></div>
+  </div>
+  <div id="energyRewards" class="pitLinks" aria-label="补充体力" role="group">
+   <button id="getDaily"><span>每日签到<small id="signupEnergy"></small></span></button>
+   <button id="getTasks"><span>每日任务<small id="taskEnergy"></small></span></button>
+   <button id="getTrophies"><span>成就中心<small id="trophyEnergy"></small></span></button>
+  </div>
+ </div>
+</div>
+</template>
+<template id="lessonArt">
+<div class="pitFeature">
+ <div class="cupSky">
+  <svg viewBox="0 0 260 210" fill="none" aria-hidden="true">
+   <defs>
+    <linearGradient id="rimSteel" x2=".12" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#a5caff"/><stop offset=".55" stop-color="#395177"/><stop offset="1" stop-color="#101627"/></linearGradient>
+    <linearGradient id="rimGrip" x2=".5" y2="1"><stop stop-color="#5a7095"/><stop offset=".29" stop-color="#192945"/><stop offset=".7" stop-color="#101725"/><stop offset="1" stop-color="#354664"/></linearGradient>
+    <linearGradient id="rimGold" x2="0" y2="1"><stop stop-color="#fff8ab"/><stop offset=".45" stop-color="#ffc433"/><stop offset=".9" stop-color="#dc740a"/></linearGradient>
+   </defs>
+   <g stroke-linecap="round">
+    <path d="M28 137a106 106 0 0 1 25-108M232 137a106 106 0 0 0-25-108" stroke="#6fe6ff" stroke-width="5" stroke-dasharray="1 9"/>
+    <path d="M43 45 53 29m163 16-10-16" stroke="#fbd25d" stroke-width="6"/>
+   </g>
+   <g class="rimTurn" stroke-linejoin="round">
+    <g stroke="#060e1d" stroke-width="5">
+     <rect x="54" y="44" width="24" height="62" rx="8" fill="url(#rimSteel)"/>
+     <rect x="182" y="44" width="24" height="62" rx="8" fill="url(#rimSteel)"/>
+     <circle cx="130" cy="104" r="78" stroke-width="36"/>
+     <circle cx="130" cy="104" r="78" stroke="url(#rimSteel)" stroke-width="29"/>
+     <circle cx="130" cy="104" r="78" stroke="url(#rimGrip)" stroke-width="24"/>
+     <path d="M90 37A78 78 0 0 1 170 37" stroke="#6e84aa" stroke-width="11"/>
+     <path d="M130 12V40" stroke="#ffc638" stroke-width="14"/>
+     <path d="M54 87 111 81H149L206 87 200 120 157 132 148 182H112L103 132 60 120Z" fill="url(#rimSteel)"/>
+     <path d="m96 89-34 5 6 18 35 10 16 49h22l15-49 36-10 6-18-34-5z" fill="#0c172c" stroke-width="3"/>
+     <path d="M36 77Q24 107 45 143L73 130 62 108Q77 84 59 78Z M224 77Q236 107 215 143L187 130 198 108Q183 84 201 78Z" fill="url(#rimGrip)"/>
+     <path d="M51 147 72 136M209 147 188 136" stroke="#ffb02a" stroke-width="8"/>
+     <circle cx="130" cy="108" r="34" fill="url(#rimGold)"/>
+     <circle cx="130" cy="108" r="25" fill="#162441" stroke-width="3"/>
+    </g>
+    <path d="M112 117 124 95H134L122 117ZM126 117 138 95H148L136 117Z" fill="#ffdb5d"/>
+    <path d="M119 137 130 163 141 137Z" fill="url(#rimGold)"/>
+    <g stroke-width="6" stroke-linecap="round"><path d="M76 101h1m11 7h1" stroke="#52edff"/><path d="M184 101h-1m-11 7h-1" stroke="#fe5b36"/></g>
+    <path d="M66 55Q83 29 110 24M154 24Q181 30 193 54" stroke="white" opacity=".54" stroke-width="3"/>
+   </g>
+  </svg>
+ </div>
+ <div class="pitCopy">
+  <div class="pitKicker">弯道技巧</div>
+  <strong>入弯漂移 · 出弯喷气</strong>
+  <div class="storedLine">漂移起速 <span>33 km/h</span></div>
+  <div class="storedLine">喷气起速 <span>15 km/h</span></div>
+ </div>
+</div>
+</template>
 <template id="profilePanel">
  <div id="profileLevel" class="levelMeter"></div>
  <div class="trophyBody driverSheet">
@@ -12439,17 +12725,17 @@ function cardButtons(){
 }
 function selectCardAction(){
   const buttons=cardButtons();
-  const initial=Zt("closeLog")||buttons.find(b=>b.closest(".actions"))||Zt("returnHome")||buttons[0];
+  const initial=Zt("got")||Zt("closeLog")||buttons.find(b=>b.closest(".actions"))||Zt("returnHome")||buttons[0];
   navCol=buttons.indexOf(initial);
   if((device==="gamepad"&&ue!=="match")||Zt("card").querySelector(".navFocus"))highlight(initial);
 }
-const clubModes=["achievements","daily","tasks","history","profile"];
+const clubModes=["achievements","daily","tasks","history","profile","energy","guide"];
 function navigate(action){
   if(ue==="shop"){shopNavigate(action);return}
   if(action==="back"&&ue==="gear"){backFromGear();return}
   if(action==="back"){
     if(ue==="pause")Vl();
-    else if(ue==="tasks"||ue==="achievements")Zt("returnHome").click();
+    else if(ue==="tasks"||ue==="achievements"||ue==="daily")Zt("returnHome").click();
     else if((ue==="result"||ue==="out")&&fe.stage)showCareer(fe.stage.id);
     else if(ue!=="menu")ir();
     else resetNav();
@@ -12842,7 +13128,7 @@ function renderStamina(){
       Se("retryAdvice",!!help);
     }
     Zt("balance").parentElement.classList.toggle("low",low);
-    const paid=["restart","nextRace","energyStart","playStage"].map(id=>Zt(id)).filter(b=>b&&!b.hasAttribute("data-locked"));
+    const paid=["restart","nextRace","playStage"].map(id=>Zt(id)).filter(b=>b&&!b.hasAttribute("data-locked"));
     if(paid.some(button=>button.disabled!==low)){
       const selected=cardButtons()[navCol];
       for(const button of paid)button.disabled=low;
@@ -12850,25 +13136,70 @@ function renderStamina(){
       else selectCardAction();
     }
   }
-  if(ue==="energy"){
-    Ne("reservePower",reserve+" 点");
-    Ne("cardTitle",low?"体力不足":"比赛体力");
-    Ne("nextPoint",nextMs?countdown(nextMs):"已满");
-    Ne("fullPower",fullMs?countdown(fullMs):"已满");
-  }
+  if(ue==="energy")energyPanel(wallet,{points,nextMs,fullMs,readyMs,low});
   if(Zt("storageNote"))Se("storageNote",localFallback.size>0);
+}
+function energyPanel(wallet,{points,nextMs,fullMs,readyMs,low}){
+  const {reserve,career}=wallet,stage=currentStage(career),cost=stageCost(stage,career);
+  const runs=low?0:Math.floor((points+reserve)/raceCost);
+  const status=low?"不足":fullMs?"恢复中":"已满";
+  const card=Zt("card");
+  card.classList.toggle("powerLow",low);
+  Ne("chargeState",status);
+  Ne("availableRuns","可跑 "+runs+" 场");
+  Ne("reservePower",reserve+" 点");
+  Ne("nextPoint",nextMs?countdown(nextMs):"已满");
+  Ne("fullPower",fullMs?countdown(fullMs):"已满");
+  Ne("energyNote",low?countdown(readyMs)+" 后可排位":"发车扣除体力，取消匹配不扣");
+  const dial=card.querySelector(".chargeDial");
+  dial.style.setProperty("--turn",1-nextMs/rechargeMs);
+  if(Zt("energyCount").textContent!==String(points)){
+    clubProgress("energyCount",points);
+    Zt("cellFill").setAttribute("width",144*points/staminaCap);
+  }
+  const start=Zt("energyStart");
+  if(start.disabled!==low){
+    start.disabled=low;
+    if(low&&start.classList.contains("navFocus"))highlight(Zt("energyCareer"));
+  }
+  const fee=cost?cost+" 点":"免费 ×"+career.retry.free;
+  Ne("feeCareer",fee);
+  Ne("nextChallenge","第 "+stage.id+" 关 · "+(cost===raceCost?(career.retry?.id===stage.id?"重试":"首次挑战"):cost?"已通关，重跑可补星":"本关还有免费重试"));
+  const now=Date.now(),{day,index,claimed}=dailyState(wallet.daily,now);
+  const daily=claimed?0:dailyRewards[index].power;
+  const missions=availableTasks(tasksForDay(wallet,day),day);
+  function hint(id,power,idle){
+    const el=Zt(id);
+    Ne(id,power?"可领 +"+power+" 体力":idle);
+    el.classList.toggle("available",power>0);
+  }
+  hint("signupEnergy",daily,"今日已签");
+  hint("taskEnergy",taskReward(missions).power,"查看任务");
+}
+function renderEnergyAchievements(wallet){
+  const {driver,career}=careerProgress(wallet);
+  const power=taskReward([...driver.rewards,...career.rewards]).power;
+  Ne("trophyEnergy",power?"可领 +"+power+" 体力":"查看成就");
+  Zt("trophyEnergy").classList.toggle("available",power>0);
 }
 function showEnergy(){
   ue="energy";clearInput();Zt("garage").inert=true;
-  Yl("RACE ENERGY","比赛体力",staminaLine()+
-    cs("下次恢复 1 点",'<b id="nextPoint"></b>')+
-    cs("恢复至满体力",'<b id="fullPower"></b>')+
-    cs("奖励暂存 · 发车后自动补入",'<b id="reservePower"></b>')+
-    '<p>每 5 分钟恢复 1 点，上限 30 点。排位赛和生涯首战消耗 5 点，补星 2 点。未通关失败可免费重试，取消匹配不扣体力。</p>',
-    sr("energyStart","排位赛")+sr("energyCareer","生涯模式",true),returnButton);
+  const actions='<div class="clubMessage" id="energyNote"></div>'+
+    sr("energyStart","排位赛")+sr("energyCareer","生涯模式",true)+returnButton;
+  Yl("RACE ENERGY","比赛体力",clubTotal("当前体力","energyCount",staminaCap)+Zt("energyPanel").innerHTML,actions);
+  const fees=Zt("energyFees").querySelectorAll("i");
+  [rankedIcon,tasks[0].icon,tourMilestones[1].icon].forEach((icon,i)=>{
+    fees[i].innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true">'+icon+'</svg>';
+  });
+  ["dailyBtn","taskBtn","achievementBtn"].forEach((id,i)=>{
+    Zt("energyRewards").children[i].prepend(Zt(id).querySelector("svg").cloneNode(true));
+  });
+  renderEnergyAchievements(readWallet());
   Zt("energyStart").onclick=startMatch;
   Zt("energyCareer").onclick=()=>showCareer();
-  renderStamina();
+  Zt("getDaily").onclick=()=>showDaily(showEnergy);
+  Zt("getTasks").onclick=()=>showTasks(showEnergy);
+  Zt("getTrophies").onclick=()=>showAchievements(showEnergy,null,"返回体力");
 }
 function insufficientPower(){
   if(Vn())Fl();
@@ -13644,6 +13975,7 @@ function renderWallet(){
   if(ue==="career")renderCareer(wallet);
   if(ue==="upgrade")renderUpgrade(wallet);
   if(ue==="profile")renderProfileStats();
+  if(ue==="energy")renderEnergyAchievements(wallet);
   if(ue==="menu"||ue==="achievements"||ue==="result"||ue==="career"){
     const races=readRaces();
     if(ue==="menu")renderLevel("homeLevel",races);
@@ -14613,7 +14945,7 @@ function dailyState(saved,now){
   const streak=claimed?saved.streak:gap===1?saved.streak%dailyRewards.length:0;
   return {day,streak,claimed,rollback:gap<0,index:claimed?streak-1:streak};
 }
-function showDaily(){
+function showDaily(back=ir){
   ue="daily";clearInput();Zt("garage").inert=true;
   const days=dailyRewards.map((prize,i)=>
     '<li'+(prize.jackpot?' class="jackpot"':'')+'><button data-index="'+i+'" aria-pressed="false" tabindex="-1">'+
@@ -14623,7 +14955,8 @@ function showDaily(){
   const body=clubTotal("本轮已签","dailyCount",dailyRewards.length," 天")+
     '<div class="trophyBody">'+clubDetail('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 196" fill="none" stroke="none" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><linearGradient id="redDailySun" x2=".23" y2="1"><stop stop-color="#fff6a3"/><stop offset=".25" stop-color="#ffdb33"/><stop offset=".68" stop-color="#ff9007"/><stop offset="1" stop-color="#c74805"/></linearGradient><linearGradient id="redDailyEdge" x2="1" y2=".3"><stop stop-color="#ffac03"/><stop offset=".18" stop-color="#ffffce"/><stop offset=".47" stop-color="#ffdc22"/><stop offset=".76" stop-color="#ff8e02"/><stop offset="1" stop-color="#ffeb4e"/></linearGradient><linearGradient id="redDailyArmor" x2=".25" y2="1"><stop stop-color="#8295b4"/><stop offset=".16" stop-color="#323f59"/><stop offset=".57" stop-color="#182339"/><stop offset="1" stop-color="#314569"/></linearGradient><g id="redDailyToken"><circle cx="-3" cy="3" r="19" fill="#ba4a03" stroke="#110f22" stroke-width="4"/><circle r="19" fill="url(#redDailyEdge)" stroke="#160e20" stroke-width="2"/><circle r="14" fill="url(#redDailySun)" stroke="#df7100" stroke-width="2"/><path fill="#a24503" d="M-4-9H9L7-4H-1L-4 4H5L3 9H-10Z"/><path stroke="#fff" stroke-width="2" d="M-15-6Q-11-16 1-16"/></g><path id="redDailyFlash" d="M0-12 2-2 10 0 2 2 0 12-2 2-10 0-2-2Z"/><g id="redDailyBrace" stroke="#0a1121" stroke-width="3" fill="url(#redDailyArmor)"><path d="M0 0l7-7h17v38l-6 6H0zm0 41h19l5 5v50H6l-6-6Z"/><path fill="#8193aa" stroke="none" d="M3 1l5-5h13v3H9L6 2v24l-3 6zm0 43h15l3 3H6v26L3 84z"/><path stroke="#0b1325" stroke-width="2" fill="#abbed3" d="M9 15h6v6H9zm0 60h6v6H9z"/></g></defs><path fill="#ffb623" d="m32 19 8 25-14-16ZM3 74l41 20-29-6Zm16 21 31 12-23-3ZM72 7l21 31-18-14Zm68 32 17-30-4 21Zm54 45 55-27-14 17Zm28 2 32-12-10 10Zm-22 26 41 11-30 2Z"/><use href="#redDailyToken" transform="translate(33 53) rotate(-27) scale(.85 1.03)"/><use href="#redDailyToken" transform="translate(118 24) rotate(15) scale(.72 .92)"/><use href="#redDailyToken" transform="translate(210 34) rotate(29) scale(1.04)"/><g stroke="#071122" stroke-width="5"><path fill="#e57106" d="m45 64 44-24 118 10 10 8v84l-43 32-127-11-6-7V73z"/><path fill="url(#redDailyEdge)" d="m45 65 44-25 117 10 9 9-44 23Z"/><path fill="#ffbf12" d="m41 73 9-11 121 11 5 8v87l-6 7-123-12-6-7z"/></g><path fill="#fff6a7" d="m64 61 27-18 99 9-30 17Z"/><path fill="#ffde24" d="m84 60 19-12 66 6-19 11Z"/><path fill="#af4300" d="m181 125 33-23v38l-33 24Z"/><path fill="#ffa514" d="m179 84 35-19v10l-35 21Zm1 45 34-24v8l-34 25Z"/><path stroke="#071122" stroke-width="6" d="m176 113 41-24"/><path fill="url(#redDailyArmor)" stroke="#081123" stroke-width="3" d="m47 63 41-25 22 1-42 26Zm102 9 40-25 19 1-39 26Z"/><path fill="#a9b9cc" d="m55 61 34-21h10L64 62Zm101 9 33-21h9l-33 22Z"/><g transform="matrix(1 .09 0 1 42 69)"><path fill="url(#redDailySun)" d="M8-4H123V93H8Z"/><path fill="#fffce1" d="M14-5H116V1H14ZM31 1h15L31 25h-7Z"/><path fill="#f79603" d="M24 26h85v8H24Z"/><path fill="#111827" d="M0 33h133v10H0Z"/><path fill="#ffcd20" d="M23 46h94v16H23ZM33 66h69v11H33Z"/><path fill="#a74006" d="M23 83h86v8H23Z"/><path fill="#ffe142" d="M21 82h87v4H21Z"/><use href="#redDailyBrace"/><use href="#redDailyBrace" transform="translate(132) scale(-1 1)"/><path fill="url(#redDailyEdge)" stroke="#070f1d" stroke-width="5" d="M66 3 99 20v37L66 76 33 57V20Z"/><path fill="#0a1225" d="M66 9 93 24v30L66 69 39 54V24Z"/><path fill="url(#redDailyArmor)" d="M65 14 89 27 43 45V27Z"/><path fill="url(#redDailySun)" d="M64 17H82L70 35H82L53 63 60 41H49Z"/><path fill="#fff693" d="M64 17H82L67 22 56 37H72L53 63 60 41H49Z"/></g><use href="#redDailyToken" transform="translate(47 162) rotate(-20) scale(1.14)"/><use href="#redDailyToken" transform="translate(202 159) rotate(17) scale(1.29)"/><use href="#redDailyToken" transform="translate(228 169) rotate(-12) scale(.86)"/><use href="#redDailyFlash" transform="translate(64 66) scale(1.27)" fill="white"/><use href="#redDailyFlash" transform="translate(159 93) scale(.85)" fill="white"/><use href="#redDailyFlash" transform="translate(185 139)" fill="white"/><use href="#redDailyFlash" transform="translate(224 39) scale(.8)" fill="white"/><use href="#redDailyFlash" transform="translate(14 131) scale(.81)" fill="#ffe462"/><use href="#redDailyFlash" transform="translate(170 21)" fill="#fff3a0"/></svg>')+board+'</div>';
   Yl("DAILY CHECK-IN","每日签到",body,'<div id="dailyMessage" class="clubMessage" role="status"></div>'+
-    sr("claimDaily","签到领取")+sr("returnHome","返回首页",true));
+    sr("claimDaily","签到领取")+sr("returnHome",back===ir?"返回首页":"返回体力",true));
+  Zt("returnHome").onclick=back;
   Zt("claimDaily").onclick=claimDailyReward;
   Zt("dailyGrid").onclick=event=>{
     const tile=event.target.closest("button");
@@ -14752,7 +15085,7 @@ function showTasks(back=ir){
   const body=clubTotal("今日完成","taskCount",tasks.length)+
     '<div class="trophyBody">'+clubDetail('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 196" fill="none" stroke="none" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><linearGradient id="redTaskSteel" x2=".45" y2="1"><stop stop-color="#f4ffff"/><stop offset=".22" stop-color="#77eeff"/><stop offset=".45" stop-color="#1a9ce4"/><stop offset=".73" stop-color="#1461ca"/><stop offset="1" stop-color="#0e3185"/></linearGradient><linearGradient id="redTaskRim" x2=".82" y2=".55"><stop stop-color="#87ffff"/><stop offset=".19" stop-color="#0ac8f4"/><stop offset=".4" stop-color="#3176ee"/><stop offset=".72" stop-color="#04ddf6"/><stop offset=".85" stop-color="#f6ffff"/><stop offset="1" stop-color="#00a6ff"/></linearGradient><linearGradient id="redTaskFace" x2=".36" y2="1"><stop stop-color="#174992"/><stop offset=".62" stop-color="#10244f"/><stop offset="1" stop-color="#080e24"/></linearGradient><linearGradient id="redTaskFold" x2=".98" y2=".22"><stop stop-color="#619cf699"/><stop offset=".31" stop-color="#0a305900"/><stop offset=".53" stop-color="#14315f88"/><stop offset=".9" stop-color="#b0d4ff30"/></linearGradient><path id="redTaskFabric" d="M180 26c18-12 42 12 71-13l-26 64c-29 25-53 1-71 13Z"/><path id="redTaskChecks" d="M180 26q7-4 16-3l-6.5 16q-9-1-16 3Zm9.5 13 17 2-6.5 16-17-2Zm23.5-14q9 1 18-1l-6.5 16q-9 2-18 1Zm11.5 15q10-2 20-11L238 45q-10 9-20 11Z"/><g id="redTaskFlag"><use href="#redTaskFabric" fill="#f5fcff" stroke="#070e22" stroke-width="5"/><use href="#redTaskChecks" fill="#071329"/><use href="#redTaskChecks" transform="translate(-13 32)" fill="#071329"/><use href="#redTaskFabric" fill="url(#redTaskFold)"/><path d="M184 15 149 99" stroke="#070e22" stroke-width="8"/><path d="M184 15 149 99" stroke="#22cffa" stroke-width="4"/><circle cx="184" cy="15" r="5" fill="#94ffff" stroke="#060f23" stroke-width="2.5"/></g><path id="redTaskFlash" d="M0-11 2-2 10 0 2 2 0 11-2 2-10 0-2-2Z"/><g id="redTaskMarks" stroke-linecap="round"><path d="M0-47V-55" stroke="#e9feff" stroke-width="4"/><path d="M8-51 9-55m8 6 1-4" stroke="#97e0ff" stroke-width="2.3"/></g><g id="redTaskPush" stroke="#090f23" stroke-width="4"><path fill="#506b9e" d="M-9-85H9v17H-9z"/><path fill="url(#redTaskRim)" d="M-16-94l4-4h24l4 4v11h-32Z"/><path d="M-10-93v7m7-7v7m7-7v7m7-7v7" stroke-width="3" stroke="#194374"/></g></defs><path fill="#288bff" d="m8 116 55-10v12Zm6 34 70-13 6 12Zm45 22 43-10 10 10Zm136-60 53-17-16 15-43 7zm8 22 32-8-9 9-28 5z"/><path fill="#4dffff" d="m0 133 85-16-3 12Zm39 27 52-9-2 8zm156-36 56-13-14 10-42 7Z"/><use href="#redTaskFlag" transform="translate(219 24) scale(-.83 .83)"/><use href="#redTaskFlag"/><g transform="translate(128 111)"><use href="#redTaskPush" transform="rotate(-36) scale(.86 .93)"/><use href="#redTaskPush" transform="rotate(66) scale(.79 .91)"/><use href="#redTaskPush" transform="rotate(14)"/><circle r="74" cy="5" fill="#183e90" stroke="#050c1f" stroke-width="6"/><circle r="74" fill="url(#redTaskSteel)" stroke="#070e20" stroke-width="5"/><circle r="67" fill="url(#redTaskFace)" stroke="url(#redTaskRim)" stroke-width="6"/><circle r="62" stroke="#060f26" stroke-width="5"/><path d="M-69-12a70 70 0 0 1 86-56M62 33a70 70 0 0 1-19 22" stroke="#efffff" stroke-width="2.5"/><path d="M-46 18a49 49 0 0 1 83-50" stroke="#019ed4" stroke-width="7"/><path d="M-46 18a49 49 0 0 1 67-62" stroke="#2cffff" stroke-width="7"/><path d="M39-30a49 49 0 0 1 5 52" stroke="#ff4962" stroke-width="7"/><use href="#redTaskMarks" transform="rotate(-108)"/><use href="#redTaskMarks" transform="rotate(-81)"/><use href="#redTaskMarks" transform="rotate(-54)"/><use href="#redTaskMarks" transform="rotate(-27)"/><use href="#redTaskMarks"/><use href="#redTaskMarks" transform="rotate(27)"/><use href="#redTaskMarks" transform="rotate(54)"/><use href="#redTaskMarks" transform="rotate(81)"/><use href="#redTaskMarks" transform="rotate(108)"/><path d="M-57 14Q-69-42-11-58L28-52Z" fill="#c1edff" opacity=".16"/><path d="M-53-3q9-49 56-50l-10 4Q-39-43-53-3" fill="#f0ffff" opacity=".7"/><path d="m-31 30 56-3 9 5-10 11h-43Z" fill="#060d1d"/><path fill="url(#redTaskRim)" d="m-13 31-5 9h8l5-9Zm13 0-5 9h8l5-9Zm13 0-5 9h8l5-9Z"/><path d="M-21 7-5-9 48-29 5 9-13 20Z" fill="#ff542b" stroke="#090f20" stroke-width="4"/><path d="M-20 7-5-8 48-29Z" fill="#ffe986"/><circle r="12" fill="url(#redTaskSteel)" stroke="#070b1c" stroke-width="4"/><circle r="5" fill="#0b2146"/></g><use href="#redTaskFlash" transform="translate(89 55) scale(1.37)" fill="#fff"/><use href="#redTaskFlash" transform="translate(194 129)" fill="#cdfbff"/><use href="#redTaskFlash" transform="translate(117 17) scale(.78)" fill="#5dfbff"/><use href="#redTaskFlash" transform="translate(47 23)" fill="#fff"/><use href="#redTaskFlash" transform="translate(218 161)" fill="#59e9ff"/></svg>')+board+'</div>';
   Yl("DAILY MISSIONS","每日任务",body,'<div id="taskMessage" class="clubMessage" role="status"></div>'+
-    sr("claimTasks","领取奖励")+sr("returnHome",back===ir?"返回首页":"返回结算",true));
+    sr("claimTasks","领取奖励")+sr("returnHome",back===ir?"返回首页":back===showEnergy?"返回体力":"返回结算",true));
   Zt("returnHome").onclick=back;
   Zt("claimTasks").onclick=claimTasks;
   Zt("taskList").onclick=event=>{
@@ -14983,11 +15316,13 @@ function inspectTier(cell){
 function navigateClub(dx,dy,ok){
   const card=Zt("card"),tabs=Zt("achievementTabs")||Zt("logFilters")||Zt("profileTabs");
   const actions=[...card.querySelectorAll(".actions button:enabled")];
-  const primary=Zt("closeLog")||actions[0];
+  const primary=Zt("got")||Zt("closeLog")||actions[0];
   const focus=card.querySelector(".navFocus")||card.querySelector("button:focus")||primary;
   if(ok){focus.click();return}
   const rows=tabs?[[...tabs.children]]:[];
   if(ue==="profile")rows.unshift([...Zt("helmets").children]);
+  if(ue==="energy")rows.push([...Zt("energyRewards").children]);
+  if(ue==="guide")rows.push([...Zt("lessonDevices").children],[...Zt("lessonTabs").children]);
   if(ue==="daily"){
     const grid=Zt("dailyGrid"),days=[...grid.querySelectorAll("button")];
     const columns=getComputedStyle(grid).gridTemplateColumns.split(" ").length;
@@ -15001,7 +15336,7 @@ function navigateClub(dx,dy,ok){
   const row=rows[(i+dy+rows.length)%rows.length],col=rows[i].indexOf(focus);
   let target;
   if(dx)target=row[(col+dx+row.length)%row.length];
-  else if(row[0]?.closest("#achievementTabs,#logFilters,#profileTabs,#helmets"))target=row.find(b=>b.getAttribute("aria-pressed")==="true");
+  else if(row[0]?.closest("#achievementTabs,#logFilters,#profileTabs,#helmets,.pitSwitch"))target=row.find(b=>b.getAttribute("aria-pressed")==="true");
   else if(row===actions)target=primary;
   else target=row[rows[i]===actions?0:col]||row[0];
   if(document.activeElement!==target)document.activeElement?.blur();
@@ -15101,7 +15436,7 @@ function claimAchievements(){
 }
 
 function setupRacingData(){
-  Zt("dailyBtn").onclick=showDaily;
+  Zt("dailyBtn").onclick=()=>showDaily();
   Zt("taskBtn").onclick=()=>showTasks();
   Zt("achievementBtn").onclick=()=>showAchievements();
   Zt("historyBtn").onclick=()=>showHistory();
@@ -16006,25 +16341,79 @@ function Yl(cap,title,body,actions,footer=""){
   if(Zt("returnHome"))Zt("returnHome").onclick=ir;
   if(Zt("restart"))Zt("restart").onclick=()=>Ri();
   for(const [id,key] of [["assist","assist"],["bgm","music"]]){
-    if(Zt(id))Zt(id).onclick=()=>{
+    const button=Zt(id);
+    if(!button)continue;
+    button.setAttribute("aria-pressed",String(oe[key]));
+    button.setAttribute("aria-label",id==="assist"?"转向辅助":"背景音乐");
+    button.onclick=()=>{
       oe[key]=!oe[key];Ne(id,oe[key]?"开启":"关闭");nr("."+key,oe[key]);
+      button.setAttribute("aria-pressed",String(oe[key]));
     };
   }
 }
+const guideDevices={
+  keyboard:{name:"键盘",gas:"↑",brake:"↓",steer:"← →",drift:"Q",boost:"W",camera:"C",pause:"Esc",ok:"Enter",back:"Esc",tip:"按住 ↑，同时按 ← 或 → 转向。"},
+  gamepad:{name:"手柄",gas:"↑",brake:"↓",steer:"← →",drift:"A",boost:"B",camera:"Y",pause:"Start",ok:"A",back:"B",tip:"用方向键或左摇杆控制油门和方向。"},
+  touch:{name:"触屏",gas:"上推",brake:"下推",steer:"左右滑动",drift:"漂移",boost:"喷气",camera:"相机",pause:"暂停",ok:"点选",back:"返回",tip:"左侧方向盘斜推，同时加速和转向。"}
+};
+function pitSwitch(id,caption,items,initial){
+  return '<div id="'+id+'" class="pitSwitch" role="group" aria-label="'+caption+'">'+
+    Object.entries(items).map(([key,item])=>'<button value="'+key+'" aria-pressed="'+(key===initial)+'">'+item.name+'</button>').join("")+'</div>';
+}
+function renderLesson(){
+  const control=guideDevices[Zt("lessonDevices").querySelector('[aria-pressed=true]').value];
+  const page=Zt("lessonTabs").querySelector('[aria-pressed=true]').value;
+  const key=text=>'<kbd>'+text+'</kbd>';
+  const pair=(a,b)=>key(a)+key(b);
+  let rows;
+  if(page==="controls"){
+    rows=[
+      ["加速 / 刹车",control.tip,pair(control.gas,control.brake)],
+      ["左右转向","入弯先减速，过弯后回正方向。",key(control.steer)],
+      ["漂移 / 喷气","转向时按住漂移，松开后再喷气。",pair(control.drift,control.boost)],
+      ["视角 / 暂停","比赛中可切换镜头或暂停驾驶。",pair(control.camera,control.pause)],
+      ["确认 / 返回",control===guideDevices.touch?"轻点选项，使用底部按钮返回。":"菜单上下选行，左右切换，确认后生效。",pair(control.ok,control.back)]
+    ];
+  }else if(page==="drift"){
+    rows=[
+      ["直道提速","先加速到 33 km/h 以上，接近弯道时提前调整路线。",key(control.gas)],
+      ["入弯起漂","先转向，再按住漂移。直行时按漂移只会减速。",key(control.drift)],
+      ["弯中蓄能","保持漂移积攒喷气量。有效漂移满 "+driftTarget+" 米计 1 次。"],
+      ["出弯喷气","回正后松开漂移和刹车，车速达 15 km/h 时按住喷气。",key(control.boost)],
+      ["管理余量","车速表下方显示余量，喷气满 0.15 秒计 1 次。"]
+    ];
+  }else{
+    rows=[
+      ["完赛奖励","按冲线顺序奖励  "+prizeCoins.join("、")+" 金币，可买车和赛道。"],
+      ["排位赛","随机抽取已有赛道。发车后退出计第四名，无奖励。"],
+      ["生涯模式","1 星解锁下关，3 星须单场达标。指定车和赛道可借用。"],
+      ["章节宝箱","每章累计 "+chapterPrizes.map(p=>p.need).join("、")+" 星各可领取一个宝箱。"],
+      ["比赛体力","排位和生涯首战消耗 "+raceCost+" 点，补星 2 点。每 5 分钟恢复 1 点，上限 "+staminaCap+" 点。"]
+    ];
+  }
+  Zt("lessonRows").innerHTML=rows.map(([label,tip,keys],i)=>
+    '<li class="pitRow"><i>'+Nl(i+1)+'</i><div><strong>'+label+'</strong><small>'+tip+'</small></div>'+
+    (keys?'<span class="keyPair">'+keys+'</span>':'')+'</li>').join("");
+}
 function P0(){
   ue="guide";clearInput();Zt("garage").inert=true;
-  Yl("DRIVING SCHOOL","驾驶指南",
-    cs("方向键","↑ 加速　↓ 刹车　← → 转向")+
-    cs("键盘","<kbd>Q</kbd> 漂移　<kbd>W</kbd> 喷气")+
-    cs("手柄","<kbd>A</kbd> 漂移　<kbd>B</kbd> 喷气")+
-    cs("触屏","左侧方向盘　右侧漂移 / 喷气")+
-    cs("视角 / 暂停","键盘 C / Esc　手柄 Y / Start")+
-    "<p>触屏斜推可同时加速和转向。车速超过 <b>33 km/h</b> 后，转向并按住漂移蓄能。出弯时松开漂移，再按喷气加速。喷气需要车速超过 15 km/h。</p>"+
-    "<p>排位赛和生涯首战 5 点，补星 2 点。体力上限 30 点，每 5 分钟恢复 1 点。排位发车后退出计第四名，不发奖励。</p>"+
-    "<p>正式完赛第 1 至 4 名依次奖励 "+prizeCoins.join("、")+" 金币，可在商城购买赛车和赛道。</p>"+
-    "<p>生涯模式每关获得 1 星即可继续，想拿 3 星需在同一场完成全部目标。每章累计 30、60、90 星可各领一个宝箱。指定车辆和赛道无需购买。</p>"+
-    "<p>比赛按冲线顺序排名。菜单用上下选择、左右切换，按 Enter 或手柄 A 确认。</p>"+lu(),sr("got","知道了"));
+  const pages={controls:{name:"基础操作"},drift:{name:"漂移喷气"},rules:{name:"比赛规则"}};
+  const body=pitSwitch("lessonDevices","操作设备",guideDevices,device)+
+    '<div class="trophyBody pitPanel">'+Zt("lessonArt").innerHTML+'<div class="trophyBoard">'+
+    pitSwitch("lessonTabs","指南分类",pages,"controls")+
+    '<ol id="lessonRows" aria-live="polite"></ol></div></div>';
+  Yl("DRIVING SCHOOL","驾驶指南",body,'<div id="lessonSettings">'+lu()+'</div>'+sr("got","知道了"));
+  for(const group of Zt("card").querySelectorAll(".pitSwitch")){
+    group.onclick=event=>{
+      const button=event.target.closest("button");
+      if(!button||button.getAttribute("aria-pressed")==="true")return;
+      for(const item of group.children)item.setAttribute("aria-pressed",String(item===button));
+      renderLesson();
+    };
+  }
+  renderLesson();
   Zt("got").onclick=ir;
+  selectCardAction();
 }
 function Fl(){
   if(!Vn())return;
